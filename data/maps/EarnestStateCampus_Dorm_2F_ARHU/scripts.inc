@@ -1,62 +1,43 @@
 EarnestStateCampus_Dorm_2F_ARHU_MapScripts::
 	.byte 0
 
-EarnestStateCampus_Dorm_2F_ARHU_EventScript_Roommate::
-	msgbox EarnestStateCampus_Dorm_2F_ARHU_Text_Roommate, MSGBOX_NPC
+EarnestStateCampus_Dorm_2F_ARHU_EventScript_RAOnRounds::
+	msgbox EarnestStateCampus_Dorm_2F_ARHU_Text_RAOnRounds, MSGBOX_NPC
 	end
 
-EarnestStateCampus_Dorm_2F_ARHU_EventScript_Skitty::
-	lock
-	faceplayer
-	waitse
-	playmoncry SPECIES_SKITTY, CRY_MODE_NORMAL
-	msgbox EarnestStateCampus_Dorm_2F_ARHU_Text_Skitty, MSGBOX_DEFAULT
-	waitmoncry
-	release
+EarnestStateCampus_Dorm_2F_ARHU_EventScript_PhoneCall::
+	msgbox EarnestStateCampus_Dorm_2F_ARHU_Text_PhoneCall, MSGBOX_NPC
 	end
 
-EarnestStateCampus_Dorm_2F_ARHU_EventScript_Neighbor::
-	msgbox EarnestStateCampus_Dorm_2F_ARHU_Text_Neighbor, MSGBOX_NPC
+EarnestStateCampus_Dorm_2F_ARHU_EventScript_LaundryKid::
+	msgbox EarnestStateCampus_Dorm_2F_ARHU_Text_LaundryKid, MSGBOX_NPC
 	end
 
-EarnestStateCampus_Dorm_2F_ARHU_EventScript_Bed::
-	lockall
-	msgbox EarnestStateCampus_Dorm_2F_ARHU_Text_TakeANap, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, EarnestStateCampus_Dorm_2F_ARHU_EventScript_NoNap
-	closemessage
-	call Common_EventScript_OutOfCenterPartyHeal
-	msgbox EarnestStateCampus_Dorm_2F_ARHU_Text_FeelRefreshed, MSGBOX_DEFAULT
-	releaseall
+EarnestStateCampus_Dorm_2F_ARHU_EventScript_RoomBoard::
+	msgbox EarnestStateCampus_Dorm_2F_ARHU_Text_RoomBoard, MSGBOX_SIGN
 	end
 
-EarnestStateCampus_Dorm_2F_ARHU_EventScript_NoNap::
-	releaseall
-	end
+EarnestStateCampus_Dorm_2F_ARHU_Text_RAOnRounds:
+	.string "Evening rounds! Doors open, music\n"
+	.string "down, POKéMON in their BALLS after\l"
+	.string "ten.\p"
+	.string "Visiting a friend? Knock first.\n"
+	.string "Some of these rooms are… a lot.$"
 
-EarnestStateCampus_Dorm_2F_ARHU_Text_Roommate:
-	.string "Oh, hey! That's my roommate's\n"
-	.string "SKITTY.\p"
-	.string "It chases its own tail in circles\n"
-	.string "until it gets dizzy.\p"
-	.string "Honestly? Kinda relatable during\n"
-	.string "finals week.$"
+EarnestStateCampus_Dorm_2F_ARHU_Text_PhoneCall:
+	.string "Yes, Mom. Yes, I'm eating. No, not\n"
+	.string "just instant noodles…\p"
+	.string "…Okay, mostly instant noodles.$"
 
-EarnestStateCampus_Dorm_2F_ARHU_Text_Skitty:
-	.string "SKITTY: Mew!\p"
-	.string "It's chasing its tail around and\n"
-	.string "around… It looks dizzy.$"
+EarnestStateCampus_Dorm_2F_ARHU_Text_LaundryKid:
+	.string "Somebody left a wet towel in the\n"
+	.string "dryer for three days.\p"
+	.string "It smells like a GRIMER now.\n"
+	.string "Nobody will claim it.$"
 
-EarnestStateCampus_Dorm_2F_ARHU_Text_Neighbor:
-	.string "My roommate snores like a SNORLAX,\n"
-	.string "so I've been sleeping in the\l"
-	.string "LIBRARY.\p"
-	.string "If you're worn out, you can nap on\n"
-	.string "the spare bed. We won't tell the RA.$"
-
-EarnestStateCampus_Dorm_2F_ARHU_Text_TakeANap:
-	.string "A neatly made spare bed.\n"
-	.string "Take a quick nap?$"
-
-EarnestStateCampus_Dorm_2F_ARHU_Text_FeelRefreshed:
-	.string "{PLAYER} and the POKéMON feel\n"
-	.string "refreshed!$"
+EarnestStateCampus_Dorm_2F_ARHU_Text_RoomBoard:
+	.string "JOHNS HALL, SECOND FLOOR\p"
+	.string "North side: Rooms 201 to 204\n"
+	.string "South side: Rooms 205 to 208\p"
+	.string "“Spare bed in 206 is first come,\n"
+	.string "first served. Don't tell the RA.”$"

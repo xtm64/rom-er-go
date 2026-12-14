@@ -199,8 +199,10 @@ Route1_CyclingRoad_ARHU_Text_MarisolDefeated:
 	.string "Oh, my darlings!$"
 
 Route1_CyclingRoad_ARHU_Text_MarisolPostBattle:
-	.string "They're a bit spoiled, but\n"
-	.string "they're still the best.$"
+	.string "Forty-three SAFARI partners, and the\n"
+	.string "road is already full of them.\p"
+	.string "This challenge is far bigger than\n"
+	.string "one gate and one forest.$"
 
 Route1_CyclingRoad_ARHU_Text_NicoIntro:
 	.string "Hey! You walked all this way.\n"
@@ -221,8 +223,10 @@ Route1_CyclingRoad_ARHU_Text_AsherDefeated:
 	.string "Splendid. You've earned it.$"
 
 Route1_CyclingRoad_ARHU_Text_AsherPostBattle:
-	.string "The road ahead is long, but the\n"
-	.string "view is magnificent.$"
+	.string "Every trainer on this road is\n"
+	.string "chasing the SAFARI.\p"
+	.string "Pace yourself. The ones who sprint\n"
+	.string "end up turning back at EARNEST.$"
 
 Route1_CyclingRoad_ARHU_EventScript_DirectionsSign::
 	msgbox Route1_CyclingRoad_ARHU_Text_Directions, MSGBOX_SIGN

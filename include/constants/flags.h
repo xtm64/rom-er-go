@@ -82,7 +82,7 @@
 #define FLAG_ITEM_WILLOW_LAKE_ISLAND 0x3C // Willow Lake island item ball (ITEM_SUPER_POTION), set once picked up
 #define FLAG_ITEM_EARNEST_STATE_GARDEN_MIRACLE_SEED 0x3D // Earnest State garden item ball (ITEM_MIRACLE_SEED), set once picked up
 #define FLAG_RECEIVED_EARNEST_STATE_AMULET_COIN 0x3E // Earnest State Admin Hall bursar "scholarship" gift
-#define FLAG_RECEIVED_EARNEST_STATE_WISE_GLASSES 0x3F // Earnest State Lecture Hall professor pop quiz reward
+#define FLAG_RECEIVED_EARNEST_STATE_WISE_GLASSES 0x3F // Retired: the old Lecture Hall pop quiz (replaced by the class system in data/scripts/earnest_classes.inc); left set on old saves
 #define FLAG_RECEIVED_EARNEST_STATE_TWISTED_SPOON 0x40 // Earnest State Library, Elliot post-battle gift
 #define FLAG_RECEIVED_EARNEST_STATE_THROAT_SPRAY 0x41 // Earnest State Media Center, Remy post-battle gift
 #define FLAG_RECEIVED_EARNEST_STATE_MYSTIC_WATER 0x42 // Earnest State Science Tower field quiz reward
@@ -93,12 +93,12 @@
 #define FLAG_RECEIVED_EARNEST_CONTEST_SILK_SCARF 0x47 // Earnest Contest Hall prize for clearing its NORMAL RANK (handed over at the counter if the bag was full)
 #define FLAG_HIDE_ROUTE1_HOLT_AMBUSH 0x48 // Holt, his two goons, Mira and Westin on Route 1; shown only from the end of the Safari challenge until the ambush scene is over
 #define FLAG_HIDE_ROUTE1_HOLT_AMBUSH_RESCUERS 0x49 // Tanglewood and Mom on Route 1; hidden except while they break up the Holt ambush
-#define FLAG_UNUSED_0x04A    0x4A // Unused Flag
-#define FLAG_UNUSED_0x04B    0x4B // Unused Flag
-#define FLAG_UNUSED_0x04C    0x4C // Unused Flag
-#define FLAG_UNUSED_0x04D    0x4D // Unused Flag
-#define FLAG_UNUSED_0x04E    0x4E // Unused Flag
-#define FLAG_UNUSED_0x04F    0x4F // Unused Flag
+#define FLAG_EARNEST_CLEARED_VIA_GYM 0x4A // Earnest: Thresh was beaten in the gym (tracked separately from the contest route; both give the same BADGE and HM)
+#define FLAG_EARNEST_CLEARED_VIA_CONTEST 0x4B // Earnest: the Contest Hall NORMAL RANK was won on stage
+#define FLAG_RECEIVED_EARNEST_GYM_TM 0x4C // Earnest Gym route prize: TM31 BRICK BREAK, a battle TM
+#define FLAG_RECEIVED_EARNEST_CONTEST_TM 0x4D // Earnest Contest route prize: TM40 AERIAL ACE, a contest-friendly TM
+#define FLAG_RECEIVED_EARNEST_CONTEST_DOLL 0x4E // Earnest Contest route prize: JIGGLYPUFF DOLL secret base decoration
+#define FLAG_ITEM_WILLOW_RANCH_HONEY    0x4F // Willow Ranch item ball (ITEM_HONEY), set once picked up
 
 // Scripts
 #define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL  0x50
@@ -106,8 +106,8 @@
 #define FLAG_RESCUED_BIRCH                       0x52
 #define FLAG_LEGENDARIES_IN_SOOTOPOLIS           0x53
 
-#define FLAG_UNUSED_0x054                    0x54  // Unused Flag
-#define FLAG_UNUSED_0x055                    0x55  // Unused Flag
+#define FLAG_RECEIVED_WILLOW_RANCH_BERRIES                    0x54 // Old rancher welcome gift: 10 berries
+#define FLAG_RECEIVED_WESTINS_MOM_MONEY                    0x55 // Westin's mom money gift on first visit
 
 #define FLAG_HIDE_CONTEST_POKE_BALL          0x56  // Always set after new game, object it hides is added directly
 #define FLAG_MET_RIVAL_MOM                   0x57
@@ -128,7 +128,7 @@
 #define FLAG_MOSSDEEP_GYM_SWITCH_3           0x66 //
 #define FLAG_MOSSDEEP_GYM_SWITCH_4           0x67 //
 
-#define FLAG_UNUSED_0x068                    0x68  // Unused Flag
+#define FLAG_WILLOW_DAYCARE_BETTY_MET                    0x68 // Set once the player meets Betty; the Willow Ranch daycare stays closed until then
 
 #define FLAG_OCEANIC_MUSEUM_MET_REPORTER     0x69
 #define FLAG_RECEIVED_HM_STRENGTH            0x6A
@@ -263,7 +263,7 @@
 #define FLAG_RECEIVED_TM_ROAR                0xE7
 #define FLAG_RECEIVED_TM_GIGA_DRAIN          0xE8
 
-#define FLAG_UNUSED_0x0E9                    0xE9 // Unused Flag
+#define FLAG_ITEM_WILLOW_RANCH_SWEET_HEART                    0xE9 // Willow Ranch item ball (ITEM_SWEET_HEART), set once picked up
 
 #define FLAG_RECEIVED_TM_REST                0xEA
 #define FLAG_RECEIVED_TM_ATTRACT             0xEB
@@ -468,7 +468,7 @@
 #define FLAG_REGISTERED_DRAKE                (TRAINER_REGISTERED_FLAGS_START + REMATCH_DRAKE)
 #define FLAG_REGISTERED_WALLACE              (TRAINER_REGISTERED_FLAGS_START + REMATCH_WALLACE)
 
-#define FLAG_UNUSED_0x1AA                    0x1AA // Unused Flag
+#define FLAG_ITEM_WILLOW_RANCH_BERRY_JUICE                    0x1AA // Willow Ranch item ball (ITEM_BERRY_JUICE), set once picked up
 #define FLAG_UNUSED_0x1AB                    0x1AB // Unused Flag
 
 #define FLAG_DEFEATED_DEOXYS                 0x1AC
@@ -524,9 +524,9 @@
 #define FLAG_DEFEATED_HO_OH                  0x1DC
 #define FLAG_DEFEATED_LUGIA                  0x1DD
 
-#define FLAG_UNUSED_0x1DE                    0x1DE // Unused Flag
-#define FLAG_UNUSED_0x1DF                    0x1DF // Unused Flag
-#define FLAG_UNUSED_0x1E0                    0x1E0 // Unused Flag
+#define FLAG_RECEIVED_EARNEST_MIDTERM_REWARD 0x1DE // Earnest State Lecture Hall midterm reward
+#define FLAG_RECEIVED_EARNEST_FINAL_REWARD   0x1DF // Earnest State Lecture Hall final exam reward
+#define FLAG_EARNEST_GAUNTLET_CLEARED        0x1E0 // Earnest State Walker Gymnasium varsity gauntlet cleared
 #define FLAG_UNUSED_0x1E1                    0x1E1 // Unused Flag
 #define FLAG_UNUSED_0x1E2                    0x1E2 // Unused Flag
 #define FLAG_UNUSED_0x1E3                    0x1E3 // Unused Flag
@@ -1386,9 +1386,9 @@
 #define FLAG_IS_CHAMPION                            (SYSTEM_FLAGS + 0x1F) // Seems to be related to linking.
 #define FLAG_NURSE_UNION_ROOM_REMINDER              (SYSTEM_FLAGS + 0x20)
 
-#define FLAG_UNUSED_0x881                           (SYSTEM_FLAGS + 0x21) // Unused Flag
-#define FLAG_UNUSED_0x882                           (SYSTEM_FLAGS + 0x22) // Unused Flag
-#define FLAG_UNUSED_0x883                           (SYSTEM_FLAGS + 0x23) // Unused Flag
+#define FLAG_RECEIVED_EARNEST_EVERSTONE             (SYSTEM_FLAGS + 0x21) // Earnest Collector's House gift
+#define FLAG_RECEIVED_EARNEST_SITRUS_BERRY          (SYSTEM_FLAGS + 0x22) // Earnest Berry Farmer's House gift
+#define FLAG_RECEIVED_EARNEST_BLUE_SCARF            (SYSTEM_FLAGS + 0x23) // Earnest Contest Fan's House gift
 #define FLAG_UNUSED_0x884                           (SYSTEM_FLAGS + 0x24) // Unused Flag
 #define FLAG_UNUSED_0x885                           (SYSTEM_FLAGS + 0x25) // Unused Flag
 #define FLAG_UNUSED_0x886                           (SYSTEM_FLAGS + 0x26) // Unused Flag
@@ -1538,16 +1538,16 @@
 #define FLAG_UNUSED_0x902                           (SYSTEM_FLAGS + 0xA2) // Unused Flag
 #define FLAG_UNUSED_0x903                           (SYSTEM_FLAGS + 0xA3) // Unused Flag
 #define FLAG_UNUSED_0x904                           (SYSTEM_FLAGS + 0xA4) // Unused Flag
-#define FLAG_UNUSED_0x905                           (SYSTEM_FLAGS + 0xA5) // Unused Flag
 // Twenty-three trailing unused flags (0x909-0x91F) were removed to make room for twenty-three more trainer flags (MAX_TRAINERS_COUNT 864 -> 887).
 // Three more (0x906-0x908) were removed for the Route 1 Holt ambush trainers (MAX_TRAINERS_COUNT 887 -> 890).
+// One more (0x905) was removed for the Walker Gymnasium gauntlet trainer SIMONE (MAX_TRAINERS_COUNT 890 -> 891).
 // The last flag here must stay at 0x91F so DAILY_FLAGS_START remains 0x920.
 
 
 // Daily Flags
 // These flags are cleared once per day
 // The start and end are byte-aligned because the flags are cleared in byte increments
-#define DAILY_FLAGS_START                           (FLAG_UNUSED_0x905 + (8 - FLAG_UNUSED_0x905 % 8))
+#define DAILY_FLAGS_START                           (FLAG_UNUSED_0x904 + (8 - FLAG_UNUSED_0x904 % 8))
 #define FLAG_UNUSED_0x920                           (DAILY_FLAGS_START + 0x0)  // Unused Flag
 #define FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY     (DAILY_FLAGS_START + 0x1)
 #define FLAG_DAILY_SECRET_BASE                      (DAILY_FLAGS_START + 0x2)
@@ -1570,22 +1570,22 @@
 #define FLAG_UNUSED_0x933                           (DAILY_FLAGS_START + 0x13) // Unused Flag
 #define FLAG_DAILY_APPRENTICE_LEAVES                (DAILY_FLAGS_START + 0x14)
 
-#define FLAG_UNUSED_0x935                           (DAILY_FLAGS_START + 0x15) // Unused Flag
-#define FLAG_UNUSED_0x936                           (DAILY_FLAGS_START + 0x16) // Unused Flag
-#define FLAG_UNUSED_0x937                           (DAILY_FLAGS_START + 0x17) // Unused Flag
-#define FLAG_UNUSED_0x938                           (DAILY_FLAGS_START + 0x18) // Unused Flag
-#define FLAG_UNUSED_0x939                           (DAILY_FLAGS_START + 0x19) // Unused Flag
-#define FLAG_UNUSED_0x93A                           (DAILY_FLAGS_START + 0x1A) // Unused Flag
-#define FLAG_UNUSED_0x93B                           (DAILY_FLAGS_START + 0x1B) // Unused Flag
-#define FLAG_UNUSED_0x93C                           (DAILY_FLAGS_START + 0x1C) // Unused Flag
-#define FLAG_UNUSED_0x93D                           (DAILY_FLAGS_START + 0x1D) // Unused Flag
-#define FLAG_UNUSED_0x93E                           (DAILY_FLAGS_START + 0x1E) // Unused Flag
-#define FLAG_UNUSED_0x93F                           (DAILY_FLAGS_START + 0x1F) // Unused Flag
-#define FLAG_UNUSED_0x940                           (DAILY_FLAGS_START + 0x20) // Unused Flag
-#define FLAG_UNUSED_0x941                           (DAILY_FLAGS_START + 0x21) // Unused Flag
-#define FLAG_UNUSED_0x942                           (DAILY_FLAGS_START + 0x22) // Unused Flag
-#define FLAG_UNUSED_0x943                           (DAILY_FLAGS_START + 0x23) // Unused Flag
-#define FLAG_UNUSED_0x944                           (DAILY_FLAGS_START + 0x24) // Unused Flag
+#define FLAG_DAILY_CAMPUS_S0_TALK_A                 (DAILY_FLAGS_START + 0x15) // Campus student 0 talk count bit 0 today
+#define FLAG_DAILY_CAMPUS_S0_TALK_B                 (DAILY_FLAGS_START + 0x16) // Campus student 0 talk count bit 1 today
+#define FLAG_DAILY_CAMPUS_S0_GIFT                   (DAILY_FLAGS_START + 0x17) // Campus student 0 received a gift today
+#define FLAG_DAILY_CAMPUS_S0_DATE                   (DAILY_FLAGS_START + 0x18) // Campus student 0 went on a date today
+#define FLAG_DAILY_CAMPUS_S1_TALK_A                 (DAILY_FLAGS_START + 0x19) // Campus student 1 talk count bit 0 today
+#define FLAG_DAILY_CAMPUS_S1_TALK_B                 (DAILY_FLAGS_START + 0x1A) // Campus student 1 talk count bit 1 today
+#define FLAG_DAILY_CAMPUS_S1_GIFT                   (DAILY_FLAGS_START + 0x1B) // Campus student 1 received a gift today
+#define FLAG_DAILY_CAMPUS_S1_DATE                   (DAILY_FLAGS_START + 0x1C) // Campus student 1 went on a date today
+#define FLAG_DAILY_CAMPUS_S2_TALK_A                 (DAILY_FLAGS_START + 0x1D) // Campus student 2 talk count bit 0 today
+#define FLAG_DAILY_CAMPUS_S2_TALK_B                 (DAILY_FLAGS_START + 0x1E) // Campus student 2 talk count bit 1 today
+#define FLAG_DAILY_CAMPUS_S2_GIFT                   (DAILY_FLAGS_START + 0x1F) // Campus student 2 received a gift today
+#define FLAG_DAILY_CAMPUS_S2_DATE                   (DAILY_FLAGS_START + 0x20) // Campus student 2 went on a date today
+#define FLAG_DAILY_CAMPUS_S3_TALK_A                 (DAILY_FLAGS_START + 0x21) // Campus student 3 talk count bit 0 today
+#define FLAG_DAILY_CAMPUS_S3_TALK_B                 (DAILY_FLAGS_START + 0x22) // Campus student 3 talk count bit 1 today
+#define FLAG_DAILY_CAMPUS_S3_GIFT                   (DAILY_FLAGS_START + 0x23) // Campus student 3 received a gift today
+#define FLAG_DAILY_CAMPUS_S3_DATE                   (DAILY_FLAGS_START + 0x24) // Campus student 3 went on a date today
 #define FLAG_UNUSED_0x945                           (DAILY_FLAGS_START + 0x25) // Unused Flag
 #define FLAG_UNUSED_0x946                           (DAILY_FLAGS_START + 0x26) // Unused Flag
 #define FLAG_UNUSED_0x947                           (DAILY_FLAGS_START + 0x27) // Unused Flag

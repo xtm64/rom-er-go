@@ -1,7 +1,7 @@
 {
   "id": "MAP_EARNEST_STATE_CAMPUS_GYMNASIUM_ARHU",
   "name": "EarnestStateCampus_Gymnasium_ARHU",
-  "layout": "LAYOUT_RUSTBORO_CITY_GYM",
+  "layout": "LAYOUT_EVER_GRANDE_CITY_SIDNEYS_ROOM",
   "music": "MUS_GYM",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_EARNEST_STATE_CAMPUS",
@@ -16,9 +16,38 @@
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_MAN_3",
+      "local_id": "LOCALID_ESU_GYM_TASHA",
+      "graphics_id": "OBJ_EVENT_GFX_GIRL_3",
+      "x": 4,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EarnestStateCampus_Gymnasium_ARHU_EventScript_Tasha",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_ESU_GYM_DARIUS",
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
       "x": 5,
-      "y": 2,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EarnestStateCampus_Gymnasium_ARHU_EventScript_Darius",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_ESU_GYM_MALIK",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_3",
+      "x": 6,
+      "y": 3,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -29,35 +58,24 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_GIRL_3",
-      "x": 5,
-      "y": 13,
+      "local_id": "LOCALID_ESU_GYM_SIMONE",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
+      "x": 7,
+      "y": 3,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "2",
-      "script": "EarnestStateCampus_Gymnasium_ARHU_EventScript_Tasha",
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EarnestStateCampus_Gymnasium_ARHU_EventScript_Simone",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
-      "x": 3,
-      "y": 9,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "3",
-      "script": "EarnestStateCampus_Gymnasium_ARHU_EventScript_Darius",
-      "flag": "0"
-    },
-    {
+      "local_id": "LOCALID_ESU_GYM_COACH",
       "graphics_id": "OBJ_EVENT_GFX_MAN_2",
-      "x": 3,
-      "y": 18,
+      "x": 6,
+      "y": 11,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -66,19 +84,25 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EarnestStateCampus_Gymnasium_ARHU_EventScript_Coach",
       "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_VAR_3",
+      "x": 10,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EarnestStateCampus_Gymnasium_ARHU_EventScript_CampusStudent3",
+      "flag": "FLAG_TEMP_1F"
     }
   ],
   "warp_events": [
     {
-      "x": 5,
-      "y": 19,
-      "elevation": 0,
-      "dest_map": "MAP_EARNEST_STATE_CAMPUS_ARHU",
-      "dest_warp_id": "11"
-    },
-    {
       "x": 6,
-      "y": 19,
+      "y": 13,
       "elevation": 0,
       "dest_map": "MAP_EARNEST_STATE_CAMPUS_ARHU",
       "dest_warp_id": "11"
@@ -88,19 +112,19 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 2,
-      "y": 18,
+      "x": 3,
+      "y": 2,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "EarnestStateCampus_Gymnasium_ARHU_EventScript_TrophyStatue"
     },
     {
       "type": "sign",
-      "x": 8,
-      "y": 18,
+      "x": 9,
+      "y": 2,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "EarnestStateCampus_Gymnasium_ARHU_EventScript_TrophyStatue"
+      "script": "EarnestStateCampus_Gymnasium_ARHU_EventScript_UnofficialNotice"
     }
   ]
 }

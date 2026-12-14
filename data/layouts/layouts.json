@@ -2422,6 +2422,50 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_EARNEST_APARTMENT_BASIC_ARHU",
+      "name": "Earnest_Apartment_Basic_ARHU_Layout",
+      "width": 11,
+      "height": 9,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_SecretBaseTree",
+      "border_filepath": "data/layouts/Earnest_Apartment_Basic_ARHU/border.bin",
+      "blockdata_filepath": "data/layouts/Earnest_Apartment_Basic_ARHU/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_EARNEST_APARTMENT_MODERN_ARHU",
+      "name": "Earnest_Apartment_Modern_ARHU_Layout",
+      "width": 15,
+      "height": 7,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_SecretBaseBlueCave",
+      "border_filepath": "data/layouts/Earnest_Apartment_Modern_ARHU/border.bin",
+      "blockdata_filepath": "data/layouts/Earnest_Apartment_Modern_ARHU/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_EARNEST_APARTMENT_GIRLY_ARHU",
+      "name": "Earnest_Apartment_Girly_ARHU_Layout",
+      "width": 13,
+      "height": 11,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_SecretBaseShrub",
+      "border_filepath": "data/layouts/Earnest_Apartment_Girly_ARHU/border.bin",
+      "blockdata_filepath": "data/layouts/Earnest_Apartment_Girly_ARHU/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_EARNEST_APARTMENT_LUXURY_ARHU",
+      "name": "Earnest_Apartment_Luxury_ARHU_Layout",
+      "width": 14,
+      "height": 14,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_SecretBaseTree",
+      "border_filepath": "data/layouts/Earnest_Apartment_Luxury_ARHU/border.bin",
+      "blockdata_filepath": "data/layouts/Earnest_Apartment_Luxury_ARHU/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_BATTLE_COLOSSEUM_2P",
       "name": "BattleColosseum_2P_Layout",
       "width": 14,

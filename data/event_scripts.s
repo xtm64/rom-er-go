@@ -18,6 +18,7 @@
 #include "constants/battle_tower.h"
 #include "constants/berry.h"
 #include "constants/cable_club.h"
+#include "constants/campus_life.h"
 #include "constants/coins.h"
 #include "constants/comparison_operators.h"
 #include "constants/contest.h"
@@ -1816,6 +1817,9 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
         .include "data/maps/EarnestStateCampus_Dorm_2F_ARHU/scripts.inc"
         .include "data/maps/EarnestStateCampus_Museum_ARHU/scripts.inc"
         .include "data/maps/EarnestStateCampus_Gymnasium_ARHU/scripts.inc"
+        .include "data/maps/EarnestStateCampus_Dorm_2F_Rooms_ARHU/scripts.inc"
+        .include "data/scripts/campus_life.inc"
+        .include "data/scripts/earnest_classes.inc"
 
         .include "data/maps/Willowsville_ARHU/scripts.inc"
 
@@ -1839,6 +1843,13 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
         .include "data/maps/Earnest_ContestHall_ARHU/scripts.inc"
         .include "data/maps/Earnest_NameRatersHouse_ARHU/scripts.inc"
         .include "data/maps/Earnest_House_ARHU/scripts.inc"
+        .include "data/maps/Earnest_CollectorsHouse_ARHU/scripts.inc"
+        .include "data/maps/Earnest_BerryFarmersHouse_ARHU/scripts.inc"
+        .include "data/maps/Earnest_RetiredJudgesHouse_ARHU/scripts.inc"
+        .include "data/maps/Earnest_SafariRookiesHouse_ARHU/scripts.inc"
+        .include "data/maps/Earnest_ContestFansHouse_ARHU/scripts.inc"
+        .include "data/maps/Earnest_Apartment_ARHU/scripts.inc"
+        .include "data/maps/Earnest_ReportersHouse_ARHU/scripts.inc"
 
 	.include "data/maps/Route3_ARHU/scripts.inc"
 

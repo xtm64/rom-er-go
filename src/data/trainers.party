@@ -17519,6 +17519,24 @@ Linoone
 Level: 17
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
+/* Walker Gymnasium varsity gauntlet, third battle (after TASHA and DARIUS, before Captain MALIK). */
+=== TRAINER_EARNEST_STATE_SIMONE ===
+Name: SIMONE
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Swablu
+Level: 16
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+
+Ralts
+Level: 16
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+
 /* Route 1 ambush (Route1_ARHU). Holt flunked the Safari challenge; Tanglewood gave him a Zigzagoon
    so he wouldn't leave empty-handed, and now he wants a second Pokemon by taking Westin's.
    Tag battle, partner picked by the player: with Westin it's Holt + Rook, with Mira it's Rook + Dash

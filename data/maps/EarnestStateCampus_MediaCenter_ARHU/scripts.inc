@@ -1,5 +1,18 @@
 EarnestStateCampus_MediaCenter_ARHU_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, EarnestStateCampus_MediaCenter_ARHU_OnTransition_CampusLife
 	.byte 0
+
+@ Campus Life students who hang out here (see data/scripts/campus_life.inc)
+EarnestStateCampus_MediaCenter_ARHU_OnTransition_CampusLife:
+	setvar VAR_0x8004, CAMPUS_LOC_CAREER
+	setvar VAR_0x8005, CAMPUS_STUDENT_JOURNALIST
+	special CampusLife_SetupMapStudents
+	end
+
+EarnestStateCampus_MediaCenter_ARHU_EventScript_CampusStudent1::
+	setvar VAR_0x8004, CAMPUS_STUDENT_JOURNALIST
+	goto CampusLife_EventScript_Student
+	end
 
 EarnestStateCampus_MediaCenter_ARHU_EventScript_Remy::
 	lock

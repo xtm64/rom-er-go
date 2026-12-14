@@ -17,7 +17,8 @@
 // * 4 is for each byte of data per secret base group in sSecretBaseEntrancePositions
 // They are the map number, the entrance warp id, and the x/y position in front of the computer
 #define SECRET_BASE_GROUP(idx) ((idx) * 4)
-#define SECRET_BASE_ID_TO_GROUP(baseId) SECRET_BASE_GROUP((baseId) / 10)
+// Ids 241-244 are the Earnest Apartment rooms (ids above 255 do not fit in a u8, so they sit after SHRUB4's 231-233)
+#define SECRET_BASE_ID_TO_GROUP(baseId) ((baseId) >= 241 ? SECRET_BASE_GROUP(24 + (baseId) - 241) : SECRET_BASE_GROUP((baseId) / 10))
 
 #define SECRET_BASE_RED_CAVE1_1     1
 #define SECRET_BASE_RED_CAVE1_2     2
@@ -166,6 +167,16 @@
 
 #define SECRET_BASE_SHRUB4 SECRET_BASE_GROUP(23)
 
-#define NUM_SECRET_BASE_GROUPS 24
+#define SECRET_BASE_APARTMENT_BASIC   241
+#define SECRET_BASE_APARTMENT_MODERN  242
+#define SECRET_BASE_APARTMENT_GIRLY   243
+#define SECRET_BASE_APARTMENT_LUXURY  244
+
+#define SECRET_BASE_APT_BASIC  SECRET_BASE_GROUP(24)
+#define SECRET_BASE_APT_MODERN SECRET_BASE_GROUP(25)
+#define SECRET_BASE_APT_GIRLY  SECRET_BASE_GROUP(26)
+#define SECRET_BASE_APT_LUXURY SECRET_BASE_GROUP(27)
+
+#define NUM_SECRET_BASE_GROUPS 28
 
 #endif  // GUARD_CONSTANTS_SECRET_BASES_H

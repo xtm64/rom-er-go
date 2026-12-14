@@ -55,7 +55,7 @@ Earnest_ContestHall_ARHU_EventScript_MiraIntro::
 	waitmovement 0
 	msgbox Earnest_ContestHall_ARHU_Text_Intro_MiraCrowd, MSGBOX_DEFAULT
 	msgbox Earnest_ContestHall_ARHU_Text_Intro_MiraAccord, MSGBOX_DEFAULT
-	call_if_unset FLAG_RECEIVED_POKEBLOCK_CASE, Earnest_ContestHall_ARHU_EventScript_MiraGivePokeblockCase
+	msgbox Earnest_ContestHall_ARHU_Text_Intro_MiraPokeblockTutorial, MSGBOX_DEFAULT
 	msgbox Earnest_ContestHall_ARHU_Text_Intro_MiraChallenge, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_EARNEST_CONTEST_MIRA, Earnest_ContestHall_ARHU_Movement_MiraIntroToDressingRoom
@@ -66,19 +66,6 @@ Earnest_ContestHall_ARHU_EventScript_MiraIntro::
 	setvar VAR_EARNEST_CONTEST_STATE, EARNEST_CONTEST_STATE_READY
 	releaseall
 	end
-
-Earnest_ContestHall_ARHU_EventScript_MiraGivePokeblockCase::
-	msgbox Earnest_ContestHall_ARHU_Text_Intro_MiraPokeblockCase, MSGBOX_DEFAULT
-	giveitem ITEM_POKEBLOCK_CASE
-	goto_if_eq VAR_RESULT, FALSE, Earnest_ContestHall_ARHU_EventScript_MiraPokeblockCaseNoRoom
-	setflag FLAG_RECEIVED_POKEBLOCK_CASE
-	msgbox Earnest_ContestHall_ARHU_Text_Intro_MiraExplainPokeblocks, MSGBOX_DEFAULT
-	return
-
-@ The receptionist hands one out instead (LilycoveCity_ContestLobby_EventScript_GivePokeblockCase)
-Earnest_ContestHall_ARHU_EventScript_MiraPokeblockCaseNoRoom::
-	msgbox Earnest_ContestHall_ARHU_Text_Intro_MiraCaseNoRoom, MSGBOX_DEFAULT
-	return
 
 Earnest_ContestHall_ARHU_Movement_MiraIntroApproach:
 	walk_down
@@ -155,6 +142,7 @@ Earnest_ContestHall_ARHU_EventScript_PlayerWon::
 	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
 	waitmovement 0
 	msgbox Earnest_ContestHall_ARHU_Text_PlayerWon_Accord, MSGBOX_DEFAULT
+	setflag FLAG_EARNEST_CLEARED_VIA_CONTEST
 	goto_if_set FLAG_BADGE01_GET, Earnest_ContestHall_ARHU_EventScript_PlayerWon_AlreadyHasBadge
 	message Earnest_ContestHall_ARHU_Text_PlayerWon_ReceivedBadge
 	waitmessage
@@ -173,6 +161,8 @@ Earnest_ContestHall_ARHU_EventScript_PlayerWon_AlreadyHasBadge::
 Earnest_ContestHall_ARHU_EventScript_PlayerWon_HallPrize::
 	msgbox Earnest_ContestHall_ARHU_Text_PlayerWon_HallPrize, MSGBOX_DEFAULT
 	call Earnest_ContestHall_ARHU_EventScript_GiveSilkScarf
+	call Earnest_ContestHall_ARHU_EventScript_GiveContestTM
+	call Earnest_ContestHall_ARHU_EventScript_GiveContestDoll
 	closemessage
 	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
 	waitmovement 0
@@ -200,6 +190,24 @@ Earnest_ContestHall_ARHU_EventScript_GiveSilkScarf::
 	goto_if_eq VAR_RESULT, FALSE, Earnest_ContestHall_ARHU_EventScript_PrizeBagFull
 	setflag FLAG_RECEIVED_EARNEST_CONTEST_SILK_SCARF
 	msgbox Earnest_ContestHall_ARHU_Text_ExplainSilkScarf, MSGBOX_DEFAULT
+	return
+
+Earnest_ContestHall_ARHU_EventScript_GiveContestTM::
+	giveitem ITEM_TM40
+	goto_if_eq VAR_RESULT, FALSE, Earnest_ContestHall_ARHU_EventScript_PrizeBagFull
+	setflag FLAG_RECEIVED_EARNEST_CONTEST_TM
+	msgbox Earnest_ContestHall_ARHU_Text_ExplainContestTM, MSGBOX_DEFAULT
+	return
+
+Earnest_ContestHall_ARHU_EventScript_GiveContestDoll::
+	givedecoration DECOR_JIGGLYPUFF_DOLL
+	goto_if_eq VAR_RESULT, FALSE, Earnest_ContestHall_ARHU_EventScript_DollNoRoom
+	setflag FLAG_RECEIVED_EARNEST_CONTEST_DOLL
+	msgbox Earnest_ContestHall_ARHU_Text_ExplainDoll, MSGBOX_DEFAULT
+	return
+
+Earnest_ContestHall_ARHU_EventScript_DollNoRoom::
+	msgbox Earnest_ContestHall_ARHU_Text_DollNoRoom, MSGBOX_DEFAULT
 	return
 
 Earnest_ContestHall_ARHU_EventScript_PrizeBagFull::
@@ -289,6 +297,8 @@ Earnest_ContestHall_ARHU_EventScript_GoToStage::
 
 Earnest_ContestHall_ARHU_EventScript_TryGiveOwedPrizes::
 	call_if_unset FLAG_RECEIVED_EARNEST_CONTEST_SILK_SCARF, Earnest_ContestHall_ARHU_EventScript_GiveOwedSilkScarf
+	call_if_unset FLAG_RECEIVED_EARNEST_CONTEST_TM, Earnest_ContestHall_ARHU_EventScript_GiveOwedContestTM
+	call_if_unset FLAG_RECEIVED_EARNEST_CONTEST_DOLL, Earnest_ContestHall_ARHU_EventScript_GiveOwedContestDoll
 	goto_if_unset FLAG_BADGE01_GET, Earnest_ContestHall_ARHU_EventScript_Return
 	call_if_unset FLAG_RECEIVED_HM_ROCK_SMASH, Earnest_ContestHall_ARHU_EventScript_GiveOwedRockSmash
 	return
@@ -296,6 +306,16 @@ Earnest_ContestHall_ARHU_EventScript_TryGiveOwedPrizes::
 Earnest_ContestHall_ARHU_EventScript_GiveOwedSilkScarf::
 	msgbox Earnest_ContestHall_ARHU_Text_HereIsYourPrize, MSGBOX_DEFAULT
 	call Earnest_ContestHall_ARHU_EventScript_GiveSilkScarf
+	return
+
+Earnest_ContestHall_ARHU_EventScript_GiveOwedContestTM::
+	msgbox Earnest_ContestHall_ARHU_Text_HereIsYourPrize, MSGBOX_DEFAULT
+	call Earnest_ContestHall_ARHU_EventScript_GiveContestTM
+	return
+
+Earnest_ContestHall_ARHU_EventScript_GiveOwedContestDoll::
+	msgbox Earnest_ContestHall_ARHU_Text_HereIsYourPrize, MSGBOX_DEFAULT
+	call Earnest_ContestHall_ARHU_EventScript_GiveContestDoll
 	return
 
 Earnest_ContestHall_ARHU_EventScript_GiveOwedRockSmash::
@@ -603,27 +623,19 @@ Earnest_ContestHall_ARHU_Text_Intro_MiraAccord:
 	.string "That's my road, {PLAYER}.\n"
 	.string "Eevee and I decided in the Safari.$"
 
-Earnest_ContestHall_ARHU_Text_Intro_MiraPokeblockCase:
-	.string "Mira: Oh! Before I forget.\p"
-	.string "The hall gave every Safari rookie\n"
-	.string "a {POKEBLOCK} CASE, but they ran\l"
-	.string "out by lunchtime.\p"
-	.string "So I grabbed a spare one for you.\n"
-	.string "You owe me!$"
-
-Earnest_ContestHall_ARHU_Text_Intro_MiraExplainPokeblocks:
-	.string "Mira: Put BERRIES in one of those\n"
-	.string "BLENDERS over there and you get\l"
-	.string "{POKEBLOCK}S.\p"
+Earnest_ContestHall_ARHU_Text_Intro_MiraPokeblockTutorial:
+	.string "Mira: Westin gave you a {POKEBLOCK}\n"
+	.string "CASE too, right? Good. Here's how\l"
+	.string "{POKEBLOCK}S work.\p"
+	.string "Put BERRIES in one of those\n"
+	.string "BLENDERS over there. The better\l"
+	.string "your timing, the better the blocks.\p"
 	.string "Feed them to your partner and its\n"
-	.string "condition goes up. Cool, Beauty,\l"
-	.string "Cute, Smart, Tough…\p"
-	.string "The judges notice everything.$"
-
-Earnest_ContestHall_ARHU_Text_Intro_MiraCaseNoRoom:
-	.string "Mira: …Your bag's stuffed.\n"
-	.string "Ask the counter for one later!$"
-
+	.string "condition goes up: Cool, Beauty,\l"
+	.string "Cute, Smart, Tough.\p"
+	.string "Every POKéMON has a taste, so don't\n"
+	.string "overfeed. The judges notice\l"
+	.string "everything.$"
 Earnest_ContestHall_ARHU_Text_Intro_MiraChallenge:
 	.string "Mira: I already signed up. Any\n"
 	.string "NORMAL RANK show you enter here,\l"
@@ -635,6 +647,21 @@ Earnest_ContestHall_ARHU_Text_Intro_MiraChallenge:
 	.string "I'll be warming up backstage.\n"
 	.string "Don't keep me waiting, {PLAYER}!$"
 
+Earnest_ContestHall_ARHU_Text_ExplainContestTM:
+	.string "That is TM40, AERIAL ACE.\p"
+	.string "It never misses, and the crowd loves\n"
+	.string "a clean, graceful strike. Great for\l"
+	.string "the stage and still sharp in battle.$"
+
+Earnest_ContestHall_ARHU_Text_ExplainDoll:
+	.string "And one more thing, for the winner.\p"
+	.string "A JIGGLYPUFF DOLL! Decorate your SECRET\n"
+	.string "BASE with it. It was sent to your\l"
+	.string "PC.$"
+
+Earnest_ContestHall_ARHU_Text_DollNoRoom:
+	.string "Your PC has no room for a DECORATION.\n"
+	.string "Make space and see me at the counter.$"
 Earnest_ContestHall_ARHU_Text_PlayerWon_Mira:
 	.string "Mira: …Second place.\p"
 	.string "Eevee hit every beat. I was the\n"

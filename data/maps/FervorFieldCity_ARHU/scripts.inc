@@ -90,6 +90,7 @@ FervorFieldCity_ARHU_EventScript_MeetTheRival_Main::
 	waitmovement 0
 	msgbox FervorFieldCity_ARHU_Text_Rival_PokeblockCase, MSGBOX_DEFAULT
 	giveitem ITEM_POKEBLOCK_CASE
+	setflag FLAG_RECEIVED_POKEBLOCK_CASE
 	special GiveFervorFieldStarterPokeblocks
 	playfanfare MUS_OBTAIN_ITEM
 	message FervorFieldCity_ARHU_Text_ReceivedPokeblocks
@@ -1058,14 +1059,11 @@ FervorFieldCity_ARHU_Text_TipKid_FastText::
 	.string "Sometimes I get confused on where\n"
 	.string "I am though…$"
 
-FervorFieldCity_ARHU_Text_TipKid_Saving::
-	.string "You never know what could happen\n"
-	.string "next in these games!\p"
-	.string "That's why I SAVE a lot.\n"
-	.string "Open the START menu and pick SAVE!\p"
-	.string "I save before big moments, like\n"
-	.string "a tough battle or a new area.\p"
-	.string "Better safe than sorry!$"
+FervorFieldCity_ARHU_Text_TipKid_Saving:
+	.string "Did you know? Forty-three partners\n"
+	.string "were handed out in one week!\p"
+	.string "The SAFARI is huge. Save often,\n"
+	.string "and don't rush it.$"
 
 FervorFieldCity_ARHU_Text_Tanglewood_GoOnIn::
 	.string "Tanglewood: What are you waiting\n"

@@ -24,6 +24,9 @@ gSpecials::
 	def_special CleanupLinkRoomState
 	def_special ExitLinkRoom
 	def_special SetPlayerSecretBase
+	def_special SetPlayerApartmentBase
+	def_special EnterApartmentBase
+	def_special GetPlayerSecretBaseId
 	def_special CheckPlayerHasSecretBase
 	def_special EnterSecretBase
 	def_special ClearAndLeaveSecretBase
@@ -641,3 +644,29 @@ gSpecials::
 	def_special CheckAddCoins
 	def_special FervorFieldGetRivalStarterGroup
 	def_special GiveFervorFieldStarterPokeblocks
+	@ Earnest State campus life and classes (src/campus_life.c)
+	def_special CampusLife_SetupMapStudents
+	def_special CampusLife_IsTourDone
+	def_special CampusLife_FinishTour
+	def_special CampusLife_BufferName
+	def_special CampusLife_IntroLine
+	def_special CampusLife_Greet
+	def_special CampusLife_GetHangoutType
+	def_special CampusLife_Talk
+	def_special CampusLife_OpenWordPicker
+	def_special CampusLife_ReactToWord
+	def_special CampusLife_GetWordTone
+	def_special CampusLife_CheckGiftToday
+	def_special CampusLife_OpenGiftBag
+	def_special CampusLife_ReceiveGift
+	def_special CampusLife_HangoutIntro
+	def_special CampusLife_HangoutScene
+	def_special CampusLife_HangoutChoice
+	def_special CampusLife_Feelings
+	def_special CampusLife_CompleteEvent
+	def_special CampusLife_ClassDiscussion
+	def_special CampusLife_ClassResponse
+	def_special EarnestClasses_GetBadgeCount
+	def_special EarnestClasses_IsPassed
+	def_special EarnestClasses_MarkPassed
+	def_special EarnestClasses_IsExamReady

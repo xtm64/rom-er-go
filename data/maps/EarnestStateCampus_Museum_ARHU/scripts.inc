@@ -1,5 +1,39 @@
 EarnestStateCampus_Museum_ARHU_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, EarnestStateCampus_Museum_ARHU_OnTransition
 	.byte 0
+
+@ A new exhibit opens in the left display case for each badge. FLAG_TEMP_11/12 hide the empty slots.
+EarnestStateCampus_Museum_ARHU_OnTransition:
+	call_if_unset FLAG_BADGE01_GET, EarnestStateCampus_Museum_ARHU_EventScript_HideDojoExhibit
+	call_if_unset FLAG_BADGE02_GET, EarnestStateCampus_Museum_ARHU_EventScript_HideFossilExhibit
+	end
+
+EarnestStateCampus_Museum_ARHU_EventScript_HideDojoExhibit::
+	setflag FLAG_TEMP_11
+	return
+
+EarnestStateCampus_Museum_ARHU_EventScript_HideFossilExhibit::
+	setflag FLAG_TEMP_12
+	return
+
+EarnestStateCampus_Museum_ARHU_EventScript_DojoExhibit::
+	lockall
+	goto_if_unset FLAG_BADGE01_GET, EarnestStateCampus_Museum_ARHU_EventScript_EmptyCase
+	msgbox EarnestStateCampus_Museum_ARHU_Text_DojoExhibit, MSGBOX_DEFAULT
+	releaseall
+	end
+
+EarnestStateCampus_Museum_ARHU_EventScript_FossilExhibit::
+	lockall
+	goto_if_unset FLAG_BADGE02_GET, EarnestStateCampus_Museum_ARHU_EventScript_EmptyCase
+	msgbox EarnestStateCampus_Museum_ARHU_Text_FossilExhibit, MSGBOX_DEFAULT
+	releaseall
+	end
+
+EarnestStateCampus_Museum_ARHU_EventScript_EmptyCase::
+	msgbox EarnestStateCampus_Museum_ARHU_Text_EmptyCase, MSGBOX_DEFAULT
+	releaseall
+	end
 
 EarnestStateCampus_Museum_ARHU_EventScript_Greeter::
 	msgbox EarnestStateCampus_Museum_ARHU_Text_Greeter, MSGBOX_NPC
@@ -117,11 +151,41 @@ EarnestStateCampus_Museum_ARHU_Text_HollisDefeat:
 EarnestStateCampus_Museum_ARHU_Text_HollisAfter:
 	.string "BALTOY appear in ancient wall\n"
 	.string "paintings, living beside people.\p"
-	.string "Oh! I dropped a RARE BONE somewhere\n"
-	.string "near the back corner when we moved\l"
-	.string "exhibits last week.\p"
+	.string "Oh! I dropped a RARE BONE when we\n"
+	.string "moved exhibits last week.\p"
+	.string "It rolled into the far east corner,\n"
+	.string "past the APRICORN display.\p"
 	.string "If you find it, it's yours.\n"
 	.string "Collectors pay a fortune for them.$"
+
+EarnestStateCampus_Museum_ARHU_Text_EmptyCase:
+	.string "An empty display case.\p"
+	.string "A card reads: “New exhibit coming\n"
+	.string "soon! Donated by the region's GYMS.”$"
+
+EarnestStateCampus_Museum_ARHU_Text_DojoExhibit:
+	.string "“THE DOJO BADGE:\n"
+	.string "EARNEST'S TWO ROADS”\p"
+	.string "A bronze MAKUHITA, cast from the\n"
+	.string "first POKéMON THRESH ever trained.\p"
+	.string "“EARNEST honors two crafts: the\n"
+	.string "fists of the DOJO and the grace of\l"
+	.string "the CONTEST stage.\p"
+	.string "Master either one, and the DOJO\n"
+	.string "BADGE is yours.”\p"
+	.string "A note in the corner: “FIGHTING\n"
+	.string "moves hit NORMAL, ROCK, STEEL, ICE\l"
+	.string "and DARK types super hard.”$"
+
+EarnestStateCampus_Museum_ARHU_Text_FossilExhibit:
+	.string "“BONES OF THE OLD REGION”\p"
+	.string "Fossils dug up by H. HOLLIS's\n"
+	.string "archaeology students.\p"
+	.string "“Long ago, POKéMON like these\n"
+	.string "roamed this land.\p"
+	.string "Scientists can bring some fossils\n"
+	.string "back to life. Others, like the RARE\l"
+	.string "BONE, are treasured by collectors.”$"
 
 EarnestStateCampus_Museum_ARHU_Text_FieldTripKid:
 	.string "We're on a field trip! Teacher says\n"

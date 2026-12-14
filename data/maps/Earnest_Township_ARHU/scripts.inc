@@ -28,6 +28,28 @@ Earnest_Township_ARHU_EventScript_GymRival::
 	waitmovement 0
 	msgbox Earnest_Township_ARHU_Text_Westin_Challenge, MSGBOX_DEFAULT
 	closemessage
+	opendoor 38, 24
+	waitdooranim
+	clearflag FLAG_HIDE_EARNEST_TOWNSHIP_THRESH
+	addobject LOCALID_EARNEST_TOWNSHIP_THRESH
+	playse SE_PIN
+	applymovement LOCALID_EARNEST_TOWNSHIP_THRESH, Common_Movement_ExclamationMark
+	waitmovement LOCALID_EARNEST_TOWNSHIP_THRESH
+	msgbox Earnest_Township_ARHU_Text_Thresh_HoldOn, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_EARNEST_TOWNSHIP_RIVAL, Common_Movement_FaceUp
+	waitmovement LOCALID_EARNEST_TOWNSHIP_RIVAL
+	msgbox Earnest_Township_ARHU_Text_Westin_Grudging, MSGBOX_DEFAULT
+	closemessage
+	special HealPlayerParty
+	msgbox Earnest_Township_ARHU_Text_Thresh_Healed, MSGBOX_DEFAULT
+	closemessage
+	removeobject LOCALID_EARNEST_TOWNSHIP_THRESH
+	setflag FLAG_HIDE_EARNEST_TOWNSHIP_THRESH
+	closedoor 38, 24
+	waitdooranim
+	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
+	waitmovement 0
 	setflag FLAG_FERVOR_FIELD_RIVAL_NO_WHITEOUT
 	goto_if_eq VAR_FERVOR_FIELD_WESTIN_STARTER, SPECIES_SQUIRTLE, Earnest_Township_ARHU_EventScript_GymRival_BattleSquirtle
 	goto_if_eq VAR_FERVOR_FIELD_WESTIN_STARTER, SPECIES_SPRIGATITO, Earnest_Township_ARHU_EventScript_GymRival_BattleSprigatito
@@ -63,9 +85,6 @@ Earnest_Township_ARHU_EventScript_GymRival_AfterBattle::
 	waitdooranim
 	clearflag FLAG_HIDE_EARNEST_TOWNSHIP_THRESH
 	addobject LOCALID_EARNEST_TOWNSHIP_THRESH
-	playse SE_PIN
-	applymovement LOCALID_EARNEST_TOWNSHIP_THRESH, Common_Movement_ExclamationMark
-	waitmovement LOCALID_EARNEST_TOWNSHIP_THRESH
 	msgbox Earnest_Township_ARHU_Text_Thresh_Observes, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_EARNEST_TOWNSHIP_RIVAL, Common_Movement_FaceUp
@@ -112,6 +131,21 @@ Earnest_Township_ARHU_Text_Westin_Challenge:
 	.string "I've been training nonstop, and I\n"
 	.string "want to see how far I've come.\p"
 	.string "Let's battle!$"
+
+Earnest_Township_ARHU_Text_Thresh_HoldOn:
+	.string "Thresh: Hold on, Westin.\p"
+	.string "{PLAYER} only just finished a hard\n"
+	.string "battle with me. Have some restraint\l"
+	.string "and let me heal their POKéMON.$"
+
+Earnest_Township_ARHU_Text_Westin_Grudging:
+	.string "Westin: …Tch. Fine.\p"
+	.string "Hurry it up. I've been waiting.$"
+
+Earnest_Township_ARHU_Text_Thresh_Healed:
+	.string "Thresh: There. Your POKéMON are\n"
+	.string "fully rested.\p"
+	.string "Fight with a clear head, {PLAYER}.$"
 
 Earnest_Township_ARHU_Text_Westin_Defeat:
 	.string "Westin: What?! Again?!$"
@@ -216,10 +250,11 @@ Earnest_Township_ARHU_EventScript_ContestHallSign::
 	end
 
 Earnest_Township_ARHU_Text_ForestAllAround:
-	.string "Nothing but forest all around\n"
-	.string "EARNEST TOWNSHIP.\p"
-	.string "It's peaceful, and I like it that\n"
-	.string "way.$"
+	.string "Forty-three SAFARI partners went\n"
+	.string "out in one week, and every one of\l"
+	.string "them came through EARNEST.\p"
+	.string "The SAFARI is no weekend hike.\n"
+	.string "The forest swallows the unprepared.$"
 
 Earnest_Township_ARHU_Text_GymLeaderTough:
 	.string "The GYM LEADER here is no pushover.\n"

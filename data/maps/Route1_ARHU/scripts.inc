@@ -41,7 +41,7 @@ Route1_ARHU_EventScript_HoltAmbush::
 	waitmovement 0
 	applymovement LOCALID_ROUTE1_HOLT, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
-	msgbox Route1_ARHU_Text_Holt_GimmeYourPokemon, MSGBOX_DEFAULT
+	msgbox Route1_ARHU_Text_Westin_NoYouCantHaveIt, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_ROUTE1_HOLT, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
@@ -49,7 +49,9 @@ Route1_ARHU_EventScript_HoltAmbush::
 	closemessage
 	msgbox Route1_ARHU_Text_Westin_CatchTheRealThing, MSGBOX_DEFAULT
 	closemessage
-	msgbox Route1_ARHU_Text_Holt_ThirtyBalls, MSGBOX_DEFAULT
+	msgbox Route1_ARHU_Text_Westin_ThirtyBalls, MSGBOX_DEFAULT
+	closemessage
+	msgbox Route1_ARHU_Text_Holt_ScrewHim, MSGBOX_DEFAULT
 	closemessage
 	msgbox Route1_ARHU_Text_Mira_ItsForTheBerry, MSGBOX_DEFAULT
 	closemessage
@@ -280,12 +282,16 @@ Route1_ARHU_EventScript_HoltAmbush_Rescue::
 	closemessage
 	msgbox Route1_ARHU_Text_Mira_ItKeptLookingBack, MSGBOX_DEFAULT
 	closemessage
+	call_if_eq VAR_TEMP_2, 0, Route1_ARHU_EventScript_HoltAmbush_WestinFacesPlayer_Westin
+	call_if_eq VAR_TEMP_2, 1, Route1_ARHU_EventScript_HoltAmbush_WestinFacesPlayer_Mira
 	msgbox Route1_ARHU_Text_Westin_DontMakeMeFeelBad, MSGBOX_DEFAULT
 	closemessage
 	@ They only just met, so they head out separately: Westin races off first, Mira takes her time
 	call_if_eq VAR_TEMP_2, 0, Route1_ARHU_EventScript_HoltAmbush_WestinLeaves_FromPlayer
 	call_if_eq VAR_TEMP_2, 1, Route1_ARHU_EventScript_HoltAmbush_WestinLeaves_FromSide
 	removeobject LOCALID_ROUTE1_WESTIN
+	call_if_eq VAR_TEMP_2, 0, Route1_ARHU_EventScript_HoltAmbush_MiraFacesPlayer_Westin
+	call_if_eq VAR_TEMP_2, 1, Route1_ARHU_EventScript_HoltAmbush_MiraFacesPlayer_Mira
 	msgbox Route1_ARHU_Text_Mira_OwnPace, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_ROUTE1_MIRA, Route1_ARHU_Movement_MiraLeave
@@ -344,6 +350,27 @@ Route1_ARHU_EventScript_HoltAmbush_FriendsGather_Westin::
 Route1_ARHU_EventScript_HoltAmbush_FriendsGather_Mira::
 	applymovement LOCALID_ROUTE1_WESTIN, Route1_ARHU_Movement_WestinComeOver
 	waitmovement 0
+	applymovement LOCALID_ROUTE1_MIRA, Common_Movement_FaceUp
+	waitmovement 0
+	return
+
+@ Goodbyes: whoever is talking turns to face the player first
+Route1_ARHU_EventScript_HoltAmbush_WestinFacesPlayer_Westin::
+	applymovement LOCALID_ROUTE1_WESTIN, Common_Movement_FaceDown
+	waitmovement 0
+	return
+
+Route1_ARHU_EventScript_HoltAmbush_WestinFacesPlayer_Mira::
+	applymovement LOCALID_ROUTE1_WESTIN, Route1_ARHU_Movement_WestinStepToPlayer
+	waitmovement 0
+	return
+
+Route1_ARHU_EventScript_HoltAmbush_MiraFacesPlayer_Westin::
+	applymovement LOCALID_ROUTE1_MIRA, Route1_ARHU_Movement_MiraStepToPlayer
+	waitmovement 0
+	return
+
+Route1_ARHU_EventScript_HoltAmbush_MiraFacesPlayer_Mira::
 	applymovement LOCALID_ROUTE1_MIRA, Common_Movement_FaceUp
 	waitmovement 0
 	return
@@ -533,6 +560,18 @@ Route1_ARHU_Movement_WestinComeOver:
 	face_down
 	step_end
 
+@ Mira pick: Westin (40,15) -> (41,15), turning to face the player for his goodbye
+Route1_ARHU_Movement_WestinStepToPlayer:
+	walk_right
+	face_down
+	step_end
+
+@ Westin pick: Mira (40,17) -> (41,17), turning to face the player for her goodbye
+Route1_ARHU_Movement_MiraStepToPlayer:
+	walk_right
+	face_up
+	step_end
+
 @ Westin pick: Westin (41,15) -> (40,15) -> down to row 16 -> west
 Route1_ARHU_Movement_WestinLeave_FromPlayer:
 	walk_fast_left
@@ -549,8 +588,9 @@ Route1_ARHU_Movement_WestinLeave_FromPlayer:
 	set_invisible
 	step_end
 
-@ Mira pick: Westin (40,15) down to row 16 -> west
+@ Mira pick: Westin (41,15) -> (40,15) -> down to row 16 -> west
 Route1_ARHU_Movement_WestinLeave_FromSide:
+	walk_fast_left
 	walk_fast_down
 	walk_fast_left
 	walk_fast_left
@@ -565,7 +605,7 @@ Route1_ARHU_Movement_WestinLeave_FromSide:
 	set_invisible
 	step_end
 
-@ Mira, from (40,17) or (41,17), heads off west along row 17 at her own pace
+@ Mira, from (41,17), heads off west along row 17 at her own pace
 Route1_ARHU_Movement_MiraLeave:
 	walk_left
 	walk_left
@@ -609,22 +649,23 @@ Route1_ARHU_EventScript_CoolMonsLass::
 	end
 
 Route1_ARHU_Text_HurtMonsYoungster:
-	.string "I'm looking for Pokémon, but my\n"
+	.string "I'm looking for POKéMON, but my\n"
 	.string "partner keeps getting hurt.\p"
-	.string "I have to run back to the Pokémon\n"
-	.string "Center every time!$"
+	.string "The SAFARI challenge is a lot bigger\n"
+	.string "than I thought. I have to run back\l"
+	.string "to the POKéMON CENTER every time!$"
 
 Route1_ARHU_Text_CoolMonsLass:
-	.string "Where are the cool Pokémon?\n"
-	.string "I bet they're further in.\p"
-	.string "I bet I'll be able to take on more\n"
-	.string "Trainers with more Pokémon!$"
+	.string "Everyone out here got a SAFARI\n"
+	.string "partner, and everyone is training.\p"
+	.string "Rookies who rush end up sleeping\n"
+	.string "in the CENTER. Slow and steady!$"
 
 @ Holt ambush text. STR_VAR_1 = Westin's starter, STR_VAR_2 = the player's starter.
 
-Route1_ARHU_Text_Holt_GimmeYourPokemon::
-	.string "Holt: Hand it over, Westin!\n"
-	.string "Gimme your Pokémon!$"
+Route1_ARHU_Text_Westin_NoYouCantHaveIt::
+	.string "Westin: No, I said you can't\n"
+	.string "have it!$"
 
 Route1_ARHU_Text_Holt_WhyOnlyOne::
 	.string "Holt: Why should I only have one\n"
@@ -637,14 +678,19 @@ Route1_ARHU_Text_Westin_CatchTheRealThing::
 	.string "Westin: Then go catch your own!\n"
 	.string "Oh wait, you couldn't!$"
 
-Route1_ARHU_Text_Holt_ThirtyBalls::
-	.string "Holt: Thirty Poké Balls!\n"
+Route1_ARHU_Text_Westin_ThirtyBalls::
+	.string "Westin: Thirty Poké Balls!\n"
 	.string "Twenty-seven starters!\p"
-	.string "And not ONE of them would let me\n"
+	.string "And not ONE of them would let you\n"
 	.string "catch it!\p"
-	.string "The old man had to hand me this\n"
-	.string "walking trash can so I wouldn't\l"
+	.string "The old man had to hand you that\n"
+	.string "walking trash can so you wouldn't\l"
 	.string "leave empty-handed!$"
+
+Route1_ARHU_Text_Holt_ScrewHim::
+	.string "Holt: Screw him! I didn't like them\n"
+	.string "anyhow! All of them would just run\l"
+	.string "soon as I got close!$"
 
 Route1_ARHU_Text_Mira_ItsForTheBerry::
 	.string "Mira: Maybe because you swung your\n"
@@ -776,7 +822,7 @@ Route1_ARHU_Text_Tanglewood_ItChoseYou::
 	.string "Not one would let you near it.\p"
 	.string "So I gave you my own Zigzagoon,\n"
 	.string "so you would not leave alone.\p"
-	.string "It has stood by you ever since.\n"
+	.string "It took a liking to you instantly.\n"
 	.string "And this is how you thank it?\l"
 	.string "By taking someone else's partner?$"
 

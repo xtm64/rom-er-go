@@ -1,5 +1,18 @@
 EarnestStateCampus_HealthCenter_ARHU_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, EarnestStateCampus_HealthCenter_ARHU_OnTransition_CampusLife
 	.byte 0
+
+@ Campus Life students who hang out here (see data/scripts/campus_life.inc)
+EarnestStateCampus_HealthCenter_ARHU_OnTransition_CampusLife:
+	setvar VAR_0x8004, CAMPUS_LOC_CAREER
+	setvar VAR_0x8005, CAMPUS_STUDENT_NURSE
+	special CampusLife_SetupMapStudents
+	end
+
+EarnestStateCampus_HealthCenter_ARHU_EventScript_CampusStudent2::
+	setvar VAR_0x8004, CAMPUS_STUDENT_NURSE
+	goto CampusLife_EventScript_Student
+	end
 
 EarnestStateCampus_HealthCenter_ARHU_EventScript_Nurse::
 	setvar VAR_0x800B, LOCALID_EARNEST_STATE_HEALTH_NURSE

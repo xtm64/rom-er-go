@@ -894,13 +894,14 @@
 #define TRAINER_ROUTE1_HOLT                 887
 #define TRAINER_ROUTE1_GOON_ROOK            888
 #define TRAINER_ROUTE1_GOON_DASH            889
+#define TRAINER_EARNEST_STATE_SIMONE        890
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, trainer flag space is shared with the system flags that follow it
 //       (constants/flags.h). Raising MAX_TRAINERS_COUNT shifts them up, so unused flags at the end of the system block were removed to compensate.
 //       Any further trainers need more unused flags removed there, or more saveblock space.
 
-#define TRAINERS_COUNT_EMERALD     890
-#define MAX_TRAINERS_COUNT_EMERALD 890
+#define TRAINERS_COUNT_EMERALD     891
+#define MAX_TRAINERS_COUNT_EMERALD 891
 
 #if IS_FRLG
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG

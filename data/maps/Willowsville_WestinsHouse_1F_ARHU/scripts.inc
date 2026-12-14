@@ -11,6 +11,15 @@ Willowsville_WestinsHouse_1F_ARHU_EventScript_Mom::
 Willowsville_WestinsHouse_1F_ARHU_EventScript_MomHeal::
 	msgbox Willowsville_WestinsHouse_1F_ARHU_Text_YouShouldTakeQuickRest
 	closemessage
+	goto_if_set FLAG_RECEIVED_WESTINS_MOM_MONEY, Willowsville_WestinsHouse_1F_ARHU_EventScript_MomHealOnly
+	addmoney 1000
+	setflag FLAG_RECEIVED_WESTINS_MOM_MONEY
+	msgbox Willowsville_WestinsHouse_1F_ARHU_Text_MomMoney, MSGBOX_DEFAULT
+	closemessage
+	goto Willowsville_WestinsHouse_1F_ARHU_EventScript_MomHealOnly
+	end
+
+Willowsville_WestinsHouse_1F_ARHU_EventScript_MomHealOnly::
 	call Common_EventScript_OutOfCenterPartyHeal
 	setrespawn HEAL_LOCATION_WILLOWSVILLE
 	msgbox Willowsville_WestinsHouse_1F_ARHU_Text_LookingGreatTakeCare
@@ -38,6 +47,10 @@ Willowsville_WestinsHouse_1F_ARHU_Text_YouShouldTakeQuickRest::
 	.string "about you.\p"
 	.string "You should take a quick rest.\n"
 	.string "Come sit by the stove.$"
+
+Willowsville_WestinsHouse_1F_ARHU_Text_MomMoney::
+	.string "Westin would want you to have\n"
+	.string "this. Here, ¥1000 for the road!$"
 
 Willowsville_WestinsHouse_1F_ARHU_Text_LookingGreatTakeCare::
 	.string "Oh, good! You and your\n"

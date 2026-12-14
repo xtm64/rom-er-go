@@ -1,5 +1,32 @@
 EarnestStateCampus_AdminHall_ARHU_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, EarnestStateCampus_AdminHall_ARHU_OnTransition_CampusLife
 	.byte 0
+
+@ Campus Life students who hang out here (see data/scripts/campus_life.inc)
+EarnestStateCampus_AdminHall_ARHU_OnTransition_CampusLife:
+	setvar VAR_0x8004, CAMPUS_LOC_UNION
+	special CampusLife_SetupMapStudents
+	end
+
+EarnestStateCampus_AdminHall_ARHU_EventScript_CampusStudent0::
+	setvar VAR_0x8004, CAMPUS_STUDENT_RESEARCHER
+	goto CampusLife_EventScript_Student
+	end
+
+EarnestStateCampus_AdminHall_ARHU_EventScript_CampusStudent1::
+	setvar VAR_0x8004, CAMPUS_STUDENT_JOURNALIST
+	goto CampusLife_EventScript_Student
+	end
+
+EarnestStateCampus_AdminHall_ARHU_EventScript_CampusStudent2::
+	setvar VAR_0x8004, CAMPUS_STUDENT_NURSE
+	goto CampusLife_EventScript_Student
+	end
+
+EarnestStateCampus_AdminHall_ARHU_EventScript_CampusStudent3::
+	setvar VAR_0x8004, CAMPUS_STUDENT_BATTLER
+	goto CampusLife_EventScript_Student
+	end
 
 EarnestStateCampus_AdminHall_ARHU_EventScript_Receptionist::
 	msgbox EarnestStateCampus_AdminHall_ARHU_Text_Receptionist, MSGBOX_NPC

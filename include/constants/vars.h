@@ -116,32 +116,32 @@
 #define VAR_SOOTOPOLIS_CITY_STATE                        0x405E
 #define VAR_EVER_GRANDE_CITY_STATE                       0x405F // Unused Var
 #define VAR_ROUTE101_STATE                               0x4060
-#define VAR_ROUTE102_STATE                               0x4061 // Unused Var
-#define VAR_ROUTE103_STATE                               0x4062 // Unused Var
+#define VAR_EARNEST_CLASSES                              0x4061 // Earnest State classes: bits 0-7 class N passed, bit 8 midterm passed, bit 9 final passed (was VAR_ROUTE102_STATE)
+#define VAR_CAMPUS_STATE                                 0x4062 // Earnest State campus life: bit 0 setup done, bit 1 tour done, bits 2-3 student who likes both, bits 4-7 last class discussion student (was VAR_ROUTE103_STATE)
 #define VAR_ROUTE104_STATE                               0x4063
-#define VAR_ROUTE105_STATE                               0x4064 // Unused Var
-#define VAR_ROUTE106_STATE                               0x4065 // Unused Var
-#define VAR_ROUTE107_STATE                               0x4066 // Unused Var
-#define VAR_ROUTE108_STATE                               0x4067 // Unused Var
-#define VAR_ROUTE109_STATE                               0x4068 // Unused Var
+#define VAR_CAMPUS_PLAYER_STYLE                          0x4064 // Player conversation tendencies: 4 signed nibbles (social, imagination, spontaneity, competitiveness) (was VAR_ROUTE105_STATE)
+#define VAR_CAMPUS_STUDENT_0_ID                          0x4065 // Campus student 0 (Researcher) identity, see campus_life.h (was VAR_ROUTE106_STATE)
+#define VAR_CAMPUS_STUDENT_1_ID                          0x4066 // Campus student 1 (Journalist) identity (was VAR_ROUTE107_STATE)
+#define VAR_CAMPUS_STUDENT_2_ID                          0x4067 // Campus student 2 (Nurse) identity (was VAR_ROUTE108_STATE)
+#define VAR_CAMPUS_STUDENT_3_ID                          0x4068 // Campus student 3 (Battler) identity (was VAR_ROUTE109_STATE)
 #define VAR_ROUTE110_STATE                               0x4069
-#define VAR_ROUTE111_STATE                               0x406A // Unused Var
-#define VAR_ROUTE112_STATE                               0x406B // Unused Var
-#define VAR_ROUTE113_STATE                               0x406C // Unused Var
-#define VAR_ROUTE114_STATE                               0x406D // Unused Var
-#define VAR_ROUTE115_STATE                               0x406E // Unused Var
+#define VAR_CAMPUS_STUDENT_0_BOND                        0x406A // Campus student 0 affinity (low byte) and trust (high byte) (was VAR_ROUTE111_STATE)
+#define VAR_CAMPUS_STUDENT_1_BOND                        0x406B // Campus student 1 affinity/trust (was VAR_ROUTE112_STATE)
+#define VAR_CAMPUS_STUDENT_2_BOND                        0x406C // Campus student 2 affinity/trust (was VAR_ROUTE113_STATE)
+#define VAR_CAMPUS_STUDENT_3_BOND                        0x406D // Campus student 3 affinity/trust (was VAR_ROUTE114_STATE)
+#define VAR_CAMPUS_STUDENT_0_HEART                       0x406E // Campus student 0 romance (bits 0-6), status (7-8), special events seen (9-12) (was VAR_ROUTE115_STATE)
 #define VAR_ROUTE116_STATE                               0x406F
-#define VAR_ROUTE117_STATE                               0x4070 // Unused Var
+#define VAR_CAMPUS_STUDENT_1_HEART                       0x4070 // Campus student 1 romance/status/events (was VAR_ROUTE117_STATE)
 #define VAR_ROUTE118_STATE                               0x4071
 #define VAR_ROUTE119_STATE                               0x4072
-#define VAR_ROUTE120_STATE                               0x4073 // Unused Var
+#define VAR_CAMPUS_STUDENT_2_HEART                       0x4073 // Campus student 2 romance/status/events (was VAR_ROUTE120_STATE)
 #define VAR_ROUTE121_STATE                               0x4074
-#define VAR_ROUTE122_STATE                               0x4075 // Unused Var
-#define VAR_ROUTE123_STATE                               0x4076 // Unused Var
-#define VAR_ROUTE124_STATE                               0x4077 // Unused Var
-#define VAR_ROUTE125_STATE                               0x4078 // Unused Var
-#define VAR_ROUTE126_STATE                               0x4079 // Unused Var
-#define VAR_ROUTE127_STATE                               0x407A // Unused Var
+#define VAR_CAMPUS_STUDENT_3_HEART                       0x4075 // Campus student 3 romance/status/events (was VAR_ROUTE122_STATE)
+#define VAR_CAMPUS_STUDENT_0_LAST_GIFT                   0x4076 // Campus student 0 last gifted item (anti gift farming) (was VAR_ROUTE123_STATE)
+#define VAR_CAMPUS_STUDENT_1_LAST_GIFT                   0x4077 // Campus student 1 last gifted item (was VAR_ROUTE124_STATE)
+#define VAR_CAMPUS_STUDENT_2_LAST_GIFT                   0x4078 // Campus student 2 last gifted item (was VAR_ROUTE125_STATE)
+#define VAR_CAMPUS_STUDENT_3_LAST_GIFT                   0x4079 // Campus student 3 last gifted item (was VAR_ROUTE126_STATE)
+#define VAR_EARNEST_STATE_SCENE                          0x407A // Earnest State scripted scene to start on the next frame (EARNEST_SCENE_*, constants/campus_life.h) (was VAR_ROUTE127_STATE)
 #define VAR_ROUTE128_STATE                               0x407B
 #define VAR_ROUTE129_STATE                               0x407C // Unused Var
 #define VAR_ROUTE130_STATE                               0x407D // Unused Var

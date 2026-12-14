@@ -274,6 +274,55 @@
       "elevation": 0,
       "dest_map": "MAP_ROUTE1_CYCLING_ROAD_ARHU",
       "dest_warp_id": "18"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_EARNEST_COLLECTORS_HOUSE_ARHU",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 36,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_EARNEST_BERRY_FARMERS_HOUSE_ARHU",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 12,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_EARNEST_RETIRED_JUDGES_HOUSE_ARHU",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 39,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_EARNEST_SAFARI_ROOKIES_HOUSE_ARHU",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 53,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_EARNEST_APARTMENT_ARHU",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 45,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_EARNEST_CONTEST_FANS_HOUSE_ARHU",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 54,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_EARNEST_REPORTERS_HOUSE_ARHU",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

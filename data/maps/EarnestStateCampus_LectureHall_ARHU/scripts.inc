@@ -2,38 +2,7 @@ EarnestStateCampus_LectureHall_ARHU_MapScripts::
 	.byte 0
 
 EarnestStateCampus_LectureHall_ARHU_EventScript_Professor::
-	lock
-	faceplayer
-	goto_if_set FLAG_RECEIVED_EARNEST_STATE_WISE_GLASSES, EarnestStateCampus_LectureHall_ARHU_EventScript_ProfessorAfter
-	msgbox EarnestStateCampus_LectureHall_ARHU_Text_ProfessorOfferQuiz, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, EarnestStateCampus_LectureHall_ARHU_EventScript_ProfessorDeclined
-	msgbox EarnestStateCampus_LectureHall_ARHU_Text_QuizQuestion1, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, EarnestStateCampus_LectureHall_ARHU_EventScript_QuizWrong
-	msgbox EarnestStateCampus_LectureHall_ARHU_Text_QuizQuestion2, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, EarnestStateCampus_LectureHall_ARHU_EventScript_QuizWrong
-	msgbox EarnestStateCampus_LectureHall_ARHU_Text_QuizQuestion3, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, EarnestStateCampus_LectureHall_ARHU_EventScript_QuizWrong
-	msgbox EarnestStateCampus_LectureHall_ARHU_Text_QuizPassed, MSGBOX_DEFAULT
-	giveitem ITEM_WISE_GLASSES
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_EARNEST_STATE_WISE_GLASSES
-	msgbox EarnestStateCampus_LectureHall_ARHU_Text_ExplainWiseGlasses, MSGBOX_DEFAULT
-	release
-	end
-
-EarnestStateCampus_LectureHall_ARHU_EventScript_ProfessorDeclined::
-	msgbox EarnestStateCampus_LectureHall_ARHU_Text_ProfessorDeclined, MSGBOX_DEFAULT
-	release
-	end
-
-EarnestStateCampus_LectureHall_ARHU_EventScript_QuizWrong::
-	msgbox EarnestStateCampus_LectureHall_ARHU_Text_QuizWrong, MSGBOX_DEFAULT
-	release
-	end
-
-EarnestStateCampus_LectureHall_ARHU_EventScript_ProfessorAfter::
-	msgbox EarnestStateCampus_LectureHall_ARHU_Text_ProfessorAfter, MSGBOX_DEFAULT
-	release
+	goto EarnestClasses_EventScript_Professor
 	end
 
 EarnestStateCampus_LectureHall_ARHU_EventScript_Quinn::
@@ -77,58 +46,6 @@ EarnestStateCampus_LectureHall_ARHU_EventScript_Blackboard::
 EarnestStateCampus_LectureHall_ARHU_EventScript_Notebook::
 	msgbox EarnestStateCampus_LectureHall_ARHU_Text_Notebook, MSGBOX_SIGN
 	end
-
-EarnestStateCampus_LectureHall_ARHU_Text_ProfessorOfferQuiz:
-	.string "Ah, a visitor! Welcome to BATTLE\n"
-	.string "THEORY 201. I'm PROFESSOR ROWE.\p"
-	.string "Today's lesson: types and status\n"
-	.string "conditions.\p"
-	.string "Care to take my pop quiz?\n"
-	.string "Three questions, true or false.$"
-
-EarnestStateCampus_LectureHall_ARHU_Text_ProfessorDeclined:
-	.string "No? The quiz will be here when\n"
-	.string "you're ready. Knowledge never\l"
-	.string "expires!$"
-
-EarnestStateCampus_LectureHall_ARHU_Text_QuizQuestion1:
-	.string "Question one! Answer YES for true.\p"
-	.string "GROUND-type POKéMON are completely\n"
-	.string "immune to ELECTRIC-type moves.\p"
-	.string "True?$"
-
-EarnestStateCampus_LectureHall_ARHU_Text_QuizQuestion2:
-	.string "Correct! Question two!\p"
-	.string "A burned POKéMON's SPECIAL moves\n"
-	.string "deal only half damage.\p"
-	.string "True?$"
-
-EarnestStateCampus_LectureHall_ARHU_Text_QuizQuestion3:
-	.string "Correct! A burn halves PHYSICAL\n"
-	.string "damage, not special. Final one!\p"
-	.string "STEEL-type POKéMON can't be\n"
-	.string "poisoned by TOXIC.\p"
-	.string "True?$"
-
-EarnestStateCampus_LectureHall_ARHU_Text_QuizWrong:
-	.string "Hmm, not quite!\p"
-	.string "Review the blackboard, then come\n"
-	.string "take the quiz again.$"
-
-EarnestStateCampus_LectureHall_ARHU_Text_QuizPassed:
-	.string "Correct! A perfect score!\p"
-	.string "Every great scholar needs a good\n"
-	.string "pair of glasses. Here!$"
-
-EarnestStateCampus_LectureHall_ARHU_Text_ExplainWiseGlasses:
-	.string "WISE GLASSES boost the power of a\n"
-	.string "POKéMON's special moves.\p"
-	.string "Think sharp, battle sharp!$"
-
-EarnestStateCampus_LectureHall_ARHU_Text_ProfessorAfter:
-	.string "Keep studying! A Trainer who knows\n"
-	.string "their types can topple a stronger\l"
-	.string "opponent.$"
 
 EarnestStateCampus_LectureHall_ARHU_Text_QuinnChallenge:
 	.string "I'm QUINN, the teaching assistant.\n"
