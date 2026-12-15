@@ -1854,3 +1854,27 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/Route3_ARHU/scripts.inc"
 
 	.include "data/maps/Route4_ARHU/scripts.inc"
+
+        .include "data/maps/GenevieveMtn_ForestTrail_ARHU/scripts.inc"
+
+        .include "data/maps/IkpeeValley_ARHU/scripts.inc"
+
+        .include "data/maps/GenevieveMtn_SplitTerrain_ARHU/scripts.inc"
+
+        .include "data/maps/GenevieveMtn_Cave_ARHU/scripts.inc"
+
+        .include "data/maps/GenevieveMtn_Hollow_ARHU/scripts.inc"
+
+        .include "data/maps/GenevieveMtn_DeepPass_ARHU/scripts.inc"
+
+        .include "data/maps/IkpeeValley_PokemonCenter_1F_ARHU/scripts.inc"
+
+        .include "data/maps/IkpeeValley_PokemonCenter_2F_ARHU/scripts.inc"
+
+        .include "data/maps/IkpeeValley_Mart_ARHU/scripts.inc"
+
+        .include "data/maps/IkpeeValley_RangerLodge_ARHU/scripts.inc"
+
+        .include "data/maps/IkpeeValley_Gym_ARHU/scripts.inc"
+
+        .include "data/maps/IkpeeValley_House_ARHU/scripts.inc"

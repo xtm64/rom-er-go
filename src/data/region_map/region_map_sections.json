@@ -1654,6 +1654,14 @@
     {
       "id": "MAPSEC_EARNEST_TOWNSHIP",
       "name": "EARNEST TWP."
+    },
+    {
+      "id": "MAPSEC_IKPEE_VALLEY",
+      "name": "IKPEE VALLEY"
+    },
+    {
+      "id": "MAPSEC_GENEVIEVE_MTN",
+      "name": "GENEVIEVE MTN."
     }
   ]
 }

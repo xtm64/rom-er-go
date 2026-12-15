@@ -896,12 +896,36 @@
 #define TRAINER_ROUTE1_GOON_DASH            889
 #define TRAINER_EARNEST_STATE_SIMONE        890
 
+#define TRAINER_ROUTE3_ARHU_CODY                891
+#define TRAINER_ROUTE3_ARHU_TESS                892
+#define TRAINER_ROUTE3_ARHU_MARCUS              893
+#define TRAINER_ROUTE3_ARHU_JOLENE              894
+#define TRAINER_ROUTE3_ARHU_DWIGHT              895
+#define TRAINER_IKPEE_GYM_VICTORIA              896
+#define TRAINER_IKPEE_GYM_ROWAN                 897
+#define TRAINER_IKPEE_GYM_SAGE                  898
+#define TRAINER_IKPEE_GYM_ELLIS                 899
+#define TRAINER_IKPEE_GYM_JUNIPER               900
+#define TRAINER_GENEVIEVE_FOREST_BRADY          901
+#define TRAINER_GENEVIEVE_FOREST_NADIA          902
+#define TRAINER_GENEVIEVE_FOREST_KOJI           903
+#define TRAINER_GENEVIEVE_FOREST_LENA           904
+#define TRAINER_ORION_GRUNT_FOREST_1            905
+#define TRAINER_ORION_GRUNT_FOREST_2            906
+#define TRAINER_GENEVIEVE_SPLIT_HAROLD          907
+#define TRAINER_GENEVIEVE_SPLIT_PRIYA           908
+#define TRAINER_ORION_GRUNT_SPLIT               909
+#define TRAINER_GENEVIEVE_CAVE_OTIS             910
+#define TRAINER_GENEVIEVE_CAVE_MAEVE            911
+#define TRAINER_GENEVIEVE_DEEP_SILAS            912
+#define TRAINER_GENEVIEVE_PEAK_ABRAMS           913
+
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, trainer flag space is shared with the system flags that follow it
 //       (constants/flags.h). Raising MAX_TRAINERS_COUNT shifts them up, so unused flags at the end of the system block were removed to compensate.
 //       Any further trainers need more unused flags removed there, or more saveblock space.
 
-#define TRAINERS_COUNT_EMERALD     891
-#define MAX_TRAINERS_COUNT_EMERALD 891
+#define TRAINERS_COUNT_EMERALD     914
+#define MAX_TRAINERS_COUNT_EMERALD 914
 
 #if IS_FRLG
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG

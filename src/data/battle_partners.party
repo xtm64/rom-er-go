@@ -92,3 +92,61 @@ AI: Basic Trainer
 Sprigatito
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+/* Genevieve Mtn partners. Victoria joins the player against the Orion blockade (GenevieveMtn_ForestTrail_ARHU);
+   Mira fights beside the player while she follows them out of the Hollow (NPC follower battle partner). */
+=== PARTNER_IKPEE_VICTORIA ===
+Name: VICTORIA
+Class: Leader
+Pic: May
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+Lilligant
+Level: 22
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Stun Spore
+- Magical Leaf
+- Teeter Dance
+- Giga Drain
+
+Scovillain
+Level: 23
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Will-O-Wisp
+- Fire Fang
+- Bullet Seed
+- Leech Seed
+
+=== PARTNER_GENEVIEVE_MIRA ===
+Name: MIRA
+Class: Rival
+Pic: Leaf
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+Eevee
+Level: 23
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Quick Attack
+- Bite
+- Baby-Doll Eyes
+- Swift
+
+Clefairy
+Level: 22
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Disarming Voice
+- Follow Me
+- Sing
+- Moonlight
+
+Kirlia
+Level: 22
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Confusion
+- Double Team
+- Magical Leaf
+- Heal Pulse

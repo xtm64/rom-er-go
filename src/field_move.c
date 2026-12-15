@@ -13,7 +13,8 @@ static bool32 IsFieldMoveUnlocked_Cut(void)
     if (IS_FRLG)
         return FlagGet(FLAG_BADGE02_GET);
 
-    return FlagGet(FLAG_BADGE01_GET);
+    // Ikpee Valley's badge (Victoria) unlocks Cut
+    return FlagGet(FLAG_BADGE02_GET);
 }
 
 static bool32 IsFieldMoveUnlocked_Flash(void)
@@ -21,7 +22,8 @@ static bool32 IsFieldMoveUnlocked_Flash(void)
     if (IS_FRLG)
         return FlagGet(FLAG_BADGE01_GET);
 
-    return FlagGet(FLAG_BADGE02_GET);
+    // The Genevieve peak badge (Abrams) unlocks Flash
+    return FlagGet(FLAG_BADGE03_GET);
 }
 
 static bool32 IsFieldMoveUnlocked_RockSmash(void)

@@ -669,40 +669,40 @@
 #define FLAG_HIDDEN_ITEM_EARNEST_STATE_MUSEUM_RARE_BONE   (FLAG_HIDDEN_ITEMS_START + 0x73) // Earnest State Museum hidden item (20,12)
 #define FLAG_HIDDEN_ITEM_EARNEST_STATE_DORM_RARE_CANDY    (FLAG_HIDDEN_ITEMS_START + 0x74) // Earnest State Dorm 2F hidden item (13,7)
 #define FLAG_HIDDEN_ITEM_EARNEST_STATE_GARDEN_REVIVAL_HERB (FLAG_HIDDEN_ITEMS_START + 0x75) // Earnest State garden hidden item (29,8)
-#define FLAG_UNUSED_0x26A  0x26A // Unused Flag
-#define FLAG_UNUSED_0x26B  0x26B // Unused Flag
-#define FLAG_UNUSED_0x26C  0x26C // Unused Flag
-#define FLAG_UNUSED_0x26D  0x26D // Unused Flag
-#define FLAG_UNUSED_0x26E  0x26E // Unused Flag
-#define FLAG_UNUSED_0x26F  0x26F // Unused Flag
-#define FLAG_UNUSED_0x270  0x270 // Unused Flag
-#define FLAG_UNUSED_0x271  0x271 // Unused Flag
-#define FLAG_UNUSED_0x272  0x272 // Unused Flag
-#define FLAG_UNUSED_0x273  0x273 // Unused Flag
-#define FLAG_UNUSED_0x274  0x274 // Unused Flag
-#define FLAG_UNUSED_0x275  0x275 // Unused Flag
-#define FLAG_UNUSED_0x276  0x276 // Unused Flag
-#define FLAG_UNUSED_0x277  0x277 // Unused Flag
-#define FLAG_UNUSED_0x278  0x278 // Unused Flag
-#define FLAG_UNUSED_0x279  0x279 // Unused Flag
-#define FLAG_UNUSED_0x27A  0x27A // Unused Flag
-#define FLAG_UNUSED_0x27B  0x27B // Unused Flag
-#define FLAG_UNUSED_0x27C  0x27C // Unused Flag
-#define FLAG_UNUSED_0x27D  0x27D // Unused Flag
-#define FLAG_UNUSED_0x27E  0x27E // Unused Flag
-#define FLAG_UNUSED_0x27F  0x27F // Unused Flag
-#define FLAG_UNUSED_0x280  0x280 // Unused Flag
-#define FLAG_UNUSED_0x281  0x281 // Unused Flag
-#define FLAG_UNUSED_0x282  0x282 // Unused Flag
-#define FLAG_UNUSED_0x283  0x283 // Unused Flag
-#define FLAG_UNUSED_0x284  0x284 // Unused Flag
-#define FLAG_UNUSED_0x285  0x285 // Unused Flag
-#define FLAG_UNUSED_0x286  0x286 // Unused Flag
-#define FLAG_UNUSED_0x287  0x287 // Unused Flag
-#define FLAG_UNUSED_0x288  0x288 // Unused Flag
-#define FLAG_UNUSED_0x289  0x289 // Unused Flag
-#define FLAG_UNUSED_0x28A  0x28A // Unused Flag
-#define FLAG_UNUSED_0x28B  0x28B // Unused Flag
+#define FLAG_HIDE_IKPEE_LODGE_VICTORIA                   0x26A // Victoria left the Ranger Lodge after her address
+#define FLAG_IKPEE_TRIAGE_BURN                           0x26B // Ikpee Gym triage: burned patient treated
+#define FLAG_IKPEE_TRIAGE_POISON                         0x26C // Ikpee Gym triage: poisoned patient treated
+#define FLAG_IKPEE_TRIAGE_PARALYSIS                      0x26D // Ikpee Gym triage: paralyzed patient treated
+#define FLAG_IKPEE_TRIAGE_BOUND                          0x26E // Ikpee Gym triage: bound patient treated
+#define FLAG_IKPEE_TRIAGE_DONE                           0x26F // Ikpee Gym triage cleared; hides the aide blocking Victoria
+#define FLAG_RECEIVED_IKPEE_GYM_TM                       0x270 // Got TM19 from Victoria
+#define FLAG_RECEIVED_IKPEE_LODGE_GUIDE                  0x271 // Got the mountain briefing from Captain Chidi
+#define FLAG_GENEVIEVE_FOREST_BLOCKADE_CLEARED           0x272 // Beat the Orion blockade with Victoria; hides the grunts
+#define FLAG_HIDE_GENEVIEVE_HOLLOW_MIRA                  0x273 // Mira found in the Hollow (also her follower flag)
+#define FLAG_GENEVIEVE_HOLLOW_GHOST                      0x274 // The girl in the Hollow vanished
+#define FLAG_GENEVIEVE_FOUND_MIRA                        0x275 // Chance encounter: found Mira on the mountain
+#define FLAG_GENEVIEVE_FOUND_WESTIN                      0x276 // Chance encounter: found Westin and the Absol
+#define FLAG_HIDE_GENEVIEVE_DEEP_PASS_WESTIN             0x277 // Westin and Absol left the Deep Pass
+#define FLAG_GENEVIEVE_DEEP_PASS_GHOST                   0x278 // The mourner in the Deep Pass vanished
+#define FLAG_ITEM_ROUTE3_ARHU_SUPER_POTION               0x279 // Item ball
+#define FLAG_ITEM_ROUTE3_ARHU_BURN_HEAL                  0x27A // Item ball
+#define FLAG_ITEM_ROUTE3_ARHU_GREAT_BALL                 0x27B // Item ball
+#define FLAG_ITEM_GENEVIEVE_FOREST_GREAT_BALL            0x27C // Item ball
+#define FLAG_ITEM_GENEVIEVE_FOREST_BURN_HEAL             0x27D // Item ball
+#define FLAG_ITEM_GENEVIEVE_FOREST_SUPER_POTION          0x27E // Item ball
+#define FLAG_ITEM_GENEVIEVE_FOREST_REPEL                 0x27F // Item ball
+#define FLAG_HIDDEN_ITEM_GENEVIEVE_FOREST_TINY_MUSHROOM  0x280 // Hidden item
+#define FLAG_HIDDEN_ITEM_GENEVIEVE_FOREST_ANTIDOTE       0x281 // Hidden item
+#define FLAG_ITEM_GENEVIEVE_SPLIT_ESCAPE_ROPE            0x282 // Item ball
+#define FLAG_ITEM_GENEVIEVE_CAVE_REVIVE                  0x283 // Item ball
+#define FLAG_ITEM_GENEVIEVE_HOLLOW_FULL_HEAL             0x284 // Item ball
+#define FLAG_ITEM_GENEVIEVE_HOLLOW_NUGGET                0x285 // Item ball
+#define FLAG_HIDDEN_ITEM_GENEVIEVE_HOLLOW_ETHER          0x286 // Hidden item
+#define FLAG_HIDDEN_ITEM_GENEVIEVE_HOLLOW_STARDUST       0x287 // Hidden item
+#define FLAG_ITEM_GENEVIEVE_DEEP_PASS_SPELL_TAG          0x288 // Item ball
+#define FLAG_ITEM_GENEVIEVE_DEEP_PASS_HYPER_POTION       0x289 // Item ball
+#define FLAG_HIDDEN_ITEM_GENEVIEVE_DEEP_PASS_MOON_STONE  0x28A // Hidden item
+#define FLAG_HIDDEN_ITEM_GENEVIEVE_DEEP_PASS_CLEANSE_TAG 0x28B // Hidden item
 #define FLAG_UNUSED_0x28C  0x28C // Unused Flag
 #define FLAG_UNUSED_0x28D  0x28D // Unused Flag
 #define FLAG_UNUSED_0x28E  0x28E // Unused Flag
@@ -1515,39 +1515,17 @@
 #define FLAG_UNUSED_0x8EB                           (SYSTEM_FLAGS + 0x8B) // Unused Flag
 #define FLAG_UNUSED_0x8EC                           (SYSTEM_FLAGS + 0x8C) // Unused Flag
 #define FLAG_UNUSED_0x8ED                           (SYSTEM_FLAGS + 0x8D) // Unused Flag
-#define FLAG_UNUSED_0x8EE                           (SYSTEM_FLAGS + 0x8E) // Unused Flag
-#define FLAG_UNUSED_0x8EF                           (SYSTEM_FLAGS + 0x8F) // Unused Flag
-#define FLAG_UNUSED_0x8F0                           (SYSTEM_FLAGS + 0x90) // Unused Flag
-#define FLAG_UNUSED_0x8F1                           (SYSTEM_FLAGS + 0x91) // Unused Flag
-#define FLAG_UNUSED_0x8F2                           (SYSTEM_FLAGS + 0x92) // Unused Flag
-#define FLAG_UNUSED_0x8F3                           (SYSTEM_FLAGS + 0x93) // Unused Flag
-#define FLAG_UNUSED_0x8F4                           (SYSTEM_FLAGS + 0x94) // Unused Flag
-#define FLAG_UNUSED_0x8F5                           (SYSTEM_FLAGS + 0x95) // Unused Flag
-#define FLAG_UNUSED_0x8F6                           (SYSTEM_FLAGS + 0x96) // Unused Flag
-#define FLAG_UNUSED_0x8F7                           (SYSTEM_FLAGS + 0x97) // Unused Flag
-#define FLAG_UNUSED_0x8F8                           (SYSTEM_FLAGS + 0x98) // Unused Flag
-#define FLAG_UNUSED_0x8F9                           (SYSTEM_FLAGS + 0x99) // Unused Flag
-#define FLAG_UNUSED_0x8FA                           (SYSTEM_FLAGS + 0x9A) // Unused Flag
-#define FLAG_UNUSED_0x8FB                           (SYSTEM_FLAGS + 0x9B) // Unused Flag
-#define FLAG_UNUSED_0x8FC                           (SYSTEM_FLAGS + 0x9C) // Unused Flag
-#define FLAG_UNUSED_0x8FD                           (SYSTEM_FLAGS + 0x9D) // Unused Flag
-#define FLAG_UNUSED_0x8FE                           (SYSTEM_FLAGS + 0x9E) // Unused Flag
-#define FLAG_UNUSED_0x8FF                           (SYSTEM_FLAGS + 0x9F) // Unused Flag
-#define FLAG_UNUSED_0x900                           (SYSTEM_FLAGS + 0xA0) // Unused Flag
-#define FLAG_UNUSED_0x901                           (SYSTEM_FLAGS + 0xA1) // Unused Flag
-#define FLAG_UNUSED_0x902                           (SYSTEM_FLAGS + 0xA2) // Unused Flag
-#define FLAG_UNUSED_0x903                           (SYSTEM_FLAGS + 0xA3) // Unused Flag
-#define FLAG_UNUSED_0x904                           (SYSTEM_FLAGS + 0xA4) // Unused Flag
 // Twenty-three trailing unused flags (0x909-0x91F) were removed to make room for twenty-three more trainer flags (MAX_TRAINERS_COUNT 864 -> 887).
 // Three more (0x906-0x908) were removed for the Route 1 Holt ambush trainers (MAX_TRAINERS_COUNT 887 -> 890).
 // One more (0x905) was removed for the Walker Gymnasium gauntlet trainer SIMONE (MAX_TRAINERS_COUNT 890 -> 891).
+// 23 more (0x8EE-0x904) were removed for Route 3, Ikpee Valley and the Genevieve Mountains (MAX_TRAINERS_COUNT 891 -> 914).
 // The last flag here must stay at 0x91F so DAILY_FLAGS_START remains 0x920.
 
 
 // Daily Flags
 // These flags are cleared once per day
 // The start and end are byte-aligned because the flags are cleared in byte increments
-#define DAILY_FLAGS_START                           (FLAG_UNUSED_0x904 + (8 - FLAG_UNUSED_0x904 % 8))
+#define DAILY_FLAGS_START                           (FLAG_UNUSED_0x8ED + (8 - FLAG_UNUSED_0x8ED % 8))
 #define FLAG_UNUSED_0x920                           (DAILY_FLAGS_START + 0x0)  // Unused Flag
 #define FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY     (DAILY_FLAGS_START + 0x1)
 #define FLAG_DAILY_SECRET_BASE                      (DAILY_FLAGS_START + 0x2)

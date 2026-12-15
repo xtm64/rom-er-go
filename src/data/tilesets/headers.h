@@ -1101,16 +1101,6 @@ const struct Tileset gTileset_SSAnne =
     .callback = NULL,
 };
 
-const struct Tileset gTileset_ViridianForest =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_ViridianForest,
-    .palettes = gTilesetPalettes_ViridianForest,
-    .metatiles = gMetatiles_ViridianForest,
-    .metatileAttributes = gMetatileAttributes_ViridianForest,
-    .callback = NULL,
-};
 
 const struct Tileset gTileset_UnusedGatehouse1 =
 {
@@ -1552,5 +1542,16 @@ const struct Tileset gTileset_ViridianCity =
     .palettes = gTilesetPalettes_ViridianCity,
     .metatiles = gMetatiles_ViridianCity,
     .metatileAttributes = gMetatileAttributes_ViridianCity,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_ViridianForest =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ViridianForest,
+    .palettes = gTilesetPalettes_ViridianForest,
+    .metatiles = gMetatiles_ViridianForest,
+    .metatileAttributes = gMetatileAttributes_ViridianForest,
     .callback = NULL,
 };

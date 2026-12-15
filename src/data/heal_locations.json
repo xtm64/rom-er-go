@@ -381,6 +381,14 @@
       "y": 15,
       "respawn_map": "MAP_EARNEST_POKEMON_CENTER_1F_ARHU",
       "respawn_npc": "LOCALID_EARNEST_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_IKPEE_VALLEY",
+      "map": "MAP_IKPEE_VALLEY_ARHU",
+      "x": 14,
+      "y": 8,
+      "respawn_map": "MAP_IKPEE_VALLEY_POKEMON_CENTER_1F_ARHU",
+      "respawn_npc": "LOCALID_IKPEE_NURSE"
     }
   ]
 }
