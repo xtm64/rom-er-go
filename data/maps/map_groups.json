@@ -1189,7 +1189,8 @@
     "GenevieveMtn_SplitTerrain_ARHU",
     "GenevieveMtn_Cave_ARHU",
     "GenevieveMtn_Hollow_ARHU",
-    "GenevieveMtn_DeepPass_ARHU"
+    "GenevieveMtn_DeepPass_ARHU",
+    "Ridgeholt_ARHU"
   ],
   "gMapGroup_IndoorFervorField_ARHU": [
     "FervorFieldCity_SafariZone_Entrance_ARHU_1",
@@ -1244,7 +1245,17 @@
     "IkpeeValley_Mart_ARHU",
     "IkpeeValley_RangerLodge_ARHU",
     "IkpeeValley_Gym_ARHU",
-    "IkpeeValley_House_ARHU"
+    "IkpeeValley_House_ARHU",
+    "Ridgeholt_PokemonCenter_1F_ARHU",
+    "Ridgeholt_PokemonCenter_2F_ARHU",
+    "Ridgeholt_Mart_ARHU",
+    "Ridgeholt_Gym_ARHU",
+    "Ridgeholt_AbramsCabin_ARHU",
+    "Ridgeholt_Bunkhouse_ARHU",
+    "Ridgeholt_RangerOutpost_ARHU",
+    "Ridgeholt_Lookout_ARHU",
+    "Ridgeholt_House_ARHU",
+    "Ridgeholt_TradingPost_ARHU"
   ],
   "gMapGroup_SafariZone_ARHU": [
     "FervorFieldCity_SafariZone_Center_ARHU",

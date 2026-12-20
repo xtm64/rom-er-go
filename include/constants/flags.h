@@ -703,13 +703,13 @@
 #define FLAG_ITEM_GENEVIEVE_DEEP_PASS_HYPER_POTION       0x289 // Item ball
 #define FLAG_HIDDEN_ITEM_GENEVIEVE_DEEP_PASS_MOON_STONE  0x28A // Hidden item
 #define FLAG_HIDDEN_ITEM_GENEVIEVE_DEEP_PASS_CLEANSE_TAG 0x28B // Hidden item
-#define FLAG_UNUSED_0x28C  0x28C // Unused Flag
-#define FLAG_UNUSED_0x28D  0x28D // Unused Flag
-#define FLAG_UNUSED_0x28E  0x28E // Unused Flag
-#define FLAG_UNUSED_0x28F  0x28F // Unused Flag
-#define FLAG_UNUSED_0x290  0x290 // Unused Flag
-#define FLAG_UNUSED_0x291  0x291 // Unused Flag
-#define FLAG_UNUSED_0x292  0x292 // Unused Flag
+#define FLAG_HIDE_RIDGEHOLT_CABIN_ABRAMS                 0x28C // Abrams left his cabin for the Timber Yard after Victoria arrived
+#define FLAG_HIDE_RIDGEHOLT_GYM_BLOCKER                  0x28D // The sawyer guarding the Timber Yard ladder stepped aside
+#define FLAG_HIDE_RIDGEHOLT_MIRA_WESTIN                  0x28E // Mira, Westin and Absol outside the Timber Yard (shown only for the post-gym scene)
+#define FLAG_RECEIVED_RIDGEHOLT_GYM_TM                   0x28F // Got TM Facade from Abrams
+#define FLAG_ITEM_RIDGEHOLT_GYM_REVIVE                   0x290 // Item ball (Timber Yard, east loop)
+#define FLAG_ITEM_RIDGEHOLT_GYM_RARE_CANDY               0x291 // Item ball (Timber Yard, west pocket)
+#define FLAG_HIDE_RIDGEHOLT_CABIN_VICTORIA               0x292 // Victoria headed back down the mountain after the Ridgeholt badge
 #define FLAG_UNUSED_0x293  0x293 // Unused Flag
 #define FLAG_UNUSED_0x294  0x294 // Unused Flag
 #define FLAG_UNUSED_0x295  0x295 // Unused Flag
@@ -1511,21 +1511,18 @@
 #define FLAG_UNUSED_0x8E7                           (SYSTEM_FLAGS + 0x87) // Unused Flag
 #define FLAG_UNUSED_0x8E8                           (SYSTEM_FLAGS + 0x88) // Unused Flag
 #define FLAG_UNUSED_0x8E9                           (SYSTEM_FLAGS + 0x89) // Unused Flag
-#define FLAG_UNUSED_0x8EA                           (SYSTEM_FLAGS + 0x8A) // Unused Flag
-#define FLAG_UNUSED_0x8EB                           (SYSTEM_FLAGS + 0x8B) // Unused Flag
-#define FLAG_UNUSED_0x8EC                           (SYSTEM_FLAGS + 0x8C) // Unused Flag
-#define FLAG_UNUSED_0x8ED                           (SYSTEM_FLAGS + 0x8D) // Unused Flag
 // Twenty-three trailing unused flags (0x909-0x91F) were removed to make room for twenty-three more trainer flags (MAX_TRAINERS_COUNT 864 -> 887).
 // Three more (0x906-0x908) were removed for the Route 1 Holt ambush trainers (MAX_TRAINERS_COUNT 887 -> 890).
 // One more (0x905) was removed for the Walker Gymnasium gauntlet trainer SIMONE (MAX_TRAINERS_COUNT 890 -> 891).
 // 23 more (0x8EE-0x904) were removed for Route 3, Ikpee Valley and the Genevieve Mountains (MAX_TRAINERS_COUNT 891 -> 914).
+// 4 more (0x8EA-0x8ED) were removed for the Ridgeholt Timber Yard (MAX_TRAINERS_COUNT 914 -> 918).
 // The last flag here must stay at 0x91F so DAILY_FLAGS_START remains 0x920.
 
 
 // Daily Flags
 // These flags are cleared once per day
 // The start and end are byte-aligned because the flags are cleared in byte increments
-#define DAILY_FLAGS_START                           (FLAG_UNUSED_0x8ED + (8 - FLAG_UNUSED_0x8ED % 8))
+#define DAILY_FLAGS_START                           (FLAG_UNUSED_0x8E9 + (8 - FLAG_UNUSED_0x8E9 % 8))
 #define FLAG_UNUSED_0x920                           (DAILY_FLAGS_START + 0x0)  // Unused Flag
 #define FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY     (DAILY_FLAGS_START + 0x1)
 #define FLAG_DAILY_SECRET_BASE                      (DAILY_FLAGS_START + 0x2)

@@ -10009,6 +10009,30 @@
       "blockdata_filepath": "data/layouts/GenevieveMtn_DeepPass_ARHU/map.bin",
       "border_height": 2,
       "border_width": 2
+    },
+    {
+      "id": "LAYOUT_RIDGEHOLT_ARHU",
+      "name": "Ridgeholt_ARHU_Layout",
+      "width": 40,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/Ridgeholt_ARHU/border.bin",
+      "blockdata_filepath": "data/layouts/Ridgeholt_ARHU/map.bin",
+      "border_height": 2,
+      "border_width": 2
+    },
+    {
+      "id": "LAYOUT_RIDGEHOLT_GYM_ARHU",
+      "name": "Ridgeholt_Gym_ARHU_Layout",
+      "width": 18,
+      "height": 28,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_DewfordGym",
+      "border_filepath": "data/layouts/Ridgeholt_Gym_ARHU/border.bin",
+      "blockdata_filepath": "data/layouts/Ridgeholt_Gym_ARHU/map.bin",
+      "border_height": 2,
+      "border_width": 2
     }
   ]
 }

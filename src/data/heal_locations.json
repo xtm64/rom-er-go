@@ -389,6 +389,14 @@
       "y": 8,
       "respawn_map": "MAP_IKPEE_VALLEY_POKEMON_CENTER_1F_ARHU",
       "respawn_npc": "LOCALID_IKPEE_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_RIDGEHOLT",
+      "map": "MAP_RIDGEHOLT_ARHU",
+      "x": 5,
+      "y": 7,
+      "respawn_map": "MAP_RIDGEHOLT_POKEMON_CENTER_1F_ARHU",
+      "respawn_npc": "LOCALID_RIDGEHOLT_NURSE"
     }
   ]
 }

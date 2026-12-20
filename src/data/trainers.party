@@ -18287,3 +18287,111 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Slash
 - Scary Face
 - Rest
+
+=== TRAINER_RIDGEHOLT_GYM_HANK ===
+Name: HANK
+Class: Black Belt
+Pic: Black Belt
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Teddiursa
+Level: 22
+Ability: Pickup
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Fury Swipes
+- Feint Attack
+- Sweet Scent
+- Fake Tears
+
+Timburr
+Level: 23
+Ability: Guts
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Low Kick
+- Rock Throw
+- Wake-Up Slap
+- Bulk Up
+
+=== TRAINER_RIDGEHOLT_GYM_MAE ===
+Name: MAE
+Class: Picnicker
+Pic: Picnicker
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Furret
+Level: 22
+Ability: Keen Eye
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Quick Attack
+- Fury Swipes
+- Helping Hand
+- Follow Me
+
+Swablu @ Lum Berry
+Level: 23
+Ability: Natural Cure
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Peck
+- Sing
+- Round
+- Mist
+
+=== TRAINER_RIDGEHOLT_GYM_JEB ===
+Name: JEB
+Class: Hiker
+Pic: Hiker
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Bibarel
+Level: 23
+Ability: Simple
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Headbutt
+- Defense Curl
+- Rollout
+- Water Gun
+
+Lillipup
+Level: 22
+Ability: Vital Spirit
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Bite
+- Take Down
+- Work Up
+- Odor Sleuth
+
+=== TRAINER_RIDGEHOLT_GYM_WALT ===
+Name: WALT
+Class: Expert
+Pic: Expert M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Pidgeotto
+Level: 24
+Ability: Big Pecks
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Wing Attack
+- Quick Attack
+- Feather Dance
+- Roost
+
+Teddiursa @ Toxic Orb
+Level: 24
+Ability: Quick Feet
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Facade
+- Feint Attack
+- Fury Swipes
+- Protect

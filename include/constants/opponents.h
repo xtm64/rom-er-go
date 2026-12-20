@@ -919,13 +919,17 @@
 #define TRAINER_GENEVIEVE_CAVE_MAEVE            911
 #define TRAINER_GENEVIEVE_DEEP_SILAS            912
 #define TRAINER_GENEVIEVE_PEAK_ABRAMS           913
+#define TRAINER_RIDGEHOLT_GYM_HANK              914
+#define TRAINER_RIDGEHOLT_GYM_MAE               915
+#define TRAINER_RIDGEHOLT_GYM_JEB               916
+#define TRAINER_RIDGEHOLT_GYM_WALT              917
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, trainer flag space is shared with the system flags that follow it
 //       (constants/flags.h). Raising MAX_TRAINERS_COUNT shifts them up, so unused flags at the end of the system block were removed to compensate.
 //       Any further trainers need more unused flags removed there, or more saveblock space.
 
-#define TRAINERS_COUNT_EMERALD     914
-#define MAX_TRAINERS_COUNT_EMERALD 914
+#define TRAINERS_COUNT_EMERALD     918
+#define MAX_TRAINERS_COUNT_EMERALD 918
 
 #if IS_FRLG
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG

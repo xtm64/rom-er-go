@@ -1878,3 +1878,25 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
         .include "data/maps/IkpeeValley_Gym_ARHU/scripts.inc"
 
         .include "data/maps/IkpeeValley_House_ARHU/scripts.inc"
+
+        .include "data/maps/Ridgeholt_ARHU/scripts.inc"
+
+        .include "data/maps/Ridgeholt_PokemonCenter_1F_ARHU/scripts.inc"
+
+        .include "data/maps/Ridgeholt_PokemonCenter_2F_ARHU/scripts.inc"
+
+        .include "data/maps/Ridgeholt_Mart_ARHU/scripts.inc"
+
+        .include "data/maps/Ridgeholt_Gym_ARHU/scripts.inc"
+
+        .include "data/maps/Ridgeholt_AbramsCabin_ARHU/scripts.inc"
+
+        .include "data/maps/Ridgeholt_Bunkhouse_ARHU/scripts.inc"
+
+        .include "data/maps/Ridgeholt_RangerOutpost_ARHU/scripts.inc"
+
+        .include "data/maps/Ridgeholt_Lookout_ARHU/scripts.inc"
+
+        .include "data/maps/Ridgeholt_House_ARHU/scripts.inc"
+
+        .include "data/maps/Ridgeholt_TradingPost_ARHU/scripts.inc"

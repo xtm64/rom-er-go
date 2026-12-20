@@ -176,7 +176,7 @@
 #define VAR_RUSTURF_TUNNEL_STATE                         0x409A
 #define VAR_BOND_WESTIN                                  0x409B // Relationship points with Westin (chance encounters)
 #define VAR_ELITE_4_STATE                                0x409C
-#define VAR_UNUSED_0x409D                                0x409D // Unused Var
+#define VAR_RIDGEHOLT_STATE                              0x409D // 0 = Abrams shut in, 1 = Victoria arrived (yard open), 2 = Abrams beaten, 3 = Mira/Westin scene done
 #define VAR_MOSSDEEP_SPACE_CENTER_STAIR_GUARD_STATE      0x409E
 #define VAR_MOSSDEEP_SPACE_CENTER_STATE                  0x409F
 #define VAR_SLATEPORT_HARBOR_STATE                       0x40A0

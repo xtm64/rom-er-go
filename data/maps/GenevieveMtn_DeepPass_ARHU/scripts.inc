@@ -64,16 +64,6 @@ GenevieveMtn_DeepPass_ARHU_EventScript_Westin::
 	lockall
 	goto GenevieveMtn_DeepPass_ARHU_EventScript_WestinScene
 
-@ The peak (GYM 3) isn't built yet: the fog turns the player back at the summit trail.
-GenevieveMtn_DeepPass_ARHU_EventScript_FogLine::
-	lockall
-	msgbox GenevieveMtn_DeepPass_ARHU_Text_FogLine, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
-	waitmovement 0
-	releaseall
-	end
-
 GenevieveMtn_DeepPass_ARHU_EventScript_Mourner::
 	lock
 	faceplayer
@@ -155,13 +145,9 @@ GenevieveMtn_DeepPass_ARHU_Text_TogetherNow:
 	.string "WESTIN: ...Guess we're in this\n"
 	.string "together now.\p"
 	.string "Go on, {PLAYER}. I'll find another way\n"
-	.string "up. See you at the top.$"
-
-GenevieveMtn_DeepPass_ARHU_Text_FogLine:
-	.string "The fog swallows the trail ahead.\p"
-	.string "Somewhere above, an axe rings against\n"
-	.string "wood. Steady. Patient.\p"
-	.string "It's too thick to go on right now.$"
+	.string "up. See you at the top.\p"
+	.string "RIDGEHOLT's just past the fog line.\n"
+	.string "Follow the axe.$"
 
 GenevieveMtn_DeepPass_ARHU_Text_Mourner:
 	.string "My grandson came up this pass a long\n"

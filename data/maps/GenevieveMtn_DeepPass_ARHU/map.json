@@ -142,6 +142,20 @@
       "elevation": 3,
       "dest_map": "MAP_GENEVIEVE_MTN_SPLIT_TERRAIN_ARHU",
       "dest_warp_id": "13"
+    },
+    {
+      "x": 19,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_RIDGEHOLT_ARHU",
+      "dest_warp_id": "11"
+    },
+    {
+      "x": 20,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_RIDGEHOLT_ARHU",
+      "dest_warp_id": "12"
     }
   ],
   "coord_events": [
@@ -153,24 +167,6 @@
       "var": "VAR_GENEVIEVE_STATE",
       "var_value": "1",
       "script": "GenevieveMtn_DeepPass_ARHU_EventScript_WestinScene"
-    },
-    {
-      "type": "trigger",
-      "x": 19,
-      "y": 11,
-      "elevation": 0,
-      "var": "VAR_TEMP_0",
-      "var_value": "0",
-      "script": "GenevieveMtn_DeepPass_ARHU_EventScript_FogLine"
-    },
-    {
-      "type": "trigger",
-      "x": 20,
-      "y": 11,
-      "elevation": 0,
-      "var": "VAR_TEMP_0",
-      "var_value": "0",
-      "script": "GenevieveMtn_DeepPass_ARHU_EventScript_FogLine"
     }
   ],
   "bg_events": [
