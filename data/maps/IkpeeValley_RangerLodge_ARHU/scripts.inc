@@ -206,7 +206,7 @@ IkpeeValley_RangerLodge_ARHU_Text_TanglewoodRangers:
 	.string "gone up the mountain. I asked her to\l"
 	.string "keep an eye on them.\p"
 	.string "Now. You heard her speech. Most\n"
-	.string "people hear \"ranger\" and think park\l"
+	.string "people hear “ranger” and think park\l"
 	.string "police. Gate-keepers.\p"
 	.string "That isn't it, {PLAYER}.\p"
 	.string "There's a GROWLITHE out in the square\n"

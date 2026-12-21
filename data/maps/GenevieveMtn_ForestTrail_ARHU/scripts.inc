@@ -33,7 +33,6 @@ GenevieveMtn_ForestTrail_ARHU_EventScript_Blockade::
 	setvar VAR_0x8004, SPECIAL_BATTLE_MULTI
 	setvar VAR_0x8005, MULTI_BATTLE_2_VS_2
 	special DoSpecialTrainerBattle
-	waitstate
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_ne VAR_RESULT, B_OUTCOME_WON, GenevieveMtn_ForestTrail_ARHU_EventScript_BlockadeLost
 	msgbox GenevieveMtn_ForestTrail_ARHU_Text_GruntRetreat, MSGBOX_DEFAULT
