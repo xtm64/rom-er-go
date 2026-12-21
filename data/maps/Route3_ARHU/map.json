@@ -12,7 +12,13 @@
   "allow_running": true,
   "show_map_name": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": null,
+  "connections": [
+    {
+      "map": "MAP_EARNEST_TOWNSHIP_ARHU",
+      "offset": -23,
+      "direction": "left"
+    }
+  ],
   "object_events": [
     {
       "local_id": "LOCALID_ROUTE3_ARHU_GUARD",
@@ -144,6 +150,19 @@
       "trainer_sight_or_berry_tree_id": "ITEM_GREAT_BALL",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_ROUTE3_ARHU_GREAT_BALL"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 106,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_BURN_HEAL",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_ROUTE3_ARHU_BURN_HEAL"
     }
   ],
   "warp_events": [
@@ -155,35 +174,35 @@
       "dest_warp_id": "0"
     },
     {
-      "x": 111,
+      "x": 114,
       "y": 5,
       "elevation": 0,
       "dest_map": "MAP_IKPEE_VALLEY_ARHU",
       "dest_warp_id": "5"
     },
     {
-      "x": 111,
+      "x": 114,
       "y": 6,
       "elevation": 0,
       "dest_map": "MAP_IKPEE_VALLEY_ARHU",
       "dest_warp_id": "6"
     },
     {
-      "x": 111,
+      "x": 114,
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_IKPEE_VALLEY_ARHU",
       "dest_warp_id": "7"
     },
     {
-      "x": 111,
+      "x": 114,
       "y": 8,
       "elevation": 0,
       "dest_map": "MAP_IKPEE_VALLEY_ARHU",
       "dest_warp_id": "8"
     },
     {
-      "x": 111,
+      "x": 114,
       "y": 9,
       "elevation": 0,
       "dest_map": "MAP_IKPEE_VALLEY_ARHU",
