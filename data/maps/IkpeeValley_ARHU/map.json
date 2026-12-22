@@ -32,7 +32,7 @@
       "local_id": "LOCALID_IKPEE_WREN",
       "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
       "x": 8,
-      "y": 11,
+      "y": 10,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -45,8 +45,8 @@
     {
       "local_id": "LOCALID_IKPEE_GROWLITHE",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(GROWLITHE)",
-      "x": 8,
-      "y": 12,
+      "x": 9,
+      "y": 10,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -85,57 +85,57 @@
   ],
   "warp_events": [
     {
-      "x": 8,
+      "x": 3,
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_IKPEE_VALLEY_GYM_ARHU",
       "dest_warp_id": "0"
     },
     {
-      "x": 14,
-      "y": 7,
+      "x": 16,
+      "y": 3,
       "elevation": 0,
       "dest_map": "MAP_IKPEE_VALLEY_POKEMON_CENTER_1F_ARHU",
       "dest_warp_id": "0"
     },
     {
-      "x": 15,
-      "y": 15,
+      "x": 12,
+      "y": 3,
       "elevation": 0,
       "dest_map": "MAP_IKPEE_VALLEY_MART_ARHU",
       "dest_warp_id": "0"
     },
     {
-      "x": 6,
-      "y": 17,
+      "x": 1,
+      "y": 14,
       "elevation": 0,
       "dest_map": "MAP_IKPEE_VALLEY_RANGER_LODGE_ARHU",
       "dest_warp_id": "0"
     },
     {
-      "x": 1,
-      "y": 6,
+      "x": 10,
+      "y": 14,
       "elevation": 0,
       "dest_map": "MAP_IKPEE_VALLEY_HOUSE_ARHU",
       "dest_warp_id": "0"
     },
     {
       "x": 0,
-      "y": 7,
+      "y": 9,
       "elevation": 0,
       "dest_map": "MAP_ROUTE3_ARHU",
       "dest_warp_id": "1"
     },
     {
       "x": 0,
-      "y": 8,
+      "y": 10,
       "elevation": 0,
       "dest_map": "MAP_ROUTE3_ARHU",
       "dest_warp_id": "2"
     },
     {
       "x": 0,
-      "y": 9,
+      "y": 11,
       "elevation": 0,
       "dest_map": "MAP_ROUTE3_ARHU",
       "dest_warp_id": "3"
@@ -304,15 +304,15 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 10,
-      "y": 11,
+      "x": 14,
+      "y": 6,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "IkpeeValley_ARHU_EventScript_TownSign"
     },
     {
       "type": "sign",
-      "x": 6,
+      "x": 1,
       "y": 8,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -320,43 +320,67 @@
     },
     {
       "type": "sign",
-      "x": 15,
-      "y": 7,
+      "x": 17,
+      "y": 3,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Common_EventScript_ShowPokemonCenterSign"
     },
     {
       "type": "sign",
-      "x": 16,
-      "y": 7,
+      "x": 18,
+      "y": 3,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Common_EventScript_ShowPokemonCenterSign"
     },
     {
       "type": "sign",
-      "x": 16,
-      "y": 15,
+      "x": 13,
+      "y": 3,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Common_EventScript_ShowPokemartSign"
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Common_EventScript_ShowPokemartSign"
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "IkpeeValley_ARHU_EventScript_HouseSign"
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "IkpeeValley_ARHU_EventScript_TrailSign"
     },
     {
       "type": "sign",
       "x": 17,
       "y": 15,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Common_EventScript_ShowPokemartSign"
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "IkpeeValley_ARHU_EventScript_LockedDoor"
     },
     {
       "type": "sign",
-      "x": 3,
-      "y": 7,
+      "x": 8,
+      "y": 1,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "IkpeeValley_ARHU_EventScript_HouseSign"
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "IkpeeValley_ARHU_EventScript_OldMineShaft"
     }
   ]
 }

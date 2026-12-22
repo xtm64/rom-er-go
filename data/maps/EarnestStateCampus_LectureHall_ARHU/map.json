@@ -16,6 +16,7 @@
   "connections": null,
   "object_events": [
     {
+      "local_id": "LOCALID_ESU_LECTURE_PROFESSOR",
       "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
       "x": 5,
       "y": 3,
@@ -29,6 +30,7 @@
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_ESU_LECTURE_QUINN",
       "graphics_id": "OBJ_EVENT_GFX_SCHOOL_KID_M",
       "x": 9,
       "y": 6,
@@ -42,6 +44,7 @@
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_ESU_LECTURE_LINK_CABLE",
       "graphics_id": "OBJ_EVENT_GFX_GAMEBOY_KID",
       "x": 8,
       "y": 6,
@@ -55,6 +58,7 @@
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_ESU_LECTURE_ABILITY",
       "graphics_id": "OBJ_EVENT_GFX_RICH_BOY",
       "x": 3,
       "y": 8,
@@ -68,6 +72,7 @@
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_ESU_LECTURE_STAB",
       "graphics_id": "OBJ_EVENT_GFX_LASS",
       "x": 10,
       "y": 8,
@@ -79,6 +84,118 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EarnestStateCampus_LectureHall_ARHU_EventScript_StabStudent",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_ESU_LECTURE_CLASS_1",
+      "graphics_id": "OBJ_EVENT_GFX_GIRL_3",
+      "x": 1,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EarnestStateCampus_LectureHall_ARHU_EventScript_ClassStudent1",
+      "flag": "FLAG_TEMP_12"
+    },
+    {
+      "local_id": "LOCALID_ESU_LECTURE_CLASS_2",
+      "graphics_id": "OBJ_EVENT_GFX_BOY_2",
+      "x": 10,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EarnestStateCampus_LectureHall_ARHU_EventScript_ClassStudent2",
+      "flag": "FLAG_TEMP_13"
+    },
+    {
+      "local_id": "LOCALID_ESU_LECTURE_CLASS_3",
+      "graphics_id": "OBJ_EVENT_GFX_PSYCHIC_M",
+      "x": 1,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EarnestStateCampus_LectureHall_ARHU_EventScript_ClassStudent3",
+      "flag": "FLAG_TEMP_14"
+    },
+    {
+      "local_id": "LOCALID_ESU_LECTURE_CLASS_4",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
+      "x": 8,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EarnestStateCampus_LectureHall_ARHU_EventScript_ClassStudent4",
+      "flag": "FLAG_TEMP_15"
+    },
+    {
+      "local_id": "LOCALID_ESU_LECTURE_CAMPUS_0",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_0",
+      "x": 1,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EarnestStateCampus_LectureHall_ARHU_EventScript_CampusStudent0",
+      "flag": "FLAG_TEMP_1C"
+    },
+    {
+      "local_id": "LOCALID_ESU_LECTURE_CAMPUS_1",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_1",
+      "x": 1,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EarnestStateCampus_LectureHall_ARHU_EventScript_CampusStudent1",
+      "flag": "FLAG_TEMP_1D"
+    },
+    {
+      "local_id": "LOCALID_ESU_LECTURE_CAMPUS_2",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_2",
+      "x": 1,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EarnestStateCampus_LectureHall_ARHU_EventScript_CampusStudent2",
+      "flag": "FLAG_TEMP_1E"
+    },
+    {
+      "local_id": "LOCALID_ESU_LECTURE_CAMPUS_3",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_3",
+      "x": 1,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EarnestStateCampus_LectureHall_ARHU_EventScript_CampusStudent3",
+      "flag": "FLAG_TEMP_1F"
     }
   ],
   "warp_events": [

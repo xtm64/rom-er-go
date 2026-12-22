@@ -323,6 +323,20 @@
       "elevation": 0,
       "dest_map": "MAP_EARNEST_REPORTERS_HOUSE_ARHU",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 44,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_EARNEST_MOVE_TUTORS_HOUSE_ARHU",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 49,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_EARNEST_POKEMON_FAN_CLUB_ARHU",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

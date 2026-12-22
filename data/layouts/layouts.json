@@ -9855,6 +9855,18 @@
       "border_width": 2
     },
     {
+      "id": "LAYOUT_EARNEST_STATE_CAMPUS_GYMNASIUM_ARHU",
+      "name": "EarnestStateCampus_Gymnasium_ARHU_Layout",
+      "width": 20,
+      "height": 10,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_BattleDome",
+      "border_filepath": "data/layouts/EarnestStateCampus_Gymnasium_ARHU/border.bin",
+      "blockdata_filepath": "data/layouts/EarnestStateCampus_Gymnasium_ARHU/map.bin",
+      "border_height": 2,
+      "border_width": 2
+    },
+    {
       "id": "LAYOUT_WILLOW_RANCH_DAY_CARE_ARHU",
       "name": "WillowRanch_DayCare_ARHU_Layout",
       "width": 12,
@@ -9932,7 +9944,7 @@
       "width": 20,
       "height": 20,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Fallarbor",
+      "secondary_tileset": "gTileset_Mauville",
       "border_filepath": "data/layouts/IkpeeValley_ARHU/border.bin",
       "blockdata_filepath": "data/layouts/IkpeeValley_ARHU/map.bin",
       "border_height": 2,
@@ -10013,10 +10025,10 @@
     {
       "id": "LAYOUT_RIDGEHOLT_ARHU",
       "name": "Ridgeholt_ARHU_Layout",
-      "width": 40,
-      "height": 20,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Fortree",
+      "width": 48,
+      "height": 40,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_PewterCity_ARHU",
       "border_filepath": "data/layouts/Ridgeholt_ARHU/border.bin",
       "blockdata_filepath": "data/layouts/Ridgeholt_ARHU/map.bin",
       "border_height": 2,

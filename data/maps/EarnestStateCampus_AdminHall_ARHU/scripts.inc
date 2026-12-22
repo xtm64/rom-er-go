@@ -70,8 +70,8 @@ EarnestStateCampus_AdminHall_ARHU_EventScript_Charter::
 	end
 
 EarnestStateCampus_AdminHall_ARHU_Text_Receptionist:
-	.string "Welcome to NEWSOM HALL, EARNEST\n"
-	.string "STATE's administration building.\p"
+	.string "Welcome to EARNEST STATE's\n"
+	.string "administration building.\p"
 	.string "Admissions are open year-round to\n"
 	.string "Trainers of all ages.\p"
 	.string "For financial aid, please see the\n"
@@ -107,8 +107,8 @@ EarnestStateCampus_AdminHall_ARHU_Text_Dean:
 	.string "Professors write about POKéMON,\n"
 	.string "but Trainers live beside them.\l"
 	.string "Both kinds of knowledge matter.\p"
-	.string "If you have time, sit in on the\n"
-	.string "lecture at WESLEY HALL.\p"
+	.string "If you have time, sit in on\n"
+	.string "PROFESSOR ROWE's lecture.\p"
 	.string "The professor loves a pop quiz.$"
 
 EarnestStateCampus_AdminHall_ARHU_Text_StairGuard:
@@ -132,6 +132,6 @@ EarnestStateCampus_AdminHall_ARHU_Text_TrophyCase:
 EarnestStateCampus_AdminHall_ARHU_Text_Charter:
 	.string "A framed charter, yellowed with age.\p"
 	.string "“EARNEST STATE UNIVERSITY is hereby\n"
-	.string "founded in the year 1887…\p"
+	.string "founded…\p"
 	.string "…for the study of POKéMON, and of\n"
 	.string "the people who love them.”$"

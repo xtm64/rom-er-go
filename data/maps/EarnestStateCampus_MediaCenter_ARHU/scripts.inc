@@ -28,6 +28,48 @@ EarnestStateCampus_MediaCenter_ARHU_EventScript_Remy::
 
 EarnestStateCampus_MediaCenter_ARHU_EventScript_RemyAfterBattle::
 	goto_if_unset FLAG_RECEIVED_EARNEST_STATE_THROAT_SPRAY, EarnestStateCampus_MediaCenter_ARHU_EventScript_RemyGiveThroatSpray
+	special EarnestClasses_GetBadgeCount
+	goto_if_ge VAR_RESULT, 7, EarnestStateCampus_MediaCenter_ARHU_EventScript_RemyCheck4
+	goto_if_ge VAR_RESULT, 5, EarnestStateCampus_MediaCenter_ARHU_EventScript_RemyCheck3
+	goto_if_ge VAR_RESULT, 3, EarnestStateCampus_MediaCenter_ARHU_EventScript_RemyCheck2
+	goto EarnestStateCampus_MediaCenter_ARHU_EventScript_RemyNoShow
+	end
+
+@ Sound checks: REMY's crew grows as the player earns badges (3, 5 and 7). TOXTRICITY joins at 5.
+EarnestStateCampus_MediaCenter_ARHU_EventScript_RemyCheck4::
+	goto_if_defeated TRAINER_EARNEST_STATE_REMY_4, EarnestStateCampus_MediaCenter_ARHU_EventScript_RemyNoShow
+	msgbox EarnestStateCampus_MediaCenter_ARHU_Text_RemySoundCheck4, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EarnestStateCampus_MediaCenter_ARHU_EventScript_RemyDeclined
+	msgbox EarnestStateCampus_MediaCenter_ARHU_Text_RemyIntro, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_EARNEST_STATE_REMY_4, EarnestStateCampus_MediaCenter_ARHU_Text_RemyDefeat
+	msgbox EarnestStateCampus_MediaCenter_ARHU_Text_RemyAfterSoundCheck, MSGBOX_DEFAULT
+	release
+	end
+
+EarnestStateCampus_MediaCenter_ARHU_EventScript_RemyCheck3::
+	goto_if_defeated TRAINER_EARNEST_STATE_REMY_3, EarnestStateCampus_MediaCenter_ARHU_EventScript_RemyNoShow
+	msgbox EarnestStateCampus_MediaCenter_ARHU_Text_RemySoundCheck3, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EarnestStateCampus_MediaCenter_ARHU_EventScript_RemyDeclined
+	msgbox EarnestStateCampus_MediaCenter_ARHU_Text_RemyIntro, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_EARNEST_STATE_REMY_3, EarnestStateCampus_MediaCenter_ARHU_Text_RemyDefeat
+	msgbox EarnestStateCampus_MediaCenter_ARHU_Text_RemyAfterToxtricity, MSGBOX_DEFAULT
+	release
+	end
+
+EarnestStateCampus_MediaCenter_ARHU_EventScript_RemyCheck2::
+	goto_if_defeated TRAINER_EARNEST_STATE_REMY_2, EarnestStateCampus_MediaCenter_ARHU_EventScript_RemyNoShow
+	msgbox EarnestStateCampus_MediaCenter_ARHU_Text_RemySoundCheck2, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EarnestStateCampus_MediaCenter_ARHU_EventScript_RemyDeclined
+	msgbox EarnestStateCampus_MediaCenter_ARHU_Text_RemyIntro, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_EARNEST_STATE_REMY_2, EarnestStateCampus_MediaCenter_ARHU_Text_RemyDefeat
+	msgbox EarnestStateCampus_MediaCenter_ARHU_Text_RemyAfterSoundCheck, MSGBOX_DEFAULT
+	release
+	end
+
+EarnestStateCampus_MediaCenter_ARHU_EventScript_RemyNoShow::
 	msgbox EarnestStateCampus_MediaCenter_ARHU_Text_RemyAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -172,3 +214,32 @@ EarnestStateCampus_MediaCenter_ARHU_Text_GoldRecord:
 	.string "A framed gold record.\p"
 	.string "“1,000,000 LISTENERS!\n"
 	.string "Thank you, EARNEST!”$"
+
+EarnestStateCampus_MediaCenter_ARHU_Text_RemySoundCheck2:
+	.string "Yo! Perfect timing. We just got new\n"
+	.string "amps for the booth.\p"
+	.string "My crew's been practicing. Help me\n"
+	.string "run a sound check?$"
+
+EarnestStateCampus_MediaCenter_ARHU_Text_RemySoundCheck3:
+	.string "You're back! Okay, listen. I've got\n"
+	.string "a new bandmate.\p"
+	.string "Low, smooth, and it hits harder\n"
+	.string "than the bass drop. Sound check?$"
+
+EarnestStateCampus_MediaCenter_ARHU_Text_RemySoundCheck4:
+	.string "The station's going regional, and\n"
+	.string "tonight's show is the big one.\p"
+	.string "Full crew, full volume. One last\n"
+	.string "sound check?$"
+
+EarnestStateCampus_MediaCenter_ARHU_Text_RemyAfterSoundCheck:
+	.string "Levels are perfect. My ears are\n"
+	.string "ringing, but the levels are perfect.$"
+
+EarnestStateCampus_MediaCenter_ARHU_Text_RemyAfterToxtricity:
+	.string "TOXTRICITY plays its own chest like\n"
+	.string "a bass guitar. LOW KEY ones keep\l"
+	.string "it cool and steady.\p"
+	.string "Best bandmate I've ever had.\n"
+	.string "Don't tell my roommate.$"

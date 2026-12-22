@@ -91,7 +91,7 @@ EarnestStateCampus_ScienceTower_ARHU_EventScript_Monitors::
 
 EarnestStateCampus_ScienceTower_ARHU_Text_DrMarshOfferQuiz:
 	.string "I'm DR. MARSH, director of the\n"
-	.string "McLIN Water Resources Program.\p"
+	.string "Water Resources Program.\p"
 	.string "We study how POKéMON shape our\n"
 	.string "rivers, lakes and seas.\p"
 	.string "My grad students keep failing my\n"

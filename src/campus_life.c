@@ -3,6 +3,7 @@
 #include "berry.h"
 #include "easy_chat.h"
 #include "event_data.h"
+#include "field_name_box.h"
 #include "item.h"
 #include "item_menu.h"
 #include "main.h"
@@ -24,11 +25,12 @@
 //   VAR_CAMPUS_STUDENT_n_HEART  romance 0-6, status 7-8, special events done 9-12
 //   VAR_CAMPUS_STUDENT_n_LAST_GIFT  last item given (repeat gifts count for less)
 //   VAR_CAMPUS_PLAYER_STYLE     player tendencies, one signed nibble per axis
-//   VAR_CAMPUS_STATE            bit 0 setup done, bit 1 tour done, bits 4-5 next class discussion student
+//   VAR_CAMPUS_STATE            bit 0 setup done, bit 1 tour done, bit 2 met Paige, bits 4-5 next class discussion student
 //   Daily flags FLAG_DAILY_CAMPUS_Sn_* reset every day: talk count (2 bits), gift, hangout.
 
 #define STATE_SETUP_DONE    (1 << 0)
 #define STATE_TOUR_DONE     (1 << 1)
+#define STATE_MET_PAIGE     (1 << 2)
 #define STATE_DISCUSS_SHIFT 4
 
 #define ID_PERSONALITY(v)   ((v) & 0xF)
@@ -77,10 +79,10 @@ static const u8 *const sStudentNames[CAMPUS_STUDENT_COUNT][2] =
 
 static const u16 sStudentGfx[CAMPUS_STUDENT_COUNT][2] =
 {
-    [CAMPUS_STUDENT_RESEARCHER] = {OBJ_EVENT_GFX_SCIENTIST_1, OBJ_EVENT_GFX_LASS},
+    [CAMPUS_STUDENT_RESEARCHER] = {OBJ_EVENT_GFX_RICH_BOY,    OBJ_EVENT_GFX_PICNICKER},
     [CAMPUS_STUDENT_JOURNALIST] = {OBJ_EVENT_GFX_REPORTER_M,  OBJ_EVENT_GFX_REPORTER_F},
-    [CAMPUS_STUDENT_NURSE]      = {OBJ_EVENT_GFX_MAN_1,       OBJ_EVENT_GFX_NURSE},
-    [CAMPUS_STUDENT_BATTLER]    = {OBJ_EVENT_GFX_BOY_2,       OBJ_EVENT_GFX_PICNICKER},
+    [CAMPUS_STUDENT_NURSE]      = {OBJ_EVENT_GFX_BOY_2,       OBJ_EVENT_GFX_GIRL_2},
+    [CAMPUS_STUDENT_BATTLER]    = {OBJ_EVENT_GFX_BOY_3,       OBJ_EVENT_GFX_LASS},
 };
 
 static const u8 *const sCareerNames[CAMPUS_STUDENT_COUNT] =
@@ -93,10 +95,10 @@ static const u8 *const sCareerNames[CAMPUS_STUDENT_COUNT] =
 
 static const u8 *const sCareerWhy[CAMPUS_STUDENT_COUNT] =
 {
-    [CAMPUS_STUDENT_RESEARCHER] = COMPOUND_STRING("I'm on the RESEARCHER track up in\nMcLIN SCIENCE TOWER.\pPOKéMON still do things nobody can\nexplain. That drives me nuts."),
-    [CAMPUS_STUDENT_JOURNALIST] = COMPOUND_STRING("I'm on the JOURNALIST track at the\nMASS COMMUNICATIONS CENTER.\pEvery TRAINER has a story. Most of\nthem never get told."),
+    [CAMPUS_STUDENT_RESEARCHER] = COMPOUND_STRING("I'm on the RESEARCHER track up in\nthe SCIENCE CENTER.\pPOKéMON still do things nobody can\nexplain. That drives me nuts."),
+    [CAMPUS_STUDENT_JOURNALIST] = COMPOUND_STRING("I'm on the JOURNALIST track at the\nMEDIA CENTER.\pEvery TRAINER has a story. Most of\nthem never get told."),
     [CAMPUS_STUDENT_NURSE]      = COMPOUND_STRING("I'm on the NURSE track. I do my\nshifts at the HEALTH CENTER.\pBattles are fun to watch, but\nsomebody has to patch them up."),
-    [CAMPUS_STUDENT_BATTLER]    = COMPOUND_STRING("I'm on the BATTLER track. You'll\nfind me at WALKER GYMNASIUM.\pNot varsity yet. Yet."),
+    [CAMPUS_STUDENT_BATTLER]    = COMPOUND_STRING("I'm on the BATTLER track. You'll\nfind me at the GYMNASIUM.\pNot varsity yet. Yet."),
 };
 
 static const u8 *const sAmbitions[CAMPUS_STUDENT_COUNT][4] =
@@ -219,7 +221,7 @@ static const struct CampusPersonality sPersonalities[CAMPUS_PERSONALITY_COUNT] =
         .name = COMPOUND_STRING("VISIONARY"),
         .greeting = COMPOUND_STRING("Ten years from now, this whole\nregion's going to look different.\pI want to be part of that."),
         .giftHint = COMPOUND_STRING("STARDUST, STAR PIECES, MOON\nSTONES… Anything from the sky.\pIt reminds me how big the world is."),
-        .hangout = COMPOUND_STRING("You sit on the roof of McLIN\nSCIENCE TOWER and talk about the\lfuture until the stars come out.\pThey have plans for everything.\nSome of them include you."),
+        .hangout = COMPOUND_STRING("You sit on the roof of the\nSCIENCE CENTER and talk about the\lfuture until the stars come out.\pThey have plans for everything.\nSome of them include you."),
         .loves = sLoves_Visionary,
     },
     [CAMPUS_PERSONALITY_OBSERVER] =
@@ -275,7 +277,7 @@ static const struct CampusPersonality sPersonalities[CAMPUS_PERSONALITY_COUNT] =
         .name = COMPOUND_STRING("SCHOLAR"),
         .greeting = COMPOUND_STRING("Did you read the new paper on\nEVOLUTION STONES? It's fascinating!"),
         .giftHint = COMPOUND_STRING("Research materials! Fossils, OLD\nAMBER, a RARE BONE…\pThe older, the better."),
-        .hangout = COMPOUND_STRING("You spend hours in the ROBESON\nMUSEUM reading every placard.\pThey know more than the placards\ndo. They tell you all of it."),
+        .hangout = COMPOUND_STRING("You spend hours in the CULTURAL\nMUSEUM reading every placard.\pThey know more than the placards\ndo. They tell you all of it."),
         .loves = sLoves_Scholar,
     },
     [CAMPUS_PERSONALITY_SHOWMAN] =
@@ -497,8 +499,8 @@ static const u8 *const sStatusUp[4] =
 
 // Special events
 static const u8 sText_EventBond[] = _("\pSomething between you and\n{STR_VAR_1} just changed.");
-static const u8 sText_EventAgree[] = _("{STR_VAR_1}: You really get me,\n{PLAYER}. Thank you.");
-static const u8 sText_EventDisagree[] = _("{STR_VAR_1}: I didn't expect that\nanswer… but I'm glad you were honest.");
+static const u8 sText_EventAgree[] = _("You really get me, {PLAYER}.\nThank you.");
+static const u8 sText_EventDisagree[] = _("I didn't expect that answer…\nbut I'm glad you were honest.");
 
 // Class discussions [competitive][outgoing]
 static const u8 *const sClassComments[2][2] =
@@ -511,8 +513,8 @@ static const u8 *const sClassComments[2][2] =
 
 static const u8 *const sClassNames[EARNEST_CLASS_COUNT] =
 {
-    COMPOUND_STRING("STATUS CONDITIONS"),
     COMPOUND_STRING("TYPE MATCHUPS"),
+    COMPOUND_STRING("STATUS CONDITIONS"),
     COMPOUND_STRING("ABILITIES"),
     COMPOUND_STRING("POKéMON STATS"),
     COMPOUND_STRING("WEATHER AND TERRAIN"),
@@ -822,6 +824,46 @@ void CampusLife_FinishTour(void)
 void CampusLife_BufferName(void)
 {
     BufferStudentName(gSpecialVar_0x8004);
+}
+
+// PAIGE greets the player the first time they walk onto campus.
+void CampusLife_IsPaigeMet(void)
+{
+    gSpecialVar_Result = (VarGet(VAR_CAMPUS_STATE) & (STATE_MET_PAIGE | STATE_TOUR_DONE)) != 0;
+}
+
+void CampusLife_SetPaigeMet(void)
+{
+    VarSet(VAR_CAMPUS_STATE, VarGet(VAR_CAMPUS_STATE) | STATE_MET_PAIGE);
+}
+
+// Shows the student's name (VAR_0x8004) in a namebox on the next messages, until closemessage.
+void CampusLife_SetSpeaker(void)
+{
+    u8 s = gSpecialVar_0x8004;
+
+    InitCampusLife();
+    gSpeakerName = sStudentNames[s][ID_IS_GIRL(GetId(s))];
+}
+
+// Tour run-ins: each student bursts out of their building and collides with the player.
+static const u8 *const sBumpLines[CAMPUS_STUDENT_COUNT] =
+{
+    [CAMPUS_STUDENT_RESEARCHER] = COMPOUND_STRING("Ack! My samples! …Okay. Okay,\nnothing broke. Phew.\pSorry! I'm {STR_VAR_1}.\nI'm a RESEARCHER in there.\pI usually look where I'm going.\nUsually."),
+    [CAMPUS_STUDENT_JOURNALIST] = COMPOUND_STRING("Whoa! Heads up! …Aw, my notes!\pSorry, sorry! I'm {STR_VAR_1}.\nI write for the campus paper.\pMy deadline's in ten minutes, and\nmy editor is going to end me."),
+    [CAMPUS_STUDENT_NURSE]      = COMPOUND_STRING("Oh no, I'm so sorry! Are you hurt?\nIs your POKéMON hurt?\p…Okay. You're fine. Good.\pI'm {STR_VAR_1}. I'm on the\nNURSE track here.\pMy shift ran long, and now I'm\nlate for class!"),
+    [CAMPUS_STUDENT_BATTLER]    = COMPOUND_STRING("Hah! You didn't even budge.\nGood footwork.\pName's {STR_VAR_1}. I train here.\nNot varsity yet.\pYet."),
+};
+
+void CampusLife_BumpLine(void)
+{
+    u8 s = gSpecialVar_0x8004;
+
+    InitCampusLife();
+    BufferStudentName(s);
+    gCampusLifeText[0] = EOS;
+    AppendParagraph(sBumpLines[s]);
+    AppendParagraph(sPersonalities[GetPersonality(s)].greeting);
 }
 
 // Tour introduction: "{name}: Hi! I'm ..., ... track." plus their personality's opener.
@@ -1228,6 +1270,15 @@ void CampusLife_ClassDiscussion(void)
     gCampusLifeText[0] = EOS;
     AppendParagraph(sClassComments[(personality >> 3) & 1][personality & 1]);
     gSpecialVar_Result = TRUE;
+}
+
+// VAR_RESULT = the student who will talk to the player after the next class (CAMPUS_STUDENT_COUNT if none yet).
+void CampusLife_PeekClassDiscussion(void)
+{
+    if (!IsCampusTourDone())
+        gSpecialVar_Result = CAMPUS_STUDENT_COUNT;
+    else
+        gSpecialVar_Result = (VarGet(VAR_CAMPUS_STATE) >> STATE_DISCUSS_SHIFT) & 3;
 }
 
 // VAR_0x8005 = tone of the player's reply. The student is in VAR_0x8007.

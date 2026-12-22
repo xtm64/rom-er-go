@@ -114,8 +114,8 @@ EarnestStateCampus_Museum_ARHU_EventScript_ApricornDisplay::
 	end
 
 EarnestStateCampus_Museum_ARHU_Text_Greeter:
-	.string "Welcome to the ROBESON CULTURAL\n"
-	.string "MUSEUM! Admission is free.\p"
+	.string "Welcome to the CULTURAL MUSEUM!\n"
+	.string "Admission is free.\p"
 	.string "Our collection celebrates the art,\n"
 	.string "history and legends shared by\l"
 	.string "POKéMON and people.$"
@@ -161,7 +161,7 @@ EarnestStateCampus_Museum_ARHU_Text_HollisAfter:
 EarnestStateCampus_Museum_ARHU_Text_EmptyCase:
 	.string "An empty display case.\p"
 	.string "A card reads: “New exhibit coming\n"
-	.string "soon! Donated by the region's GYMS.”$"
+	.string "soon! Check back every so often.”$"
 
 EarnestStateCampus_Museum_ARHU_Text_DojoExhibit:
 	.string "“THE DOJO BADGE:\n"
@@ -214,7 +214,7 @@ EarnestStateCampus_Museum_ARHU_Text_BerryPainting:
 
 EarnestStateCampus_Museum_ARHU_Text_FounderPortrait:
 	.string "A portrait of the university's\n"
-	.string "founders, 1887.\p"
+	.string "founders.\p"
 	.string "A PIDGEY sits on one founder's hat.\n"
 	.string "It refused to leave the sitting.$"
 

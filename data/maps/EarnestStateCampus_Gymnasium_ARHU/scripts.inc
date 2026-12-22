@@ -8,7 +8,16 @@ EarnestStateCampus_Gymnasium_ARHU_OnTransition_CampusLife:
 	setvar VAR_0x8004, CAMPUS_LOC_CAREER
 	setvar VAR_0x8005, CAMPUS_STUDENT_BATTLER
 	special CampusLife_SetupMapStudents
+	call_if_eq VAR_EARNEST_STATE_SCENE, EARNEST_SCENE_GYM_GAUNTLET, EarnestStateCampus_Gymnasium_ARHU_EventScript_TeamHoldPositions
 	end
+
+@ The varsity team wanders the court, but stands in line at (4..7,3) when the gauntlet starts.
+EarnestStateCampus_Gymnasium_ARHU_EventScript_TeamHoldPositions::
+	setobjectmovementtype LOCALID_ESU_GYM_TASHA, MOVEMENT_TYPE_FACE_DOWN
+	setobjectmovementtype LOCALID_ESU_GYM_DARIUS, MOVEMENT_TYPE_FACE_DOWN
+	setobjectmovementtype LOCALID_ESU_GYM_MALIK, MOVEMENT_TYPE_FACE_DOWN
+	setobjectmovementtype LOCALID_ESU_GYM_SIMONE, MOVEMENT_TYPE_FACE_DOWN
+	return
 
 EarnestStateCampus_Gymnasium_ARHU_EventScript_CampusStudent3::
 	setvar VAR_0x8004, CAMPUS_STUDENT_BATTLER
@@ -19,7 +28,8 @@ EarnestStateCampus_Gymnasium_ARHU_OnFrame:
 	map_script_2 VAR_EARNEST_STATE_SCENE, EARNEST_SCENE_GYM_GAUNTLET, EarnestStateCampus_Gymnasium_ARHU_EventScript_RunGauntlet
 	.2byte 0
 
-@ Coach Briggs starts the gauntlet by re-entering the room with the player on the court (6,8).
+@ Coach Briggs starts the gauntlet by re-entering the room with the player on the left podium (5,6).
+@ The stands are full of students; LOCALID_ESU_GYM_FAN_1..4 cheer after every win.
 EarnestStateCampus_Gymnasium_ARHU_EventScript_Coach::
 	lock
 	faceplayer
@@ -39,7 +49,7 @@ EarnestStateCampus_Gymnasium_ARHU_EventScript_StartGauntlet::
 	msgbox EarnestStateCampus_Gymnasium_ARHU_Text_CoachTakeYourMark, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_EARNEST_STATE_SCENE, EARNEST_SCENE_GYM_GAUNTLET
-	warpsilent MAP_EARNEST_STATE_CAMPUS_GYMNASIUM_ARHU, 6, 8
+	warpsilent MAP_EARNEST_STATE_CAMPUS_GYMNASIUM_ARHU, 5, 6
 	waitstate
 	release
 	end
@@ -52,7 +62,8 @@ EarnestStateCampus_Gymnasium_ARHU_EventScript_CoachDeclined::
 EarnestStateCampus_Gymnasium_ARHU_EventScript_RunGauntlet::
 	lockall
 	setvar VAR_EARNEST_STATE_SCENE, EARNEST_SCENE_NONE
-	turnobject LOCALID_PLAYER, DIR_NORTH
+	turnobject LOCALID_PLAYER, DIR_EAST
+	call EarnestStateCampus_Gymnasium_ARHU_EventScript_CrowdCheer
 	msgbox EarnestStateCampus_Gymnasium_ARHU_Text_GauntletRules, MSGBOX_DEFAULT
 	closemessage
 	@ Round 1: TASHA
@@ -61,6 +72,7 @@ EarnestStateCampus_Gymnasium_ARHU_EventScript_RunGauntlet::
 	msgbox EarnestStateCampus_Gymnasium_ARHU_Text_TashaIntro, MSGBOX_DEFAULT
 	closemessage
 	trainerbattle_no_intro TRAINER_EARNEST_STATE_TASHA, EarnestStateCampus_Gymnasium_ARHU_Text_TashaDefeat
+	call EarnestStateCampus_Gymnasium_ARHU_EventScript_CrowdCheer
 	msgbox EarnestStateCampus_Gymnasium_ARHU_Text_TashaNext, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_ESU_GYM_TASHA, EarnestStateCampus_Gymnasium_ARHU_Movement_TashaOut
@@ -71,6 +83,7 @@ EarnestStateCampus_Gymnasium_ARHU_EventScript_RunGauntlet::
 	msgbox EarnestStateCampus_Gymnasium_ARHU_Text_DariusIntro, MSGBOX_DEFAULT
 	closemessage
 	trainerbattle_no_intro TRAINER_EARNEST_STATE_DARIUS, EarnestStateCampus_Gymnasium_ARHU_Text_DariusDefeat
+	call EarnestStateCampus_Gymnasium_ARHU_EventScript_CrowdCheer
 	msgbox EarnestStateCampus_Gymnasium_ARHU_Text_DariusNext, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_ESU_GYM_DARIUS, EarnestStateCampus_Gymnasium_ARHU_Movement_DariusOut
@@ -81,6 +94,7 @@ EarnestStateCampus_Gymnasium_ARHU_EventScript_RunGauntlet::
 	msgbox EarnestStateCampus_Gymnasium_ARHU_Text_SimoneIntro, MSGBOX_DEFAULT
 	closemessage
 	trainerbattle_no_intro TRAINER_EARNEST_STATE_SIMONE, EarnestStateCampus_Gymnasium_ARHU_Text_SimoneDefeat
+	call EarnestStateCampus_Gymnasium_ARHU_EventScript_CrowdCheer
 	msgbox EarnestStateCampus_Gymnasium_ARHU_Text_SimoneNext, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_ESU_GYM_SIMONE, EarnestStateCampus_Gymnasium_ARHU_Movement_SimoneOut
@@ -91,6 +105,8 @@ EarnestStateCampus_Gymnasium_ARHU_EventScript_RunGauntlet::
 	msgbox EarnestStateCampus_Gymnasium_ARHU_Text_MalikIntro, MSGBOX_DEFAULT
 	closemessage
 	trainerbattle_no_intro TRAINER_EARNEST_STATE_MALIK, EarnestStateCampus_Gymnasium_ARHU_Text_MalikDefeat
+	call EarnestStateCampus_Gymnasium_ARHU_EventScript_CrowdCheer
+	call EarnestStateCampus_Gymnasium_ARHU_EventScript_CrowdCheer
 	msgbox EarnestStateCampus_Gymnasium_ARHU_Text_MalikGauntletWon, MSGBOX_DEFAULT
 	goto_if_set FLAG_EARNEST_GAUNTLET_CLEARED, EarnestStateCampus_Gymnasium_ARHU_EventScript_GauntletEnd
 	setflag FLAG_EARNEST_GAUNTLET_CLEARED
@@ -180,84 +196,101 @@ EarnestStateCampus_Gymnasium_ARHU_EventScript_UnofficialNotice::
 	msgbox EarnestStateCampus_Gymnasium_ARHU_Text_UnofficialNotice, MSGBOX_SIGN
 	end
 
-@ The team lines up at (4..7,3). Each challenger steps to (6,7), facing the player at (6,8).
+EarnestStateCampus_Gymnasium_ARHU_EventScript_CrowdCheer::
+	playse SE_APPLAUSE
+	applymovement LOCALID_ESU_GYM_FAN_1, EarnestStateCampus_Gymnasium_ARHU_Movement_Cheer
+	applymovement LOCALID_ESU_GYM_FAN_2, EarnestStateCampus_Gymnasium_ARHU_Movement_Cheer
+	applymovement LOCALID_ESU_GYM_FAN_3, EarnestStateCampus_Gymnasium_ARHU_Movement_Cheer
+	applymovement LOCALID_ESU_GYM_FAN_4, EarnestStateCampus_Gymnasium_ARHU_Movement_Cheer
+	waitmovement 0
+	return
+
+EarnestStateCampus_Gymnasium_ARHU_Movement_Cheer:
+	jump_in_place_down
+	jump_in_place_down
+	step_end
+
+@ The team waits on the bench at (17,4) (17,5) (17,7) (17,8). Each challenger steps up to the right
+@ podium at (12,6), facing the player on the left podium at (5,6).
 EarnestStateCampus_Gymnasium_ARHU_Movement_TashaIn:
+	walk_left
 	walk_down
 	walk_down
-	walk_down
-	walk_down
-	walk_right
-	walk_right
-	face_down
+	.rept 4
+	walk_left
+	.endr
+	face_left
 	step_end
 
 EarnestStateCampus_Gymnasium_ARHU_Movement_TashaOut:
-	walk_left
-	walk_left
+	.rept 4
+	walk_right
+	.endr
 	walk_up
 	walk_up
-	walk_up
-	walk_up
-	face_down
+	walk_right
+	face_left
 	step_end
 
 EarnestStateCampus_Gymnasium_ARHU_Movement_DariusIn:
+	walk_left
 	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_right
-	face_down
+	.rept 4
+	walk_left
+	.endr
+	face_left
 	step_end
 
 EarnestStateCampus_Gymnasium_ARHU_Movement_DariusOut:
-	walk_left
+	.rept 4
+	walk_right
+	.endr
 	walk_up
-	walk_up
-	walk_up
-	walk_up
-	face_down
+	walk_right
+	face_left
 	step_end
 
 EarnestStateCampus_Gymnasium_ARHU_Movement_SimoneIn:
-	walk_down
-	walk_down
-	walk_down
-	walk_down
 	walk_left
-	face_down
+	walk_up
+	.rept 4
+	walk_left
+	.endr
+	face_left
 	step_end
 
 EarnestStateCampus_Gymnasium_ARHU_Movement_SimoneOut:
+	.rept 4
 	walk_right
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	face_down
+	.endr
+	walk_down
+	walk_right
+	face_left
 	step_end
 
 EarnestStateCampus_Gymnasium_ARHU_Movement_MalikIn:
-	walk_down
-	walk_down
-	walk_down
-	walk_down
+	walk_left
+	walk_up
+	walk_up
+	.rept 4
+	walk_left
+	.endr
+	face_left
 	step_end
 
 EarnestStateCampus_Gymnasium_ARHU_Movement_MalikOut:
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	face_down
+	.rept 4
+	walk_right
+	.endr
+	walk_down
+	walk_down
+	walk_right
+	face_left
 	step_end
 
 EarnestStateCampus_Gymnasium_ARHU_Text_CoachIntro:
 	.string "I'm COACH BRIGGS. Welcome to\n"
-	.string "WALKER GYMNASIUM!\p"
-	.string "Let's get one thing straight: this\n"
-	.string "is NOT an official POKéMON LEAGUE\l"
-	.string "GYM. No badges here.\p"
+	.string "the GYMNASIUM!\p"
 	.string "This is where the Varsity Battle\n"
 	.string "Team practices. And they practice\l"
 	.string "on visitors.\p"
@@ -398,7 +431,8 @@ EarnestStateCampus_Gymnasium_ARHU_Text_TrophyStatue:
 	.string "Captain: MALIK$"
 
 EarnestStateCampus_Gymnasium_ARHU_Text_UnofficialNotice:
-	.string "NOTICE: WALKER GYMNASIUM is a\n"
-	.string "university practice facility.\p"
-	.string "It is NOT an official POKéMON\n"
-	.string "LEAGUE GYM. No badges are awarded.$"
+	.string "VARSITY PRACTICE SCHEDULE\p"
+	.string "Mornings: conditioning.\n"
+	.string "Afternoons: sparring.\p"
+	.string "Visitors welcome. Ask COACH BRIGGS\n"
+	.string "about the gauntlet!$"

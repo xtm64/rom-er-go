@@ -47,7 +47,7 @@ EarnestStateCampus_CampusStore_ARHU_EventScript_SnackShopper::
 EarnestStateCampus_CampusStore_ARHU_Text_ClerkWelcome:
 	.string "Welcome to the CAMPUS STORE!\p"
 	.string "We're run entirely by students of\n"
-	.string "the SMITH COLLEGE OF BUSINESS.$"
+	.string "the business school.$"
 
 EarnestStateCampus_CampusStore_ARHU_Text_BusinessMajor:
 	.string "My business plan: buy NUGGETS low,\n"

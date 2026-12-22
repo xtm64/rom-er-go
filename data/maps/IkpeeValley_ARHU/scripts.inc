@@ -131,3 +131,27 @@ IkpeeValley_ARHU_Text_Gentleman:
 	.string "Every map. Every copy.\p"
 	.string "The rangers say they've been bolting\n"
 	.string "cameras into the trees.$"
+
+IkpeeValley_ARHU_EventScript_TrailSign::
+	msgbox IkpeeValley_ARHU_Text_TrailSign, MSGBOX_SIGN
+	end
+
+IkpeeValley_ARHU_EventScript_LockedDoor::
+	msgbox IkpeeValley_ARHU_Text_LockedDoor, MSGBOX_SIGN
+	end
+
+IkpeeValley_ARHU_EventScript_OldMineShaft::
+	msgbox IkpeeValley_ARHU_Text_OldMineShaft, MSGBOX_SIGN
+	end
+
+IkpeeValley_ARHU_Text_TrailSign:
+	.string "WEST: ROUTE 3\n"
+	.string "EAST: GENEVIEVE MTN. TRAIL$"
+
+IkpeeValley_ARHU_Text_LockedDoor:
+	.string "The door is locked.$"
+
+IkpeeValley_ARHU_Text_OldMineShaft:
+	.string "An old mine shaft, boarded up\n"
+	.string "from the inside.$"
+

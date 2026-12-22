@@ -1534,6 +1534,18 @@ const struct Tileset gTileset_FuchsiaCity =
     .callback = NULL,
 };
 
+// Emerald-format copy of gTileset_PewterCity for Ridgeholt (FRLG primary tiles 512-639 at index 192+)
+const struct Tileset gTileset_PewterCity_ARHU =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PewterCity_ARHU,
+    .palettes = gTilesetPalettes_PewterCity_ARHU,
+    .metatiles = gMetatiles_PewterCity_ARHU,
+    .metatileAttributes = gMetatileAttributes_PewterCity_ARHU,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_ViridianCity =
 {
     .isCompressed = TRUE,

@@ -111,8 +111,9 @@ EarnestStateCampus_Dorm_2F_Rooms_ARHU_Text_AllNighter:
 EarnestStateCampus_Dorm_2F_Rooms_ARHU_Text_StudyBuddy:
 	.string "We're cramming for PROFESSOR\n"
 	.string "ROWE's class.\p"
-	.string "He lets anyone sit in at WESLEY\n"
-	.string "HALL, you know. Even visitors.$"
+	.string "He lets anyone sit in at the\n"
+	.string "LECTURE HALL, you know. Even\l"
+	.string "visitors.$"
 
 EarnestStateCampus_Dorm_2F_Rooms_ARHU_Text_MusicMajor:
 	.string "I'm writing a song for the\n"

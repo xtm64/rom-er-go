@@ -1,7 +1,7 @@
 {
   "id": "MAP_EARNEST_APARTMENT_ARHU",
   "name": "Earnest_Apartment_ARHU",
-  "layout": "LAYOUT_MART",
+  "layout": "LAYOUT_LILYCOVE_CITY_DEPARTMENT_STORE_1F",
   "music": "MUS_POKE_MART",
   "region_map_section": "MAPSEC_EARNEST_TOWNSHIP",
   "requires_flash": false,
@@ -16,10 +16,10 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_MART_EMPLOYEE",
-      "x": 1,
-      "y": 3,
+      "x": 8,
+      "y": 2,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -29,7 +29,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
-      "x": 4,
+      "x": 2,
       "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -42,7 +42,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_3",
-      "x": 5,
+      "x": 14,
       "y": 5,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
@@ -56,14 +56,14 @@
   ],
   "warp_events": [
     {
-      "x": 3,
+      "x": 8,
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_EARNEST_TOWNSHIP_ARHU",
       "dest_warp_id": "15"
     },
     {
-      "x": 4,
+      "x": 9,
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_EARNEST_TOWNSHIP_ARHU",

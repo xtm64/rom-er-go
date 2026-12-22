@@ -49,8 +49,8 @@ Willowsville_WestinsHouse_1F_ARHU_Text_YouShouldTakeQuickRest::
 	.string "Come sit by the stove.$"
 
 Willowsville_WestinsHouse_1F_ARHU_Text_MomMoney::
-	.string "Westin would want you to have\n"
-	.string "this. Here, ¥1000 for the road!$"
+	.string "And take this, dear. A little\n"
+	.string "something for the road. ¥1000!$"
 
 Willowsville_WestinsHouse_1F_ARHU_Text_LookingGreatTakeCare::
 	.string "Oh, good! You and your\n"

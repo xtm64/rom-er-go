@@ -1804,6 +1804,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
         .include "data/maps/Route1_CyclingRoad_ARHU/scripts.inc"
 	.include "data/maps/Route1_CyclingRoad_NorthGate_ARHU/scripts.inc"
 	.include "data/maps/Route1_CyclingRoad_SouthGate_ARHU/scripts.inc"
+	.include "data/maps/Route1_CyclingRoad_Diner_ARHU/scripts.inc"
 
         .include "data/maps/EarnestStateCampus_ARHU/scripts.inc"
         .include "data/maps/EarnestStateCampus_AdminHall_ARHU/scripts.inc"
@@ -1850,6 +1851,8 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
         .include "data/maps/Earnest_ContestFansHouse_ARHU/scripts.inc"
         .include "data/maps/Earnest_Apartment_ARHU/scripts.inc"
         .include "data/maps/Earnest_ReportersHouse_ARHU/scripts.inc"
+        .include "data/maps/Earnest_MoveTutorsHouse_ARHU/scripts.inc"
+        .include "data/maps/Earnest_PokemonFanClub_ARHU/scripts.inc"
 
 	.include "data/maps/Route3_ARHU/scripts.inc"
 

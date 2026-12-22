@@ -1,10 +1,9 @@
 Ridgeholt_ARHU_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Ridgeholt_ARHU_OnTransition
-	map_script MAP_SCRIPT_ON_RESUME, Ridgeholt_ARHU_OnResume
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Ridgeholt_ARHU_OnFrame
 	.byte 0
 
-@ RIDGEHOLT: the logging camp on the GENEVIEVE peak (built on Fortree's tree-top layout).
+@ RIDGEHOLT: the logging camp on the GENEVIEVE peak (layout from Pewter City).
 @ MIRA, WESTIN and ABSOL are only shown for the scene after ABRAMS is beaten (VAR_RIDGEHOLT_STATE 2).
 Ridgeholt_ARHU_OnTransition:
 	setflag FLAG_HIDE_RIDGEHOLT_MIRA_WESTIN
@@ -14,10 +13,6 @@ Ridgeholt_ARHU_OnTransition:
 Ridgeholt_ARHU_EventScript_ShowFriends::
 	clearflag FLAG_HIDE_RIDGEHOLT_MIRA_WESTIN
 	return
-
-Ridgeholt_ARHU_OnResume:
-	setstepcallback STEP_CB_FORTREE_BRIDGE
-	end
 
 Ridgeholt_ARHU_OnFrame:
 	map_script_2 VAR_RIDGEHOLT_STATE, 2, Ridgeholt_ARHU_EventScript_FriendsScene
@@ -287,3 +282,19 @@ Ridgeholt_ARHU_Text_Logger:
 	.string "ABRAMS said no. Just no. Didn't even\n"
 	.string "set down his axe.\p"
 	.string "They left. But they didn't go far.$"
+
+Ridgeholt_ARHU_EventScript_TradingPostSign::
+	msgbox Ridgeholt_ARHU_Text_TradingPostSign, MSGBOX_SIGN
+	end
+
+Ridgeholt_ARHU_EventScript_EastTrailSign::
+	msgbox Ridgeholt_ARHU_Text_EastTrailSign, MSGBOX_SIGN
+	end
+
+Ridgeholt_ARHU_Text_TradingPostSign:
+	.string "RIDGEHOLT TRADING POST\n"
+	.string "Timber, tools and trail supplies$"
+
+Ridgeholt_ARHU_Text_EastTrailSign:
+	.string "EAST TRAIL\n"
+	.string "Closed for logging. Keep out!$"

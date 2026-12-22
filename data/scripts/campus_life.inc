@@ -4,6 +4,7 @@
 CampusLife_EventScript_Student::
 	lock
 	faceplayer
+	special CampusLife_SetSpeaker
 	special CampusLife_Greet
 	goto_if_ne VAR_RESULT, 0, CampusLife_EventScript_SpecialEvent
 	msgbox gCampusLifeText, MSGBOX_DEFAULT
@@ -199,6 +200,7 @@ CampusLife_EventScript_Journalist1::
 	special CampusLife_OpenWordPicker
 	waitstate
 	special CampusLife_GetWordTone
+	special CampusLife_SetSpeaker
 	goto_if_eq VAR_0x8005, CAMPUS_TONE_NONE, CampusLife_EventScript_Journalist1Plain
 	msgbox CampusLife_Text_Journalist1Quote, MSGBOX_DEFAULT
 	goto CampusLife_EventScript_FinishEvent
@@ -348,6 +350,8 @@ CampusLife_EventScript_ClassDiscussion::
 	dynmultistack 0, 0, TRUE, 3, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	copyvar VAR_0x8005, VAR_RESULT
 	special CampusLife_ClassResponse
+	copyvar VAR_0x8004, VAR_0x8007
+	special CampusLife_SetSpeaker
 	msgbox gCampusLifeText, MSGBOX_DEFAULT
 CampusLife_EventScript_ClassDiscussionNone::
 	return
@@ -413,7 +417,7 @@ CampusLife_Text_CheerQuietly:
 
 @ ---- Researcher events ----
 CampusLife_Text_Researcher1:
-	.string "{STR_VAR_1}: {PLAYER}! Come look.\p"
+	.string "{PLAYER}! Come look.\p"
 	.string "The WINGULL over the garden fly in\n"
 	.string "circles right before it rains.\p"
 	.string "Every single time. My advisor says\n"
@@ -426,12 +430,12 @@ CampusLife_Text_R1_Data:
 CampusLife_Text_R1_Sense:
 	.string "They sense something.$"
 CampusLife_Text_Researcher1End:
-	.string "{STR_VAR_1}: I'm writing this down.\p"
+	.string "I'm writing this down.\p"
 	.string "If I'm right, you're going in the\n"
 	.string "acknowledgments.$"
 
 CampusLife_Text_Researcher2:
-	.string "{STR_VAR_1}: My advisor wants me in\n"
+	.string "My advisor wants me in\n"
 	.string "the lab full time next year.\p"
 	.string "But the field is where POKéMON\n"
 	.string "actually live.\p"
@@ -444,46 +448,46 @@ CampusLife_Text_R2_Plan:
 CampusLife_Text_R2_Regret:
 	.string "What would you regret?$"
 CampusLife_Text_Researcher2End:
-	.string "{STR_VAR_1}: …Yeah. I needed\n"
+	.string "…Yeah. I needed\n"
 	.string "somebody to say it out loud.$"
 
 CampusLife_Text_Researcher3:
-	.string "{STR_VAR_1}: The BATTLER kids keep\n"
+	.string "The BATTLER kids keep\n"
 	.string "saying battling is a real science.\p"
 	.string "I say it's entertainment with extra\n"
 	.string "steps. We've been arguing for days.\p"
 	.string "Settle it. Whose side are you on?$"
 CampusLife_Text_Researcher3End:
-	.string "{STR_VAR_1}: Huh. I'll bring that up\n"
+	.string "Huh. I'll bring that up\n"
 	.string "at the next debate night.$"
 
 CampusLife_Text_Researcher4:
-	.string "{STR_VAR_1}: My paper got accepted!\n"
+	.string "My paper got accepted!\n"
 	.string "The WINGULL one!\p"
 	.string "You helped with that, you know.\p"
 	.string "Will you come to the presentation?$"
 CampusLife_Text_Researcher4End:
-	.string "{STR_VAR_1}: Promise you'll read it,\n"
+	.string "Promise you'll read it,\n"
 	.string "too. Even the boring parts.\p"
 	.string "When I'm out doing fieldwork,\n"
 	.string "I'll send you postcards.$"
 
 @ ---- Journalist events ----
 CampusLife_Text_Journalist1:
-	.string "{STR_VAR_1}: {PLAYER}! I'm writing a\n"
+	.string "{PLAYER}! I'm writing a\n"
 	.string "profile on you for the campus paper!\p"
 	.string "You're kind of a big deal around\n"
 	.string "here. Interview time!\p"
 	.string "One word. What drives you?$"
 CampusLife_Text_Journalist1Quote:
-	.string "{STR_VAR_1}: “{STR_VAR_2}.”\n"
+	.string "“{STR_VAR_2}.”\n"
 	.string "That's my headline!$"
 CampusLife_Text_Journalist1NoQuote:
-	.string "{STR_VAR_1}: No comment, huh?\n"
+	.string "No comment, huh?\n"
 	.string "Fine. I'll write it mysterious.$"
 
 CampusLife_Text_Journalist2:
-	.string "{STR_VAR_1}: I found out a GYM\n"
+	.string "I found out a GYM\n"
 	.string "apprentice cheated at a tournament.\p"
 	.string "Running the story would get me\n"
 	.string "noticed. But it'd wreck them.\p"
@@ -495,21 +499,21 @@ CampusLife_Text_J2_TalkFirst:
 CampusLife_Text_J2_RunIt:
 	.string "Run it. That's the job.$"
 CampusLife_Text_Journalist2End:
-	.string "{STR_VAR_1}: Okay. Okay. I know what\n"
+	.string "Okay. Okay. I know what\n"
 	.string "I'm going to write.$"
 
 CampusLife_Text_Journalist3:
-	.string "{STR_VAR_1}: A TV station offered me\n"
+	.string "A TV station offered me\n"
 	.string "an internship. Full time.\p"
 	.string "I'd have to drop out.\p"
 	.string "Everyone has an opinion. I want\n"
 	.string "yours.$"
 CampusLife_Text_Journalist3End:
-	.string "{STR_VAR_1}: Wherever I end up, I'm\n"
+	.string "Wherever I end up, I'm\n"
 	.string "still going to cover your story.$"
 
 CampusLife_Text_Journalist4:
-	.string "{STR_VAR_1}: My final feature is\n"
+	.string "My final feature is\n"
 	.string "about you. All of it.\p"
 	.string "The badges, the battles, the\n"
 	.string "people you've met.\p"
@@ -519,12 +523,12 @@ CampusLife_Text_J4_GoAhead:
 CampusLife_Text_J4_KeepSmall:
 	.string "Keep my part small.$"
 CampusLife_Text_Journalist4End:
-	.string "{STR_VAR_1}: You'll hear about it on\n"
+	.string "You'll hear about it on\n"
 	.string "the news someday. Watch for me.$"
 
 @ ---- Nurse events ----
 CampusLife_Text_Nurse1:
-	.string "{STR_VAR_1}: {PLAYER}, help! A\n"
+	.string "{PLAYER}, help! A\n"
 	.string "ZIGZAGOON came in with a fever.\p"
 	.string "I'm the only one on the night\n"
 	.string "shift. Can you hold it steady?$"
@@ -537,11 +541,11 @@ CampusLife_Text_N1_Hum:
 CampusLife_Text_Nurse1End:
 	.string "The ZIGZAGOON's breathing slows.\n"
 	.string "Its fever breaks by morning.\p"
-	.string "{STR_VAR_1}: We did it. You were\n"
+	.string "We did it. You were\n"
 	.string "amazing back there.$"
 
 CampusLife_Text_Nurse2:
-	.string "{STR_VAR_1}: My licensing exam is\n"
+	.string "My licensing exam is\n"
 	.string "next week.\p"
 	.string "If I fail, I can't work in a\n"
 	.string "POKéMON CENTER for a whole year.\p"
@@ -553,11 +557,11 @@ CampusLife_Text_N2_Crush:
 CampusLife_Text_N2_Break:
 	.string "Take a break first.$"
 CampusLife_Text_Nurse2End:
-	.string "{STR_VAR_1}: …Okay. Breathe.\n"
+	.string "…Okay. Breathe.\n"
 	.string "I can do this.$"
 
 CampusLife_Text_Nurse3:
-	.string "{STR_VAR_1}: The BATTLER kids keep\n"
+	.string "The BATTLER kids keep\n"
 	.string "bringing in hurt POKéMON like it's\l"
 	.string "nothing.\p"
 	.string "Is battling even worth it?$"
@@ -568,11 +572,11 @@ CampusLife_Text_N3_Health:
 CampusLife_Text_N3_Trust:
 	.string "It's about trust.$"
 CampusLife_Text_Nurse3End:
-	.string "{STR_VAR_1}: I'm going to say that\n"
+	.string "I'm going to say that\n"
 	.string "to the whole team.$"
 
 CampusLife_Text_Nurse4:
-	.string "{STR_VAR_1}: I got my placement!\n"
+	.string "I got my placement!\n"
 	.string "A real POKéMON CENTER!\p"
 	.string "If you ever come through, ask for\n"
 	.string "me by name, okay?$"
@@ -581,12 +585,12 @@ CampusLife_Text_N4_Visit:
 CampusLife_Text_N4_Miss:
 	.string "I'll miss you here.$"
 CampusLife_Text_Nurse4End:
-	.string "{STR_VAR_1}: Your POKéMON will get\n"
+	.string "Your POKéMON will get\n"
 	.string "the VIP treatment. Promise.$"
 
 @ ---- Battler events ----
 CampusLife_Text_Battler1:
-	.string "{STR_VAR_1}: MALIK called me “bench\n"
+	.string "MALIK called me “bench\n"
 	.string "material” in front of the team.\p"
 	.string "I'm going to train until I drop and\n"
 	.string "crush him. Every day. All day.$"
@@ -597,11 +601,11 @@ CampusLife_Text_B1_Crush:
 CampusLife_Text_B1_Rest:
 	.string "Rest. Then plan.$"
 CampusLife_Text_Battler1End:
-	.string "{STR_VAR_1}: …Sorry. I needed to\n"
+	.string "…Sorry. I needed to\n"
 	.string "blow off steam. Thanks.$"
 
 CampusLife_Text_Battler2:
-	.string "{STR_VAR_1}: The NURSE kids keep\n"
+	.string "The NURSE kids keep\n"
 	.string "saying battling is cruel.\p"
 	.string "It's not! …Is it?$"
 CampusLife_Text_B2_Bond:
@@ -611,11 +615,11 @@ CampusLife_Text_B2_Rules:
 CampusLife_Text_B2_Listen:
 	.string "Hear them out, though.$"
 CampusLife_Text_Battler2End:
-	.string "{STR_VAR_1}: Yeah. I'll talk to them.\n"
+	.string "Yeah. I'll talk to them.\n"
 	.string "For real this time.$"
 
 CampusLife_Text_Battler3:
-	.string "{STR_VAR_1}: A pro scout came to the\n"
+	.string "A pro scout came to the\n"
 	.string "gym. They want me on the circuit.\p"
 	.string "Now. No degree. No waiting.$"
 CampusLife_Text_B3_GoPro:
@@ -623,11 +627,11 @@ CampusLife_Text_B3_GoPro:
 CampusLife_Text_B3_AskCoach:
 	.string "Ask COACH BRIGGS.$"
 CampusLife_Text_Battler3End:
-	.string "{STR_VAR_1}: Whatever I pick, I'm\n"
+	.string "Whatever I pick, I'm\n"
 	.string "picking it because you believed in me.$"
 
 CampusLife_Text_Battler4:
-	.string "{STR_VAR_1}: Big tournament coming\n"
+	.string "Big tournament coming\n"
 	.string "up. The real deal.\p"
 	.string "If I make the finals… will you be\n"
 	.string "there?$"
@@ -636,5 +640,5 @@ CampusLife_Text_B4_There:
 CampusLife_Text_B4_Rival:
 	.string "I'll be your rival there.$"
 CampusLife_Text_Battler4End:
-	.string "{STR_VAR_1}: Then I'll see you at the\n"
+	.string "Then I'll see you at the\n"
 	.string "tournament, {PLAYER}. Count on it.$"

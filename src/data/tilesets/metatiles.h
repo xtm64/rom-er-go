@@ -402,6 +402,9 @@ const u16 gMetatileAttributes_GenericBuilding2[] = INCBIN_U16("data/tilesets/sec
 const u16 gMetatiles_General_Frlg[] = INCBIN_U16("data/tilesets/primary/general_frlg/metatiles.bin");
 const u16 gMetatileAttributes_General_Frlg[] = INCBIN_U16("data/tilesets/primary/general_frlg/metatile_attributes.bin");
 
+const u16 gMetatiles_PewterCity_ARHU[] = INCBIN_U16("data/tilesets/secondary/pewter_city_arhu/metatiles.bin");
+const u16 gMetatileAttributes_PewterCity_ARHU[] = INCBIN_U16("data/tilesets/secondary/pewter_city_arhu/metatile_attributes.bin");
+
 const u16 gMetatiles_FuchsiaCity[] = INCBIN_U16("data/tilesets/secondary/fuchsia_city_frlg/metatiles.bin");
 const u16 gMetatileAttributes_FuchsiaCity[] = INCBIN_U16("data/tilesets/secondary/fuchsia_city_frlg/metatile_attributes.bin");
 

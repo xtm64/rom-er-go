@@ -1,5 +1,249 @@
 EarnestStateCampus_LectureHall_ARHU_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, EarnestStateCampus_LectureHall_ARHU_OnTransition
 	.byte 0
+
+@ Lectures: the player is walked to the front seat (3,6), the room dims while the class fills in
+@ (FLAG_TEMP_12..15), and PROFESSOR ROWE lectures from the aisle (7,7) with everyone turned toward him.
+@ Afterwards the player is walked to the back row, where the Campus Life student who wants to talk
+@ sits at (1,10) (FLAG_TEMP_1C..1F, one per student).
+EarnestStateCampus_LectureHall_ARHU_OnTransition:
+	setvar VAR_0x8004, CAMPUS_LOC_NONE
+	special CampusLife_SetupMapStudents
+	setflag FLAG_TEMP_12
+	setflag FLAG_TEMP_13
+	setflag FLAG_TEMP_14
+	setflag FLAG_TEMP_15
+	end
+
+EarnestStateCampus_LectureHall_ARHU_EventScript_ClassStart::
+	getplayerxy VAR_TEMP_2, VAR_TEMP_3
+	call_if_eq VAR_TEMP_2, 4, EarnestStateCampus_LectureHall_ARHU_EventScript_WalkToSeatFromLeft
+	call_if_ne VAR_TEMP_2, 4, EarnestStateCampus_LectureHall_ARHU_EventScript_WalkToSeatFromRight
+	fadescreen FADE_TO_BLACK
+	clearflag FLAG_TEMP_12
+	clearflag FLAG_TEMP_13
+	clearflag FLAG_TEMP_14
+	clearflag FLAG_TEMP_15
+	addobject LOCALID_ESU_LECTURE_CLASS_1
+	addobject LOCALID_ESU_LECTURE_CLASS_2
+	addobject LOCALID_ESU_LECTURE_CLASS_3
+	addobject LOCALID_ESU_LECTURE_CLASS_4
+	removeobject LOCALID_ESU_LECTURE_CAMPUS_0
+	removeobject LOCALID_ESU_LECTURE_CAMPUS_1
+	removeobject LOCALID_ESU_LECTURE_CAMPUS_2
+	removeobject LOCALID_ESU_LECTURE_CAMPUS_3
+	special CampusLife_PeekClassDiscussion
+	call_if_eq VAR_RESULT, 0, EarnestStateCampus_LectureHall_ARHU_EventScript_SeatCampus0
+	call_if_eq VAR_RESULT, 1, EarnestStateCampus_LectureHall_ARHU_EventScript_SeatCampus1
+	call_if_eq VAR_RESULT, 2, EarnestStateCampus_LectureHall_ARHU_EventScript_SeatCampus2
+	call_if_eq VAR_RESULT, 3, EarnestStateCampus_LectureHall_ARHU_EventScript_SeatCampus3
+	playse SE_DING_DONG
+	waitse
+	delay 30
+	fadescreen FADE_FROM_BLACK
+	applymovement LOCALID_ESU_LECTURE_PROFESSOR, EarnestStateCampus_LectureHall_ARHU_Movement_ProfessorToAisle
+	waitmovement 0
+	call EarnestStateCampus_LectureHall_ARHU_EventScript_EveryoneWatchProfessor
+	msgbox EarnestStateCampus_LectureHall_ARHU_Text_GatherRound, MSGBOX_DEFAULT
+	return
+
+EarnestStateCampus_LectureHall_ARHU_EventScript_WalkToSeatFromLeft::
+	applymovement LOCALID_PLAYER, EarnestStateCampus_LectureHall_ARHU_Movement_SeatFromLeft
+	waitmovement 0
+	return
+
+EarnestStateCampus_LectureHall_ARHU_EventScript_WalkToSeatFromRight::
+	applymovement LOCALID_PLAYER, EarnestStateCampus_LectureHall_ARHU_Movement_SeatFromRight
+	waitmovement 0
+	return
+
+EarnestStateCampus_LectureHall_ARHU_EventScript_SeatCampus0::
+	clearflag FLAG_TEMP_1C
+	addobject LOCALID_ESU_LECTURE_CAMPUS_0
+	return
+
+EarnestStateCampus_LectureHall_ARHU_EventScript_SeatCampus1::
+	clearflag FLAG_TEMP_1D
+	addobject LOCALID_ESU_LECTURE_CAMPUS_1
+	return
+
+EarnestStateCampus_LectureHall_ARHU_EventScript_SeatCampus2::
+	clearflag FLAG_TEMP_1E
+	addobject LOCALID_ESU_LECTURE_CAMPUS_2
+	return
+
+EarnestStateCampus_LectureHall_ARHU_EventScript_SeatCampus3::
+	clearflag FLAG_TEMP_1F
+	addobject LOCALID_ESU_LECTURE_CAMPUS_3
+	return
+
+@ The professor walks down the aisle to (7,7); the whole room turns to follow him.
+EarnestStateCampus_LectureHall_ARHU_EventScript_EveryoneWatchProfessor::
+	turnobject LOCALID_PLAYER, DIR_EAST
+	turnobject LOCALID_ESU_LECTURE_CLASS_1, DIR_EAST
+	turnobject LOCALID_ESU_LECTURE_CLASS_2, DIR_WEST
+	turnobject LOCALID_ESU_LECTURE_CLASS_3, DIR_EAST
+	turnobject LOCALID_ESU_LECTURE_CLASS_4, DIR_WEST
+	turnobject LOCALID_ESU_LECTURE_ABILITY, DIR_EAST
+	turnobject LOCALID_ESU_LECTURE_STAB, DIR_WEST
+	turnobject LOCALID_ESU_LECTURE_LINK_CABLE, DIR_WEST
+	turnobject LOCALID_ESU_LECTURE_QUINN, DIR_WEST
+	turnobject LOCALID_ESU_LECTURE_CAMPUS_0, DIR_EAST
+	turnobject LOCALID_ESU_LECTURE_CAMPUS_1, DIR_EAST
+	turnobject LOCALID_ESU_LECTURE_CAMPUS_2, DIR_EAST
+	turnobject LOCALID_ESU_LECTURE_CAMPUS_3, DIR_EAST
+	return
+
+EarnestStateCampus_LectureHall_ARHU_EventScript_ClassOver::
+	applymovement LOCALID_ESU_LECTURE_PROFESSOR, EarnestStateCampus_LectureHall_ARHU_Movement_ProfessorToLectern
+	waitmovement 0
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	turnobject LOCALID_ESU_LECTURE_CLASS_1, DIR_NORTH
+	turnobject LOCALID_ESU_LECTURE_CLASS_2, DIR_NORTH
+	turnobject LOCALID_ESU_LECTURE_CLASS_3, DIR_NORTH
+	turnobject LOCALID_ESU_LECTURE_CLASS_4, DIR_NORTH
+	turnobject LOCALID_ESU_LECTURE_ABILITY, DIR_NORTH
+	turnobject LOCALID_ESU_LECTURE_STAB, DIR_NORTH
+	turnobject LOCALID_ESU_LECTURE_LINK_CABLE, DIR_EAST
+	turnobject LOCALID_ESU_LECTURE_QUINN, DIR_WEST
+	msgbox EarnestStateCampus_LectureHall_ARHU_Text_ClassDismissed, MSGBOX_DEFAULT
+	closemessage
+	return
+
+@ After a new class: the Campus Life student in the back row waves the player over.
+EarnestStateCampus_LectureHall_ARHU_EventScript_WalkToClassmate::
+	special CampusLife_PeekClassDiscussion
+	goto_if_eq VAR_RESULT, CAMPUS_STUDENT_COUNT, EarnestStateCampus_LectureHall_ARHU_EventScript_WalkToClassmateEnd
+	copyvar VAR_0x8008, VAR_0x8004
+	copyvar VAR_0x8004, VAR_RESULT
+	special CampusLife_SetSpeaker
+	copyvar VAR_0x8004, VAR_0x8008
+	msgbox EarnestStateCampus_LectureHall_ARHU_Text_PsstOverHere, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, EarnestStateCampus_LectureHall_ARHU_Movement_ToClassmate
+	waitmovement 0
+	turnobject LOCALID_ESU_LECTURE_CAMPUS_0, DIR_EAST
+	turnobject LOCALID_ESU_LECTURE_CAMPUS_1, DIR_EAST
+	turnobject LOCALID_ESU_LECTURE_CAMPUS_2, DIR_EAST
+	turnobject LOCALID_ESU_LECTURE_CAMPUS_3, DIR_EAST
+EarnestStateCampus_LectureHall_ARHU_EventScript_WalkToClassmateEnd::
+	return
+
+EarnestStateCampus_LectureHall_ARHU_EventScript_ClassStudent1::
+	msgbox EarnestStateCampus_LectureHall_ARHU_Text_ClassStudent1, MSGBOX_NPC
+	end
+
+EarnestStateCampus_LectureHall_ARHU_EventScript_ClassStudent2::
+	msgbox EarnestStateCampus_LectureHall_ARHU_Text_ClassStudent2, MSGBOX_NPC
+	end
+
+EarnestStateCampus_LectureHall_ARHU_EventScript_ClassStudent3::
+	msgbox EarnestStateCampus_LectureHall_ARHU_Text_ClassStudent3, MSGBOX_NPC
+	end
+
+EarnestStateCampus_LectureHall_ARHU_EventScript_ClassStudent4::
+	msgbox EarnestStateCampus_LectureHall_ARHU_Text_ClassStudent4, MSGBOX_NPC
+	end
+
+EarnestStateCampus_LectureHall_ARHU_EventScript_CampusStudent0::
+	setvar VAR_0x8004, CAMPUS_STUDENT_RESEARCHER
+	goto CampusLife_EventScript_Student
+	end
+
+EarnestStateCampus_LectureHall_ARHU_EventScript_CampusStudent1::
+	setvar VAR_0x8004, CAMPUS_STUDENT_JOURNALIST
+	goto CampusLife_EventScript_Student
+	end
+
+EarnestStateCampus_LectureHall_ARHU_EventScript_CampusStudent2::
+	setvar VAR_0x8004, CAMPUS_STUDENT_NURSE
+	goto CampusLife_EventScript_Student
+	end
+
+EarnestStateCampus_LectureHall_ARHU_EventScript_CampusStudent3::
+	setvar VAR_0x8004, CAMPUS_STUDENT_BATTLER
+	goto CampusLife_EventScript_Student
+	end
+
+@ From beside the lectern, (4,3) or (6,3), to the front seat (3,6).
+EarnestStateCampus_LectureHall_ARHU_Movement_SeatFromLeft:
+	walk_down
+	walk_down
+	walk_down
+	walk_left
+	face_up
+	step_end
+
+EarnestStateCampus_LectureHall_ARHU_Movement_SeatFromRight:
+	walk_right
+	walk_down
+	walk_down
+	walk_down
+	.rept 4
+	walk_left
+	.endr
+	face_up
+	step_end
+
+EarnestStateCampus_LectureHall_ARHU_Movement_ProfessorToAisle:
+	walk_slow_right
+	walk_slow_right
+	.rept 4
+	walk_slow_down
+	.endr
+	face_left
+	step_end
+
+EarnestStateCampus_LectureHall_ARHU_Movement_ProfessorToLectern:
+	.rept 4
+	walk_up
+	.endr
+	walk_left
+	walk_left
+	face_down
+	step_end
+
+@ From the front seat (3,6) to (2,10), beside the student at (1,10).
+EarnestStateCampus_LectureHall_ARHU_Movement_ToClassmate:
+	walk_right
+	.rept 4
+	walk_down
+	.endr
+	walk_left
+	walk_left
+	face_left
+	step_end
+
+EarnestStateCampus_LectureHall_ARHU_Text_GatherRound:
+	.string "PROFESSOR ROWE: Eyes up, everyone.\n"
+	.string "Pencils down.\p"
+	.string "Anyone can memorize a chart. Today,\n"
+	.string "I want you to understand it.$"
+
+EarnestStateCampus_LectureHall_ARHU_Text_ClassDismissed:
+	.string "PROFESSOR ROWE: That's all for today.\n"
+	.string "Class dismissed!$"
+
+EarnestStateCampus_LectureHall_ARHU_Text_PsstOverHere:
+	.string "Psst! {PLAYER}!\n"
+	.string "Over here!$"
+
+EarnestStateCampus_LectureHall_ARHU_Text_ClassStudent1:
+	.string "I sit up front so I can't fall\n"
+	.string "asleep. It doesn't always work.$"
+
+EarnestStateCampus_LectureHall_ARHU_Text_ClassStudent2:
+	.string "PROFESSOR ROWE stood on his desk\n"
+	.string "once to make a point about FLYING\l"
+	.string "types. Best lecture ever.$"
+
+EarnestStateCampus_LectureHall_ARHU_Text_ClassStudent3:
+	.string "I've got three pages of notes and\n"
+	.string "two of them are doodles.$"
+
+EarnestStateCampus_LectureHall_ARHU_Text_ClassStudent4:
+	.string "This is the only class where people\n"
+	.string "actually argue about the reading.$"
 
 EarnestStateCampus_LectureHall_ARHU_EventScript_Professor::
 	goto EarnestClasses_EventScript_Professor
@@ -96,15 +340,11 @@ EarnestStateCampus_LectureHall_ARHU_Text_StabStudent:
 	.string "Bonus. That's 1.5 times the damage!$"
 
 EarnestStateCampus_LectureHall_ARHU_Text_Blackboard:
-	.string "Today's lecture: STATUS CONDITIONS\p"
-	.string "BURN: Halves physical damage.\n"
-	.string "FIRE types can't be burned.\p"
-	.string "PARALYSIS: Lowers SPEED. ELECTRIC\n"
-	.string "types can't be paralyzed.\p"
-	.string "POISON: Damage every turn. POISON\n"
-	.string "and STEEL types are immune.\p"
-	.string "FREEZE: Can't move.\n"
-	.string "ICE types can't be frozen.$"
+	.string "Today's lecture: TYPE MATCHUPS\p"
+	.string "WATER beats FIRE. FIRE beats GRASS.\n"
+	.string "GRASS beats WATER.\p"
+	.string "STAB: a move that matches its\n"
+	.string "user's type hits 1.5 times harder.$"
 
 EarnestStateCampus_LectureHall_ARHU_Text_Notebook:
 	.string "A student's notebook…\p"

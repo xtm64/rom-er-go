@@ -176,7 +176,7 @@ Earnest_Apartment_ARHU_Text_OfferBasic:
 
 Earnest_Apartment_ARHU_Text_BoughtBasic:
 	.string "Thank you! Your BASIC ROOM is ready.\p"
-	.string "Use the RESIDENTS' DOOR over there.\n"
+	.string "Take the RESIDENTS' ELEVATOR.\n"
 	.string "Your PC inside holds your\l"
 	.string "DECORATIONS and TOYS.$"
 
@@ -188,7 +188,7 @@ Earnest_Apartment_ARHU_Text_OfferModern:
 
 Earnest_Apartment_ARHU_Text_BoughtModern:
 	.string "Thank you! Your MODERN ROOM is ready.\p"
-	.string "Use the RESIDENTS' DOOR over there.\n"
+	.string "Take the RESIDENTS' ELEVATOR.\n"
 	.string "Your PC inside holds your\l"
 	.string "DECORATIONS and TOYS.$"
 
@@ -200,7 +200,7 @@ Earnest_Apartment_ARHU_Text_OfferGirly:
 
 Earnest_Apartment_ARHU_Text_BoughtGirly:
 	.string "Thank you! Your GIRLY ROOM is ready.\p"
-	.string "Use the RESIDENTS' DOOR over there.\n"
+	.string "Take the RESIDENTS' ELEVATOR.\n"
 	.string "Your PC inside holds your\l"
 	.string "DECORATIONS and TOYS.$"
 
@@ -212,7 +212,7 @@ Earnest_Apartment_ARHU_Text_OfferLuxury:
 
 Earnest_Apartment_ARHU_Text_BoughtLuxury:
 	.string "Thank you! Your LUXURY ROOM is ready.\p"
-	.string "Use the RESIDENTS' DOOR over there.\n"
+	.string "Take the RESIDENTS' ELEVATOR.\n"
 	.string "Your PC inside holds your\l"
 	.string "DECORATIONS and TOYS.$"
 
@@ -225,7 +225,7 @@ Earnest_Apartment_ARHU_Text_Welcome:
 
 Earnest_Apartment_ARHU_Text_AlreadyHave:
 	.string "You already live in that room.\n"
-	.string "Visit the RESIDENTS' DOOR.$"
+	.string "Take the RESIDENTS' ELEVATOR.$"
 
 Earnest_Apartment_ARHU_Text_NotEnoughMoney:
 	.string "I'm sorry, but you don't have\n"
@@ -247,7 +247,7 @@ Earnest_Apartment_ARHU_Text_DoormanWelcome:
 
 Earnest_Apartment_ARHU_Text_DoormanNoRoom:
 	.string "You haven't picked a floor plan yet.\n"
-	.string "See the front desk, on the left.$"
+	.string "See the front desk, right over there.$"
 
 Earnest_Apartment_ARHU_Text_DoormanOtherBase:
 	.string "Your SECRET BASE is somewhere out\n"

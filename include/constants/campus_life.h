@@ -13,8 +13,8 @@
 // Where a map shows students (VAR_0x8004 for CampusLife_SetupMapStudents).
 #define CAMPUS_LOC_NONE             0 // Graphics only, everyone hidden (campus quad, used by the tour)
 #define CAMPUS_LOC_CAREER           1 // Department building; VAR_0x8005 = the student who works there
-#define CAMPUS_LOC_UNION            2 // Newsom Hall student union
-#define CAMPUS_LOC_DORM             3 // Johns Hall rooms
+#define CAMPUS_LOC_UNION            2 // Admin building student union
+#define CAMPUS_LOC_DORM             3 // Earnest dorm rooms
 
 // Relationship status
 #define CAMPUS_STATUS_ACQUAINTANCE  0
@@ -65,8 +65,8 @@
 #define CAMPUS_TALK_TIRED           2
 
 // Earnest State classes (VAR_EARNEST_CLASSES bits 0-7, then the exams)
-#define EARNEST_CLASS_STATUS        0
-#define EARNEST_CLASS_TYPES         1
+#define EARNEST_CLASS_TYPES         0
+#define EARNEST_CLASS_STATUS        1
 #define EARNEST_CLASS_ABILITIES     2
 #define EARNEST_CLASS_STATS         3
 #define EARNEST_CLASS_WEATHER       4

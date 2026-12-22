@@ -28,8 +28,8 @@ EarnestClasses_EventScript_Professor::
 	msgbox EarnestClasses_Text_Welcome, MSGBOX_DEFAULT
 	special EarnestClasses_GetBadgeCount
 	copyvar VAR_0x800A, VAR_RESULT
-	earnest_push_class EARNEST_CLASS_STATUS, Status, StatusDone
 	earnest_push_class EARNEST_CLASS_TYPES, Types, TypesDone
+	earnest_push_class EARNEST_CLASS_STATUS, Status, StatusDone
 	earnest_push_class EARNEST_CLASS_ABILITIES, Abilities, AbilitiesDone
 	earnest_push_class EARNEST_CLASS_STATS, Stats, StatsDone
 	earnest_push_class EARNEST_CLASS_WEATHER, Weather, WeatherDone
@@ -121,6 +121,8 @@ EarnestClasses_EventScript_BeginClass::
 	special EarnestClasses_IsPassed
 	copyvar VAR_0x8009, VAR_RESULT
 	msgbox EarnestClasses_Text_TakeYourSeat, MSGBOX_DEFAULT
+	closemessage
+	call EarnestStateCampus_LectureHall_ARHU_EventScript_ClassStart
 	return
 
 EarnestClasses_EventScript_Grade::
@@ -140,6 +142,9 @@ EarnestClasses_EventScript_EndClass::
 	special EarnestClasses_MarkPassed
 	goto_if_eq VAR_0x8009, TRUE, EarnestClasses_EventScript_ReviewDone
 	msgbox EarnestClasses_Text_ClassPassed, MSGBOX_DEFAULT
+	closemessage
+	call EarnestStateCampus_LectureHall_ARHU_EventScript_ClassOver
+	call EarnestStateCampus_LectureHall_ARHU_EventScript_WalkToClassmate
 	call CampusLife_EventScript_ClassDiscussion
 	closemessage
 	release
@@ -147,16 +152,20 @@ EarnestClasses_EventScript_EndClass::
 
 EarnestClasses_EventScript_ReviewDone::
 	msgbox EarnestClasses_Text_ReviewDone, MSGBOX_DEFAULT
+	closemessage
+	call EarnestStateCampus_LectureHall_ARHU_EventScript_ClassOver
 	release
 	end
 
 EarnestClasses_EventScript_ClassFailed::
 	msgbox EarnestClasses_Text_ClassFailed, MSGBOX_DEFAULT
+	closemessage
+	call EarnestStateCampus_LectureHall_ARHU_EventScript_ClassOver
 	release
 	end
 
 @ ---------------------------------------------------------------------------
-@ Class 1: STATUS CONDITIONS (no badges needed)
+@ Class 2: STATUS CONDITIONS (1 badge)
 @ ---------------------------------------------------------------------------
 EarnestClasses_EventScript_ClassStatus::
 	setvar VAR_0x8004, EARNEST_CLASS_STATUS
@@ -170,7 +179,7 @@ EarnestClasses_EventScript_ClassStatus::
 	end
 
 @ ---------------------------------------------------------------------------
-@ Class 2: TYPE MATCHUPS AND STAB (1 badge)
+@ Class 1: TYPE MATCHUPS AND STAB (no badges needed)
 @ ---------------------------------------------------------------------------
 EarnestClasses_EventScript_ClassTypes::
 	setvar VAR_0x8004, EARNEST_CLASS_TYPES
@@ -281,6 +290,7 @@ EarnestClasses_EventScript_Midterm::
 	goto_if_lt VAR_0x8006, 3, EarnestClasses_EventScript_ExamFailed
 	special EarnestClasses_MarkPassed
 	goto_if_set FLAG_RECEIVED_EARNEST_MIDTERM_REWARD, EarnestClasses_EventScript_ExamReviewDone
+	call EarnestStateCampus_LectureHall_ARHU_EventScript_ClassOver
 	msgbox EarnestClasses_Text_MidtermPassed, MSGBOX_DEFAULT
 	giveitem ITEM_ABILITY_CAPSULE
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
@@ -302,6 +312,7 @@ EarnestClasses_EventScript_Final::
 	goto_if_lt VAR_0x8006, 5, EarnestClasses_EventScript_ExamFailed
 	special EarnestClasses_MarkPassed
 	goto_if_set FLAG_RECEIVED_EARNEST_FINAL_REWARD, EarnestClasses_EventScript_ExamReviewDone
+	call EarnestStateCampus_LectureHall_ARHU_EventScript_ClassOver
 	msgbox EarnestClasses_Text_FinalPassed, MSGBOX_DEFAULT
 	giveitem ITEM_ABILITY_PATCH
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
@@ -311,11 +322,13 @@ EarnestClasses_EventScript_Final::
 	end
 
 EarnestClasses_EventScript_ExamFailed::
+	call EarnestStateCampus_LectureHall_ARHU_EventScript_ClassOver
 	msgbox EarnestClasses_Text_ExamFailed, MSGBOX_DEFAULT
 	release
 	end
 
 EarnestClasses_EventScript_ExamReviewDone::
+	call EarnestStateCampus_LectureHall_ARHU_EventScript_ClassOver
 	msgbox EarnestClasses_Text_ExamReviewDone, MSGBOX_DEFAULT
 	release
 	end
@@ -327,10 +340,10 @@ EarnestClasses_EventScript_ExamReviewDone::
 EarnestClasses_Text_Welcome:
 	.string "PROFESSOR ROWE: Welcome to BATTLE\n"
 	.string "THEORY at EARNEST STATE!\p"
-	.string "A new class opens with every badge\n"
-	.string "you earn. Take them at your own\l"
-	.string "pace, and retake any of them later\l"
-	.string "as a review.\p"
+	.string "I add new lectures to the syllabus\n"
+	.string "as the term goes on, so do check\l"
+	.string "back. And any lecture you've taken\l"
+	.string "can be retaken as a review.\p"
 	.string "Which lecture will it be today?$"
 
 EarnestClasses_Text_ComeBack:

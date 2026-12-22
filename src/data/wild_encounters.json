@@ -16084,7 +16084,7 @@
               {
                 "min_level": 8,
                 "max_level": 8,
-                "species": "SPECIES_WHISMUR"
+                "species": "SPECIES_MACHOP"
               },
               {
                 "min_level": 9,
@@ -34892,6 +34892,11 @@
               {
                 "min_level": 6,
                 "max_level": 8,
+                "species": "SPECIES_SURSKIT"
+              },
+              {
+                "min_level": 6,
+                "max_level": 8,
                 "species": "SPECIES_DUCKLETT"
               },
               {
@@ -34912,11 +34917,6 @@
               {
                 "min_level": 6,
                 "max_level": 8,
-                "species": "SPECIES_MARILL"
-              },
-              {
-                "min_level": 6,
-                "max_level": 8,
                 "species": "SPECIES_LOTAD"
               },
               {
@@ -34927,17 +34927,17 @@
               {
                 "min_level": 6,
                 "max_level": 8,
-                "species": "SPECIES_FARFETCHD"
+                "species": "SPECIES_FARFETCHD_GALAR"
               },
               {
                 "min_level": 6,
                 "max_level": 8,
-                "species": "SPECIES_WOOPER"
+                "species": "SPECIES_DUCKLETT"
               },
               {
                 "min_level": 6,
                 "max_level": 8,
-                "species": "SPECIES_SURSKIT"
+                "species": "SPECIES_WINGULL"
               },
               {
                 "min_level": 6,
@@ -34947,7 +34947,7 @@
               {
                 "min_level": 6,
                 "max_level": 8,
-                "species": "SPECIES_CHINCHOU"
+                "species": "SPECIES_CRAMORANT"
               }
             ]
           },
@@ -34967,12 +34967,12 @@
               {
                 "min_level": 6,
                 "max_level": 8,
-                "species": "SPECIES_GOLDEEN"
+                "species": "SPECIES_WOOPER"
               },
               {
                 "min_level": 6,
                 "max_level": 8,
-                "species": "SPECIES_BARBOACH"
+                "species": "SPECIES_CHINCHOU"
               },
               {
                 "min_level": 6,

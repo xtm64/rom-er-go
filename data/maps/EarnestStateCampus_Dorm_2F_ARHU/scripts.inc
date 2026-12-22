@@ -36,7 +36,7 @@ EarnestStateCampus_Dorm_2F_ARHU_Text_LaundryKid:
 	.string "Nobody will claim it.$"
 
 EarnestStateCampus_Dorm_2F_ARHU_Text_RoomBoard:
-	.string "JOHNS HALL, SECOND FLOOR\p"
+	.string "EARNEST DORMS, SECOND FLOOR\p"
 	.string "North side: Rooms 201 to 204\n"
 	.string "South side: Rooms 205 to 208\p"
 	.string "“Spare bed in 206 is first come,\n"

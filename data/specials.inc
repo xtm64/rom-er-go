@@ -649,6 +649,10 @@ gSpecials::
 	def_special CampusLife_IsTourDone
 	def_special CampusLife_FinishTour
 	def_special CampusLife_BufferName
+	def_special CampusLife_IsPaigeMet
+	def_special CampusLife_SetPaigeMet
+	def_special CampusLife_SetSpeaker
+	def_special CampusLife_BumpLine
 	def_special CampusLife_IntroLine
 	def_special CampusLife_Greet
 	def_special CampusLife_GetHangoutType
@@ -666,6 +670,7 @@ gSpecials::
 	def_special CampusLife_CompleteEvent
 	def_special CampusLife_ClassDiscussion
 	def_special CampusLife_ClassResponse
+	def_special CampusLife_PeekClassDiscussion
 	def_special EarnestClasses_GetBadgeCount
 	def_special EarnestClasses_IsPassed
 	def_special EarnestClasses_MarkPassed

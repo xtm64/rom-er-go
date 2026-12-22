@@ -209,7 +209,6 @@ WillowRanch_SeedShop_ARHU_Pokemart_RanchGoods:
 	.2byte ITEM_BERRY_JUICE
 	.2byte ITEM_SWEET_HEART
 	.2byte ITEM_GROWTH_MULCH
-	.2byte ITEM_DAMP_MULCH
 	pokemartlistend
 
 WillowRanch_SeedShop_ARHU_EventScript_BuyLeek::
@@ -251,12 +250,11 @@ WillowRanch_SeedShop_ARHU_EventScript_RandomBerryGirl::
 	giverandomberry BERRY_ID_CHERI, BERRY_ID_PERSIM
 	goto_if_eq VAR_RESULT, 0, Common_EventScript_ShowBagIsFull
 	setflag FLAG_DAILY_FLOWER_SHOP_RECEIVED_BERRY
-	msgbox WillowRanch_SeedShop_ARHU_Text_MachineMixesBerries, MSGBOX_DEFAULT
 	release
 	end
 
 WillowRanch_SeedShop_ARHU_EventScript_AlreadyReceivedBerry::
-	msgbox WillowRanch_SeedShop_ARHU_Text_MachineMixesBerries, MSGBOX_DEFAULT
+	msgbox WillowRanch_SeedShop_ARHU_Text_ComeBackTomorrow, MSGBOX_DEFAULT
 	release
 	end
 
@@ -380,6 +378,6 @@ WillowRanch_SeedShop_ARHU_Text_ImGrowingFlowers::
 	.string "Here, have a berry from today's\n"
 	.string "harvest!$"
 
-WillowRanch_SeedShop_ARHU_Text_MachineMixesBerries::
-	.string "There's a machine in the corner\n"
-	.string "that mixes berries into POKéBLOCKS.$"
+WillowRanch_SeedShop_ARHU_Text_ComeBackTomorrow::
+	.string "That was today's harvest.\n"
+	.string "Come back tomorrow for another!$"

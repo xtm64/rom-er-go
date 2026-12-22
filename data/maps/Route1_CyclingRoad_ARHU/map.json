@@ -330,6 +330,13 @@
       "elevation": 0,
       "dest_map": "MAP_EARNEST_TOWNSHIP_ARHU",
       "dest_warp_id": "10"
+    },
+    {
+      "x": 3,
+      "y": 78,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE1_CYCLING_ROAD_DINER_ARHU",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

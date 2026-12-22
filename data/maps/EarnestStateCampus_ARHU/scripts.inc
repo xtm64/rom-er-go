@@ -3,20 +3,172 @@ EarnestStateCampus_ARHU_MapScripts::
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, EarnestStateCampus_ARHU_OnFrame
 	.byte 0
 
-@ Students only appear on the quad during the tour introduction (FLAG_TEMP_1C..1F stay set otherwise).
+@ Students are hidden on the quad (FLAG_TEMP_1C..1F); on the first tour they run into the player one by one.
+@ PAIGE greets the player the first time they walk in from the CYCLING ROAD (east edge, x = 48).
 EarnestStateCampus_ARHU_OnTransition:
 	setvar VAR_0x8004, CAMPUS_LOC_NONE
 	special CampusLife_SetupMapStudents
+	special CampusLife_IsPaigeMet
+	goto_if_eq VAR_RESULT, TRUE, EarnestStateCampus_ARHU_OnTransition_End
+	getplayerxy VAR_TEMP_2, VAR_TEMP_3
+	goto_if_ne VAR_TEMP_2, 48, EarnestStateCampus_ARHU_OnTransition_End
+	setvar VAR_TEMP_1, 1
+EarnestStateCampus_ARHU_OnTransition_End:
 	end
 
 EarnestStateCampus_ARHU_OnFrame:
-	map_script_2 VAR_EARNEST_STATE_SCENE, EARNEST_SCENE_CAMPUS_TOUR, EarnestStateCampus_ARHU_EventScript_Tour
+	map_script_2 VAR_EARNEST_STATE_SCENE, EARNEST_SCENE_CAMPUS_TOUR, EarnestStateCampus_ARHU_EventScript_TourFromTalk
+	map_script_2 VAR_TEMP_1, 1, EarnestStateCampus_ARHU_EventScript_PaigeGreeting
 	.2byte 0
 
-@ The tour re-enters the map with the player at (38,23), just below PAIGE, then pans the camera.
+@ First visit: PAIGE spots the player at the east entrance and walks over.
+EarnestStateCampus_ARHU_EventScript_PaigeGreeting::
+	lockall
+	setvar VAR_TEMP_1, 0
+	special CampusLife_SetPaigeMet
+	playse SE_PIN
+	applymovement LOCALID_ESU_TOUR_GUIDE, Common_Movement_ExclamationMark
+	waitmovement 0
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
+	msgbox EarnestStateCampus_ARHU_Text_PaigeHeyThere, MSGBOX_DEFAULT
+	closemessage
+	getplayerxy VAR_TEMP_2, VAR_TEMP_3
+	call_if_eq VAR_TEMP_3, 20, EarnestStateCampus_ARHU_EventScript_PaigeApproach20
+	call_if_eq VAR_TEMP_3, 21, EarnestStateCampus_ARHU_EventScript_PaigeApproach21
+	call_if_eq VAR_TEMP_3, 22, EarnestStateCampus_ARHU_EventScript_PaigeApproach22
+	call_if_eq VAR_TEMP_3, 23, EarnestStateCampus_ARHU_EventScript_PaigeApproach23
+	call_if_eq VAR_TEMP_3, 24, EarnestStateCampus_ARHU_EventScript_PaigeApproach24
+	call_if_eq VAR_TEMP_3, 25, EarnestStateCampus_ARHU_EventScript_PaigeApproach25
+	turnobject LOCALID_PLAYER, DIR_WEST
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
+	msgbox EarnestStateCampus_ARHU_Text_TourGuide, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EarnestStateCampus_ARHU_EventScript_GreetingDeclined
+	msgbox EarnestStateCampus_ARHU_Text_FollowMe, MSGBOX_DEFAULT
+	closemessage
+	special CampusLife_IsTourDone
+	copyvar VAR_TEMP_4, VAR_RESULT
+	call_if_eq VAR_TEMP_3, 20, EarnestStateCampus_ARHU_EventScript_FirstStopEdge20
+	call_if_eq VAR_TEMP_3, 21, EarnestStateCampus_ARHU_EventScript_FirstStopEdge21
+	call_if_eq VAR_TEMP_3, 22, EarnestStateCampus_ARHU_EventScript_FirstStopEdge22
+	call_if_eq VAR_TEMP_3, 23, EarnestStateCampus_ARHU_EventScript_FirstStopEdge23
+	call_if_eq VAR_TEMP_3, 24, EarnestStateCampus_ARHU_EventScript_FirstStopEdge24
+	call_if_eq VAR_TEMP_3, 25, EarnestStateCampus_ARHU_EventScript_FirstStopEdge25
+	goto EarnestStateCampus_ARHU_EventScript_Tour
+	end
+
+EarnestStateCampus_ARHU_EventScript_GreetingDeclined::
+	msgbox EarnestStateCampus_ARHU_Text_TourDeclined, MSGBOX_DEFAULT
+	closemessage
+	call_if_eq VAR_TEMP_3, 20, EarnestStateCampus_ARHU_EventScript_PaigeReturn20
+	call_if_eq VAR_TEMP_3, 21, EarnestStateCampus_ARHU_EventScript_PaigeReturn21
+	call_if_eq VAR_TEMP_3, 22, EarnestStateCampus_ARHU_EventScript_PaigeReturn22
+	call_if_eq VAR_TEMP_3, 23, EarnestStateCampus_ARHU_EventScript_PaigeReturn23
+	call_if_eq VAR_TEMP_3, 24, EarnestStateCampus_ARHU_EventScript_PaigeReturn24
+	call_if_eq VAR_TEMP_3, 25, EarnestStateCampus_ARHU_EventScript_PaigeReturn25
+	releaseall
+	end
+
+EarnestStateCampus_ARHU_EventScript_PaigeApproach20::
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeApproach20
+	waitmovement 0
+	return
+
+EarnestStateCampus_ARHU_EventScript_PaigeReturn20::
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeReturn20
+	waitmovement 0
+	return
+
+EarnestStateCampus_ARHU_EventScript_FirstStopEdge20::
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeEdge20_ToCampusStore
+	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerEdge20_ToCampusStore
+	waitmovement 0
+	return
+
+EarnestStateCampus_ARHU_EventScript_PaigeApproach21::
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeApproach21
+	waitmovement 0
+	return
+
+EarnestStateCampus_ARHU_EventScript_PaigeReturn21::
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeReturn21
+	waitmovement 0
+	return
+
+EarnestStateCampus_ARHU_EventScript_FirstStopEdge21::
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeEdge21_ToCampusStore
+	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerEdge21_ToCampusStore
+	waitmovement 0
+	return
+
+EarnestStateCampus_ARHU_EventScript_PaigeApproach22::
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeApproach22
+	waitmovement 0
+	return
+
+EarnestStateCampus_ARHU_EventScript_PaigeReturn22::
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeReturn22
+	waitmovement 0
+	return
+
+EarnestStateCampus_ARHU_EventScript_FirstStopEdge22::
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeEdge22_ToCampusStore
+	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerEdge22_ToCampusStore
+	waitmovement 0
+	return
+
+EarnestStateCampus_ARHU_EventScript_PaigeApproach23::
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeApproach23
+	waitmovement 0
+	return
+
+EarnestStateCampus_ARHU_EventScript_PaigeReturn23::
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeReturn23
+	waitmovement 0
+	return
+
+EarnestStateCampus_ARHU_EventScript_FirstStopEdge23::
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeEdge23_ToCampusStore
+	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerEdge23_ToCampusStore
+	waitmovement 0
+	return
+
+EarnestStateCampus_ARHU_EventScript_PaigeApproach24::
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeApproach24
+	waitmovement 0
+	return
+
+EarnestStateCampus_ARHU_EventScript_PaigeReturn24::
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeReturn24
+	waitmovement 0
+	return
+
+EarnestStateCampus_ARHU_EventScript_FirstStopEdge24::
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeEdge24_ToCampusStore
+	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerEdge24_ToCampusStore
+	waitmovement 0
+	return
+
+EarnestStateCampus_ARHU_EventScript_PaigeApproach25::
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeApproach25
+	waitmovement 0
+	return
+
+EarnestStateCampus_ARHU_EventScript_PaigeReturn25::
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeReturn25
+	waitmovement 0
+	return
+
+EarnestStateCampus_ARHU_EventScript_FirstStopEdge25::
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeEdge25_ToCampusStore
+	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerEdge25_ToCampusStore
+	waitmovement 0
+	return
+
+@ Talking to PAIGE at her post. The tour re-enters the map with the player at (38,23), just below her.
 EarnestStateCampus_ARHU_EventScript_TourGuide::
 	lock
 	faceplayer
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
 	special CampusLife_IsTourDone
 	goto_if_eq VAR_RESULT, TRUE, EarnestStateCampus_ARHU_EventScript_TourGuideAgain
 	msgbox EarnestStateCampus_ARHU_Text_TourGuide, MSGBOX_YESNO
@@ -25,7 +177,6 @@ EarnestStateCampus_ARHU_EventScript_TourGuide::
 	end
 
 EarnestStateCampus_ARHU_EventScript_TourGuideAgain::
-	msgbox EarnestStateCampus_ARHU_Text_TourSchedule, MSGBOX_DEFAULT
 	msgbox EarnestStateCampus_ARHU_Text_TourAgain, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EarnestStateCampus_ARHU_EventScript_TourDeclined
 	goto EarnestStateCampus_ARHU_EventScript_StartTour
@@ -34,6 +185,7 @@ EarnestStateCampus_ARHU_EventScript_TourGuideAgain::
 EarnestStateCampus_ARHU_EventScript_StartTour::
 	msgbox EarnestStateCampus_ARHU_Text_FollowMe, MSGBOX_DEFAULT
 	closemessage
+	special CampusLife_SetPaigeMet
 	setvar VAR_EARNEST_STATE_SCENE, EARNEST_SCENE_CAMPUS_TOUR
 	warpsilent MAP_EARNEST_STATE_CAMPUS_ARHU, 38, 23
 	waitstate
@@ -45,117 +197,242 @@ EarnestStateCampus_ARHU_EventScript_TourDeclined::
 	release
 	end
 
-EarnestStateCampus_ARHU_EventScript_Tour::
+EarnestStateCampus_ARHU_EventScript_TourFromTalk::
 	lockall
 	setvar VAR_EARNEST_STATE_SCENE, EARNEST_SCENE_NONE
 	turnobject LOCALID_PLAYER, DIR_NORTH
-	msgbox EarnestStateCampus_ARHU_Text_TourStart, MSGBOX_DEFAULT
-	closemessage
-	special SpawnCameraObject
-	applymovement LOCALID_CAMERA, EarnestStateCampus_ARHU_Movement_ToHealthCenter
+	special CampusLife_IsTourDone
+	copyvar VAR_TEMP_4, VAR_RESULT
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeTalk_ToCampusStore
+	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerTalk_ToCampusStore
 	waitmovement 0
-	msgbox EarnestStateCampus_ARHU_Text_TourHealthCenter, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_CAMERA, EarnestStateCampus_ARHU_Movement_ToGymnasium
-	waitmovement 0
-	msgbox EarnestStateCampus_ARHU_Text_TourGymnasium, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_CAMERA, EarnestStateCampus_ARHU_Movement_ToMuseum
-	waitmovement 0
-	msgbox EarnestStateCampus_ARHU_Text_TourMuseum, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_CAMERA, EarnestStateCampus_ARHU_Movement_ToDorm
-	waitmovement 0
-	msgbox EarnestStateCampus_ARHU_Text_TourDorm, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_CAMERA, EarnestStateCampus_ARHU_Movement_ToLibrary
-	waitmovement 0
-	msgbox EarnestStateCampus_ARHU_Text_TourLibrary, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_CAMERA, EarnestStateCampus_ARHU_Movement_ToScienceTower
-	waitmovement 0
-	msgbox EarnestStateCampus_ARHU_Text_TourScienceTower, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_CAMERA, EarnestStateCampus_ARHU_Movement_ToLectureHall
-	waitmovement 0
-	msgbox EarnestStateCampus_ARHU_Text_TourLectureHall, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_CAMERA, EarnestStateCampus_ARHU_Movement_ToNewsomHall
-	waitmovement 0
-	msgbox EarnestStateCampus_ARHU_Text_TourNewsomHall, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_CAMERA, EarnestStateCampus_ARHU_Movement_ToMediaCenter
-	waitmovement 0
-	msgbox EarnestStateCampus_ARHU_Text_TourMediaCenter, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_CAMERA, EarnestStateCampus_ARHU_Movement_ToBattleGrounds
-	waitmovement 0
-	msgbox EarnestStateCampus_ARHU_Text_TourBattleGrounds, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_CAMERA, EarnestStateCampus_ARHU_Movement_ToCampusStore
-	waitmovement 0
+	goto EarnestStateCampus_ARHU_EventScript_Tour
+	end
+
+@ The walking tour. PAIGE leads; the player follows one step behind (movements below are generated
+@ from the map's collision). VAR_TEMP_4 = TRUE on repeat tours, which skip the student run-ins.
+EarnestStateCampus_ARHU_EventScript_Tour::
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
 	msgbox EarnestStateCampus_ARHU_Text_TourCampusStore, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_CAMERA, EarnestStateCampus_ARHU_Movement_ToGarden
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeToBattleGrounds
+	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerToBattleGrounds
 	waitmovement 0
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
+	msgbox EarnestStateCampus_ARHU_Text_TourBattleGrounds, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeToMediaCenter
+	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerToMediaCenter
+	waitmovement 0
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
+	msgbox EarnestStateCampus_ARHU_Text_TourMediaCenter, MSGBOX_DEFAULT
+	closemessage
+	call_if_eq VAR_TEMP_4, FALSE, EarnestStateCampus_ARHU_EventScript_BumpJournalist
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
+	msgbox EarnestStateCampus_ARHU_Text_TourMediaCenter2, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeToLectureHall
+	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerToLectureHall
+	waitmovement 0
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
+	msgbox EarnestStateCampus_ARHU_Text_TourLectureHall, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeToAdminBuilding
+	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerToAdminBuilding
+	waitmovement 0
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
+	msgbox EarnestStateCampus_ARHU_Text_TourAdminBuilding, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeToLibrary
+	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerToLibrary
+	waitmovement 0
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
+	msgbox EarnestStateCampus_ARHU_Text_TourLibrary, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeToDorms
+	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerToDorms
+	waitmovement 0
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
+	msgbox EarnestStateCampus_ARHU_Text_TourDorms, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeToMuseum
+	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerToMuseum
+	waitmovement 0
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
+	msgbox EarnestStateCampus_ARHU_Text_TourMuseum, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeToScienceCenter
+	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerToScienceCenter
+	waitmovement 0
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
+	msgbox EarnestStateCampus_ARHU_Text_TourScienceCenter, MSGBOX_DEFAULT
+	closemessage
+	call_if_eq VAR_TEMP_4, FALSE, EarnestStateCampus_ARHU_EventScript_BumpResearcher
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeToGymnasium
+	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerToGymnasium
+	waitmovement 0
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
+	msgbox EarnestStateCampus_ARHU_Text_TourGymnasium, MSGBOX_DEFAULT
+	closemessage
+	call_if_eq VAR_TEMP_4, FALSE, EarnestStateCampus_ARHU_EventScript_BumpBattler
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
+	msgbox EarnestStateCampus_ARHU_Text_TourGymnasium2, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeToGarden
+	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerToGarden
+	waitmovement 0
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
 	msgbox EarnestStateCampus_ARHU_Text_TourGarden, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_CAMERA, EarnestStateCampus_ARHU_Movement_BackToPlayer
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeToHealthCenter
+	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerToHealthCenter
 	waitmovement 0
-	special RemoveCameraObject
-	special CampusLife_IsTourDone
-	goto_if_eq VAR_RESULT, TRUE, EarnestStateCampus_ARHU_EventScript_TourEnd
-	call EarnestStateCampus_ARHU_EventScript_MeetStudents
-EarnestStateCampus_ARHU_EventScript_TourEnd::
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
+	msgbox EarnestStateCampus_ARHU_Text_TourHealthCenter, MSGBOX_DEFAULT
+	closemessage
+	call_if_eq VAR_TEMP_4, FALSE, EarnestStateCampus_ARHU_EventScript_BumpNurse
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
+	msgbox EarnestStateCampus_ARHU_Text_TourHealthCenter2, MSGBOX_DEFAULT
+	closemessage
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
 	msgbox EarnestStateCampus_ARHU_Text_TourSchedule, MSGBOX_DEFAULT
 	msgbox EarnestStateCampus_ARHU_Text_TourGoodbye, MSGBOX_DEFAULT
+	closemessage
+	special CampusLife_FinishTour
+	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeBackToPost
+	waitmovement 0
 	releaseall
 	end
 
-@ First tour only: the four Campus Life students introduce themselves, then head off to class.
-EarnestStateCampus_ARHU_EventScript_MeetStudents::
-	msgbox EarnestStateCampus_ARHU_Text_HereComeStudents, MSGBOX_DEFAULT
-	closemessage
-	clearflag FLAG_TEMP_1C
-	clearflag FLAG_TEMP_1D
-	clearflag FLAG_TEMP_1E
-	clearflag FLAG_TEMP_1F
-	addobject LOCALID_ESU_TOUR_STUDENT_0
-	addobject LOCALID_ESU_TOUR_STUDENT_1
-	addobject LOCALID_ESU_TOUR_STUDENT_2
-	addobject LOCALID_ESU_TOUR_STUDENT_3
-	turnobject LOCALID_PLAYER, DIR_SOUTH
-	setvar VAR_0x8004, CAMPUS_STUDENT_RESEARCHER
-	special CampusLife_IntroLine
-	msgbox gCampusLifeText, MSGBOX_DEFAULT
+EarnestStateCampus_ARHU_EventScript_BumpJournalist::
 	setvar VAR_0x8004, CAMPUS_STUDENT_JOURNALIST
-	special CampusLife_IntroLine
-	msgbox gCampusLifeText, MSGBOX_DEFAULT
-	setvar VAR_0x8004, CAMPUS_STUDENT_NURSE
-	special CampusLife_IntroLine
-	msgbox gCampusLifeText, MSGBOX_DEFAULT
-	setvar VAR_0x8004, CAMPUS_STUDENT_BATTLER
-	special CampusLife_IntroLine
-	msgbox gCampusLifeText, MSGBOX_DEFAULT
-	msgbox EarnestStateCampus_ARHU_Text_StudentsLeave, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_ESU_TOUR_STUDENT_0, EarnestStateCampus_ARHU_Movement_StudentLeave
-	applymovement LOCALID_ESU_TOUR_STUDENT_1, EarnestStateCampus_ARHU_Movement_StudentLeave
-	applymovement LOCALID_ESU_TOUR_STUDENT_2, EarnestStateCampus_ARHU_Movement_StudentLeave
-	applymovement LOCALID_ESU_TOUR_STUDENT_3, EarnestStateCampus_ARHU_Movement_StudentLeave
+	clearflag FLAG_TEMP_1C+CAMPUS_STUDENT_JOURNALIST
+	setobjectxyperm LOCALID_ESU_TOUR_STUDENT_1, 30, 21
+	opendoor 30, 21
+	waitdooranim
+	addobject LOCALID_ESU_TOUR_STUDENT_1
+	applymovement LOCALID_ESU_TOUR_STUDENT_1, EarnestStateCampus_ARHU_Movement_StudentBurstOut
 	waitmovement 0
-	removeobject LOCALID_ESU_TOUR_STUDENT_0
+	closedoor 30, 21
+	waitdooranim
+	playse SE_WALL_HIT
+	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerBumped
+	waitmovement 0
+	special CampusLife_SetSpeaker
+	special CampusLife_BumpLine
+	msgbox gCampusLifeText, MSGBOX_DEFAULT
+	closemessage
+	special CampusLife_BufferName
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
+	msgbox EarnestStateCampus_ARHU_Text_PaigeAboutJournalist, MSGBOX_DEFAULT
+	closemessage
+	special CampusLife_SetSpeaker
+	msgbox EarnestStateCampus_ARHU_Text_JournalistGottaGo, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_ESU_TOUR_STUDENT_1, EarnestStateCampus_ARHU_Movement_StudentRunOffMediaCenter
+	waitmovement 0
 	removeobject LOCALID_ESU_TOUR_STUDENT_1
-	removeobject LOCALID_ESU_TOUR_STUDENT_2
-	removeobject LOCALID_ESU_TOUR_STUDENT_3
-	setflag FLAG_TEMP_1C
-	setflag FLAG_TEMP_1D
-	setflag FLAG_TEMP_1E
-	setflag FLAG_TEMP_1F
-	special CampusLife_FinishTour
-	turnobject LOCALID_PLAYER, DIR_NORTH
+	setflag FLAG_TEMP_1C+CAMPUS_STUDENT_JOURNALIST
+	applymovement LOCALID_ESU_TOUR_GUIDE, Common_Movement_FacePlayer
+	waitmovement 0
 	return
 
+EarnestStateCampus_ARHU_EventScript_BumpResearcher::
+	setvar VAR_0x8004, CAMPUS_STUDENT_RESEARCHER
+	clearflag FLAG_TEMP_1C+CAMPUS_STUDENT_RESEARCHER
+	setobjectxyperm LOCALID_ESU_TOUR_STUDENT_0, 18, 32
+	addobject LOCALID_ESU_TOUR_STUDENT_0
+	applymovement LOCALID_ESU_TOUR_STUDENT_0, EarnestStateCampus_ARHU_Movement_StudentBurstOut
+	waitmovement 0
+	playse SE_WALL_HIT
+	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerBumped
+	waitmovement 0
+	special CampusLife_SetSpeaker
+	special CampusLife_BumpLine
+	msgbox gCampusLifeText, MSGBOX_DEFAULT
+	closemessage
+	special CampusLife_BufferName
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
+	msgbox EarnestStateCampus_ARHU_Text_PaigeAboutResearcher, MSGBOX_DEFAULT
+	closemessage
+	special CampusLife_SetSpeaker
+	msgbox EarnestStateCampus_ARHU_Text_ResearcherGottaGo, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_ESU_TOUR_STUDENT_0, EarnestStateCampus_ARHU_Movement_StudentRunOffScienceCenter
+	waitmovement 0
+	removeobject LOCALID_ESU_TOUR_STUDENT_0
+	setflag FLAG_TEMP_1C+CAMPUS_STUDENT_RESEARCHER
+	applymovement LOCALID_ESU_TOUR_GUIDE, Common_Movement_FacePlayer
+	waitmovement 0
+	return
+
+EarnestStateCampus_ARHU_EventScript_BumpBattler::
+	setvar VAR_0x8004, CAMPUS_STUDENT_BATTLER
+	clearflag FLAG_TEMP_1C+CAMPUS_STUDENT_BATTLER
+	setobjectxyperm LOCALID_ESU_TOUR_STUDENT_3, 29, 39
+	opendoor 29, 39
+	waitdooranim
+	addobject LOCALID_ESU_TOUR_STUDENT_3
+	applymovement LOCALID_ESU_TOUR_STUDENT_3, EarnestStateCampus_ARHU_Movement_StudentBurstOut
+	waitmovement 0
+	closedoor 29, 39
+	waitdooranim
+	playse SE_WALL_HIT
+	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerBumped
+	waitmovement 0
+	special CampusLife_SetSpeaker
+	special CampusLife_BumpLine
+	msgbox gCampusLifeText, MSGBOX_DEFAULT
+	closemessage
+	special CampusLife_BufferName
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
+	msgbox EarnestStateCampus_ARHU_Text_PaigeAboutBattler, MSGBOX_DEFAULT
+	closemessage
+	special CampusLife_SetSpeaker
+	msgbox EarnestStateCampus_ARHU_Text_BattlerGottaGo, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_ESU_TOUR_STUDENT_3, EarnestStateCampus_ARHU_Movement_StudentRunOffGymnasium
+	waitmovement 0
+	removeobject LOCALID_ESU_TOUR_STUDENT_3
+	setflag FLAG_TEMP_1C+CAMPUS_STUDENT_BATTLER
+	applymovement LOCALID_ESU_TOUR_GUIDE, Common_Movement_FacePlayer
+	waitmovement 0
+	return
+
+EarnestStateCampus_ARHU_EventScript_BumpNurse::
+	setvar VAR_0x8004, CAMPUS_STUDENT_NURSE
+	clearflag FLAG_TEMP_1C+CAMPUS_STUDENT_NURSE
+	setobjectxyperm LOCALID_ESU_TOUR_STUDENT_2, 31, 28
+	opendoor 31, 28
+	waitdooranim
+	addobject LOCALID_ESU_TOUR_STUDENT_2
+	applymovement LOCALID_ESU_TOUR_STUDENT_2, EarnestStateCampus_ARHU_Movement_StudentBurstOut
+	waitmovement 0
+	closedoor 31, 28
+	waitdooranim
+	playse SE_WALL_HIT
+	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerBumped
+	waitmovement 0
+	special CampusLife_SetSpeaker
+	special CampusLife_BumpLine
+	msgbox gCampusLifeText, MSGBOX_DEFAULT
+	closemessage
+	special CampusLife_BufferName
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
+	msgbox EarnestStateCampus_ARHU_Text_PaigeAboutNurse, MSGBOX_DEFAULT
+	closemessage
+	special CampusLife_SetSpeaker
+	msgbox EarnestStateCampus_ARHU_Text_NurseGottaGo, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_ESU_TOUR_STUDENT_2, EarnestStateCampus_ARHU_Movement_StudentRunOffHealthCenter
+	waitmovement 0
+	removeobject LOCALID_ESU_TOUR_STUDENT_2
+	setflag FLAG_TEMP_1C+CAMPUS_STUDENT_NURSE
+	applymovement LOCALID_ESU_TOUR_GUIDE, Common_Movement_FacePlayer
+	waitmovement 0
+	return
+
+@ The four students only appear during their tour run-ins.
 EarnestStateCampus_ARHU_EventScript_TourStudent::
 	msgbox EarnestStateCampus_ARHU_Text_TourStudent, MSGBOX_NPC
 	end
@@ -165,11 +442,11 @@ EarnestStateCampus_ARHU_EventScript_BattleGroundsSign::
 	end
 
 EarnestStateCampus_ARHU_EventScript_BattlerLeft::
-	msgbox EarnestStateCampus_ARHU_Text_BattlerLeft, MSGBOX_NPC
+	msgbox EarnestStateCampus_ARHU_Text_BattlerRight, MSGBOX_NPC
 	end
 
 EarnestStateCampus_ARHU_EventScript_BattlerRight::
-	msgbox EarnestStateCampus_ARHU_Text_BattlerRight, MSGBOX_NPC
+	msgbox EarnestStateCampus_ARHU_Text_BattlerLeft, MSGBOX_NPC
 	end
 
 EarnestStateCampus_ARHU_EventScript_Referee::
@@ -184,237 +461,729 @@ EarnestStateCampus_ARHU_EventScript_SmokeBreak::
 	msgbox EarnestStateCampus_ARHU_Text_SmokeBreak, MSGBOX_NPC
 	end
 
-@ Camera route from (38,23): PC (31,27), gym (29,38), museum (18,38), dorm (6,37), library (9,29),
-@ science tower (18,33), lecture hall (19,21), Newsom Hall (12,15), media center (30,22),
-@ battle grounds (34,10), mart (38,19), garden (38,31), then back to (38,23).
-EarnestStateCampus_ARHU_Movement_ToHealthCenter:
-	.rept 7
-	walk_fast_left
-	.endr
-	.rept 4
+EarnestStateCampus_ARHU_Movement_StudentBurstOut:
 	walk_fast_down
-	.endr
+	walk_in_place_fast_down
 	step_end
 
-EarnestStateCampus_ARHU_Movement_ToGymnasium:
-	.rept 11
-	walk_fast_down
+EarnestStateCampus_ARHU_Movement_PlayerBumped:
+	face_up
+	jump_in_place_up
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PaigeApproach20:
+	.rept 9
+	walk_right
 	.endr
 	.rept 2
-	walk_fast_left
+	walk_up
 	.endr
+	face_right
 	step_end
 
-EarnestStateCampus_ARHU_Movement_ToMuseum:
-	.rept 11
-	walk_fast_left
+EarnestStateCampus_ARHU_Movement_PaigeReturn20:
+	.rept 2
+	walk_down
 	.endr
+	.rept 9
+	walk_left
+	.endr
+	face_right
 	step_end
 
-EarnestStateCampus_ARHU_Movement_ToDorm:
-	.rept 12
-	walk_fast_left
+EarnestStateCampus_ARHU_Movement_PaigeApproach21:
+	walk_up
+	.rept 9
+	walk_right
 	.endr
-	walk_fast_up
+	face_right
 	step_end
 
-EarnestStateCampus_ARHU_Movement_ToLibrary:
-	.rept 8
-	walk_fast_up
+EarnestStateCampus_ARHU_Movement_PaigeReturn21:
+	.rept 9
+	walk_left
+	.endr
+	walk_down
+	face_right
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PaigeApproach22:
+	.rept 9
+	walk_right
+	.endr
+	face_right
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PaigeReturn22:
+	.rept 9
+	walk_left
+	.endr
+	face_right
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PaigeApproach23:
+	.rept 9
+	walk_right
+	.endr
+	walk_down
+	face_right
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PaigeReturn23:
+	walk_up
+	.rept 9
+	walk_left
+	.endr
+	face_right
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PaigeApproach24:
+	.rept 9
+	walk_right
+	.endr
+	.rept 2
+	walk_down
+	.endr
+	face_right
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PaigeReturn24:
+	.rept 2
+	walk_up
+	.endr
+	.rept 9
+	walk_left
+	.endr
+	face_right
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PaigeApproach25:
+	.rept 9
+	walk_right
 	.endr
 	.rept 3
-	walk_fast_right
+	walk_down
 	.endr
+	face_right
 	step_end
 
-EarnestStateCampus_ARHU_Movement_ToScienceTower:
+EarnestStateCampus_ARHU_Movement_PaigeReturn25:
+	.rept 3
+	walk_up
+	.endr
 	.rept 9
-	walk_fast_right
+	walk_left
+	.endr
+	face_right
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PaigeTalk_ToCampusStore:
+	.rept 2
+	walk_up
+	.endr
+	walk_left
+	face_right
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PlayerTalk_ToCampusStore:
+	delay_16
+	.rept 3
+	walk_up
+	.endr
+	face_left
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PaigeEdge20_ToCampusStore:
+	walk_down
+	.rept 9
+	walk_left
+	.endr
+	walk_up
+	walk_left
+	face_right
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PlayerEdge20_ToCampusStore:
+	delay_16
+	walk_left
+	walk_down
+	.rept 9
+	walk_left
+	.endr
+	walk_up
+	face_left
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PaigeEdge21_ToCampusStore:
+	.rept 9
+	walk_left
+	.endr
+	walk_up
+	walk_left
+	face_right
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PlayerEdge21_ToCampusStore:
+	delay_16
+	.rept 10
+	walk_left
+	.endr
+	walk_up
+	face_left
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PaigeEdge22_ToCampusStore:
+	.rept 9
+	walk_left
+	.endr
+	.rept 2
+	walk_up
+	.endr
+	walk_left
+	face_right
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PlayerEdge22_ToCampusStore:
+	delay_16
+	.rept 10
+	walk_left
+	.endr
+	.rept 2
+	walk_up
+	.endr
+	face_left
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PaigeEdge23_ToCampusStore:
+	.rept 9
+	walk_left
+	.endr
+	.rept 3
+	walk_up
+	.endr
+	walk_left
+	face_right
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PlayerEdge23_ToCampusStore:
+	delay_16
+	.rept 10
+	walk_left
+	.endr
+	.rept 3
+	walk_up
+	.endr
+	face_left
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PaigeEdge24_ToCampusStore:
+	.rept 9
+	walk_left
 	.endr
 	.rept 4
-	walk_fast_down
+	walk_up
 	.endr
+	walk_left
+	face_right
 	step_end
 
-EarnestStateCampus_ARHU_Movement_ToLectureHall:
-	.rept 12
-	walk_fast_up
+EarnestStateCampus_ARHU_Movement_PlayerEdge24_ToCampusStore:
+	delay_16
+	.rept 10
+	walk_left
 	.endr
-	walk_fast_right
+	.rept 4
+	walk_up
+	.endr
+	face_left
 	step_end
 
-EarnestStateCampus_ARHU_Movement_ToNewsomHall:
+EarnestStateCampus_ARHU_Movement_PaigeEdge25_ToCampusStore:
+	.rept 8
+	walk_left
+	.endr
+	.rept 5
+	walk_up
+	.endr
+	.rept 2
+	walk_left
+	.endr
+	face_right
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PlayerEdge25_ToCampusStore:
+	delay_16
+	.rept 9
+	walk_left
+	.endr
+	.rept 5
+	walk_up
+	.endr
+	walk_left
+	face_left
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PaigeToBattleGrounds:
+	.rept 2
+	walk_left
+	.endr
 	.rept 6
-	walk_fast_up
+	walk_up
+	.endr
+	walk_left
+	face_right
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PlayerToBattleGrounds:
+	delay_16
+	.rept 3
+	walk_left
+	.endr
+	.rept 6
+	walk_up
+	.endr
+	face_left
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PaigeToMediaCenter:
+	.rept 9
+	walk_down
+	.endr
+	.rept 4
+	walk_left
+	.endr
+	walk_right
+	face_left
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PlayerToMediaCenter:
+	delay_16
+	walk_left
+	.rept 9
+	walk_down
+	.endr
+	.rept 4
+	walk_left
+	.endr
+	face_right
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PaigeToLectureHall:
+	walk_up
+	.rept 12
+	walk_left
+	.endr
+	walk_up
+	walk_left
+	face_right
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PlayerToLectureHall:
+	delay_16
+	walk_right
+	walk_up
+	.rept 12
+	walk_left
+	.endr
+	walk_up
+	face_left
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PaigeToAdminBuilding:
+	.rept 5
+	walk_left
+	.endr
+	.rept 6
+	walk_up
+	.endr
+	walk_right
+	face_left
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PlayerToAdminBuilding:
+	delay_16
+	.rept 6
+	walk_left
+	.endr
+	.rept 6
+	walk_up
+	.endr
+	face_right
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PaigeToLibrary:
+	.rept 14
+	walk_down
+	.endr
+	.rept 5
+	walk_left
+	.endr
+	walk_right
+	face_left
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PlayerToLibrary:
+	delay_16
+	walk_right
+	.rept 14
+	walk_down
+	.endr
+	.rept 5
+	walk_left
+	.endr
+	face_right
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PaigeToDorms:
+	.rept 2
+	walk_right
+	.endr
+	.rept 11
+	walk_down
+	.endr
+	.rept 6
+	walk_left
+	.endr
+	walk_up
+	walk_left
+	face_right
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PlayerToDorms:
+	delay_16
+	.rept 3
+	walk_right
+	.endr
+	.rept 11
+	walk_down
+	.endr
+	.rept 6
+	walk_left
+	.endr
+	walk_up
+	face_left
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PaigeToMuseum:
+	.rept 2
+	walk_down
+	.endr
+	.rept 13
+	walk_right
+	.endr
+	walk_left
+	face_right
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PlayerToMuseum:
+	delay_16
+	walk_left
+	.rept 2
+	walk_down
+	.endr
+	.rept 13
+	walk_right
+	.endr
+	face_left
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PaigeToScienceCenter:
+	.rept 3
+	walk_left
 	.endr
 	.rept 7
+	walk_up
+	.endr
+	.rept 5
+	walk_right
+	.endr
+	face_left
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PlayerToScienceCenter:
+	delay_16
+	.rept 4
+	walk_left
+	.endr
+	.rept 7
+	walk_up
+	.endr
+	.rept 4
+	walk_right
+	.endr
+	face_right
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PaigeToGymnasium:
+	walk_down
+	.rept 5
+	walk_left
+	.endr
+	.rept 6
+	walk_down
+	.endr
+	.rept 15
+	walk_right
+	.endr
+	walk_left
+	face_right
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PlayerToGymnasium:
+	delay_16
+	walk_right
+	walk_down
+	.rept 5
+	walk_left
+	.endr
+	.rept 6
+	walk_down
+	.endr
+	.rept 15
+	walk_right
+	.endr
+	face_left
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PaigeToGarden:
+	walk_up
+	.rept 7
+	walk_right
+	.endr
+	.rept 9
+	walk_up
+	.endr
+	.rept 3
+	walk_right
+	.endr
+	face_left
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PlayerToGarden:
+	delay_16
+	walk_left
+	walk_up
+	.rept 7
+	walk_right
+	.endr
+	.rept 9
+	walk_up
+	.endr
+	.rept 2
+	walk_right
+	.endr
+	face_right
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PaigeToHealthCenter:
+	walk_up
+	.rept 7
+	walk_left
+	.endr
+	walk_right
+	face_left
+	step_end
+
+EarnestStateCampus_ARHU_Movement_PlayerToHealthCenter:
+	delay_16
+	walk_right
+	walk_up
+	.rept 7
+	walk_left
+	.endr
+	face_right
+	step_end
+
+EarnestStateCampus_ARHU_Movement_StudentRunOffMediaCenter:
+	.rept 5
 	walk_fast_left
 	.endr
 	step_end
 
-EarnestStateCampus_ARHU_Movement_ToMediaCenter:
-	.rept 18
+EarnestStateCampus_ARHU_Movement_StudentRunOffScienceCenter:
+	.rept 5
+	walk_fast_left
+	.endr
+	step_end
+
+EarnestStateCampus_ARHU_Movement_StudentRunOffGymnasium:
+	.rept 5
 	walk_fast_right
 	.endr
-	.rept 7
-	walk_fast_down
+	step_end
+
+EarnestStateCampus_ARHU_Movement_StudentRunOffHealthCenter:
+	.rept 5
+	walk_fast_left
 	.endr
 	step_end
 
-EarnestStateCampus_ARHU_Movement_ToBattleGrounds:
-	.rept 4
-	walk_fast_right
+EarnestStateCampus_ARHU_Movement_PaigeBackToPost:
+	.rept 5
+	walk_right
 	.endr
-	.rept 12
-	walk_fast_up
-	.endr
-	step_end
-
-EarnestStateCampus_ARHU_Movement_ToCampusStore:
-	.rept 4
-	walk_fast_right
-	.endr
-	.rept 9
-	walk_fast_down
-	.endr
-	step_end
-
-EarnestStateCampus_ARHU_Movement_ToGarden:
-	.rept 12
-	walk_fast_down
-	.endr
-	step_end
-
-EarnestStateCampus_ARHU_Movement_BackToPlayer:
 	.rept 8
-	walk_fast_up
+	walk_up
 	.endr
+	walk_right
+	face_right
 	step_end
 
-EarnestStateCampus_ARHU_Movement_StudentLeave:
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	step_end
+EarnestStateCampus_ARHU_Text_TourStudent:
+	.string "Nice to meet you!$"
+
+EarnestStateCampus_ARHU_Text_SpeakerPaige:
+	.string "PAIGE$"
+
+EarnestStateCampus_ARHU_Text_PaigeHeyThere:
+	.string "Hi there! Hold on, don't go\n"
+	.string "anywhere!$"
+
+EarnestStateCampus_ARHU_Text_TourGuide:
+	.string "Welcome to EARNEST STATE UNIVERSITY!\n"
+	.string "I'm PAIGE, a student ambassador.\p"
+	.string "We're the oldest POKéMON college\n"
+	.string "in the region.\p"
+	.string "Is this your first time on campus?\n"
+	.string "Do you want the grand tour?$"
 
 EarnestStateCampus_ARHU_Text_FollowMe:
-	.string "Wonderful! Stick with me, and\n"
-	.string "keep your eyes peeled!$"
+	.string "Wonderful! Stick with me, and keep\n"
+	.string "your eyes peeled!$"
 
 EarnestStateCampus_ARHU_Text_TourDeclined:
-	.string "No problem! I'm always right here\n"
-	.string "by the entrance if you change your\l"
-	.string "mind.$"
+	.string "No problem! I'm always by the\n"
+	.string "entrance if you change your mind.$"
 
 EarnestStateCampus_ARHU_Text_TourAgain:
+	.string "Back for another look?\n"
 	.string "Want me to show you around again?$"
 
-EarnestStateCampus_ARHU_Text_TourStart:
-	.string "PAIGE: Okay! Let's start the grand\n"
-	.string "tour of EARNEST STATE!$"
-
-EarnestStateCampus_ARHU_Text_TourHealthCenter:
-	.string "That's the LACKEY-LEE HEALTH\n"
-	.string "CENTER. It's our campus POKéMON\l"
-	.string "CENTER, free for everyone.\p"
-	.string "Students on the NURSE track train\n"
-	.string "there on their shifts.$"
-
-EarnestStateCampus_ARHU_Text_TourGymnasium:
-	.string "WALKER GYMNASIUM! It's NOT an\n"
-	.string "official POKéMON LEAGUE GYM.\p"
-	.string "The Varsity Battle Team practices\n"
-	.string "there. Beat their four-battle\l"
-	.string "gauntlet and you'll earn some\l"
-	.string "serious bragging rights.\p"
-	.string "BATTLER track students train there\n"
-	.string "too.$"
-
-EarnestStateCampus_ARHU_Text_TourMuseum:
-	.string "The ROBESON CULTURAL MUSEUM.\p"
-	.string "Every time you win a GYM badge,\n"
-	.string "a new exhibit goes up. Come back\l"
-	.string "and see!$"
-
-EarnestStateCampus_ARHU_Text_TourDorm:
-	.string "JOHNS HALL, the dorms. Students\n"
-	.string "live upstairs.\p"
-	.string "There's a spare bed if you ever\n"
-	.string "need a nap. Just don't tell the RA!$"
-
-EarnestStateCampus_ARHU_Text_TourLibrary:
-	.string "The HALLIE Q. BROWN LIBRARY.\n"
-	.string "A hundred years of field notes!$"
-
-EarnestStateCampus_ARHU_Text_TourScienceTower:
-	.string "McLIN SCIENCE TOWER, home of the\n"
-	.string "RESEARCHER track.$"
-
-EarnestStateCampus_ARHU_Text_TourLectureHall:
-	.string "WESLEY HALL. PROFESSOR ROWE teaches\n"
-	.string "BATTLE THEORY there.\p"
-	.string "Anyone can sit in! A new class opens\n"
-	.string "for every badge you earn, and there's\l"
-	.string "a MIDTERM and a FINAL.\p"
-	.string "You can retake any class later, too.\n"
-	.string "Great for brushing up!$"
-
-EarnestStateCampus_ARHU_Text_TourNewsomHall:
-	.string "NEWSOM HALL. Admin offices, and the\n"
-	.string "STUDENT UNION.\p"
-	.string "Everybody hangs out there in the\n"
-	.string "afternoon and evening.$"
-
-EarnestStateCampus_ARHU_Text_TourMediaCenter:
-	.string "The MASS COMMUNICATIONS CENTER,\n"
-	.string "home of KEST 88.1 campus radio and\l"
-	.string "the JOURNALIST track.$"
+EarnestStateCampus_ARHU_Text_TourCampusStore:
+	.string "First stop, the CAMPUS STORE!\p"
+	.string "The business students run it, and\n"
+	.string "it's stocked just like a POKé MART.$"
 
 EarnestStateCampus_ARHU_Text_TourBattleGrounds:
-	.string "The BATTLE GROUNDS! When students\n"
-	.string "disagree, they settle it here.\l"
-	.string "The POKéMON way.$"
+	.string "These are the BATTLE GROUNDS.\p"
+	.string "When students disagree, they settle\n"
+	.string "it here. The POKéMON way.$"
 
-EarnestStateCampus_ARHU_Text_TourCampusStore:
-	.string "The business students run the\n"
-	.string "CAMPUS STORE. It's a real POKé MART!$"
+EarnestStateCampus_ARHU_Text_TourMediaCenter:
+	.string "This is the MEDIA CENTER. The\n"
+	.string "campus radio station is in here,\l"
+	.string "and so is the student paper…$"
+
+EarnestStateCampus_ARHU_Text_TourMediaCenter2:
+	.string "Anyway! If you hear music around\n"
+	.string "campus, it's probably coming from\l"
+	.string "this building.$"
+
+EarnestStateCampus_ARHU_Text_TourLectureHall:
+	.string "This is the LECTURE HALL.\n"
+	.string "PROFESSOR ROWE teaches BATTLE\l"
+	.string "THEORY in there.\p"
+	.string "Anyone can sit in on a lecture.\n"
+	.string "You'd be surprised what you pick up.$"
+
+EarnestStateCampus_ARHU_Text_TourAdminBuilding:
+	.string "This is the ADMIN BUILDING.\p"
+	.string "The offices are up front, and the\n"
+	.string "STUDENT UNION is inside. That's\l"
+	.string "where everybody hangs out.$"
+
+EarnestStateCampus_ARHU_Text_TourLibrary:
+	.string "This is the LIBRARY.\p"
+	.string "If you ever want to know something\n"
+	.string "about a POKéMON, start here.$"
+
+EarnestStateCampus_ARHU_Text_TourDorms:
+	.string "And these are the EARNEST DORMS.\n"
+	.string "Home sweet home for most of us.$"
+
+EarnestStateCampus_ARHU_Text_TourMuseum:
+	.string "This is the CULTURAL MUSEUM. Art,\n"
+	.string "history and old POKéMON legends.\p"
+	.string "The exhibits change now and then,\n"
+	.string "so check back every so often.$"
+
+EarnestStateCampus_ARHU_Text_TourScienceCenter:
+	.string "And this is the SCIENCE CENTER.\n"
+	.string "The researchers in there are always\l"
+	.string "in a hurry…$"
+
+EarnestStateCampus_ARHU_Text_TourGymnasium:
+	.string "That's the GYMNASIUM. It's not a\n"
+	.string "POKéMON LEAGUE GYM, but our varsity\l"
+	.string "team practices there.$"
+
+EarnestStateCampus_ARHU_Text_TourGymnasium2:
+	.string "If you can beat our varsity team,\n"
+	.string "you'll earn some serious bragging\l"
+	.string "rights.$"
 
 EarnestStateCampus_ARHU_Text_TourGarden:
-	.string "And the SEED TO BLOOM BOTANICAL\n"
-	.string "GARDEN! Our horticulture students\l"
-	.string "grow BERRIES there.\p"
-	.string "Feel free to pick some. They grow\n"
-	.string "back!$"
+	.string "This is the BOTANICAL GARDEN!\n"
+	.string "Our horticulture students grow\l"
+	.string "BERRIES here.\p"
+	.string "Feel free to pick some.\n"
+	.string "They grow back!$"
 
-EarnestStateCampus_ARHU_Text_HereComeStudents:
-	.string "PAIGE: Oh, perfect timing! Some of\n"
-	.string "my favorite students are coming.\p"
-	.string "Hey, everyone! Come say hi to our\n"
-	.string "visitor!$"
+EarnestStateCampus_ARHU_Text_TourHealthCenter:
+	.string "Last stop, the HEALTH CENTER!\n"
+	.string "It works just like a POKéMON\l"
+	.string "CENTER, and it's free for everyone.$"
 
-EarnestStateCampus_ARHU_Text_StudentsLeave:
-	.string "PAIGE: They're all in different\n"
-	.string "programs, but they're inseparable.\p"
-	.string "Go find them sometime! They'd love\n"
-	.string "the company.$"
+EarnestStateCampus_ARHU_Text_TourHealthCenter2:
+	.string "Students on the NURSE track train\n"
+	.string "in there, so your POKéMON are in\l"
+	.string "good hands.$"
+
+EarnestStateCampus_ARHU_Text_PaigeAboutJournalist:
+	.string "Ha! That's {STR_VAR_1}. Always chasing a\n"
+	.string "story. Usually at full speed.$"
+
+EarnestStateCampus_ARHU_Text_JournalistGottaGo:
+	.string "Gotta run! Read the paper\n"
+	.string "tomorrow, okay? Bye!$"
+
+EarnestStateCampus_ARHU_Text_PaigeAboutResearcher:
+	.string "{STR_VAR_1} practically lives in that\n"
+	.string "lab. Say hi sometime!$"
+
+EarnestStateCampus_ARHU_Text_ResearcherGottaGo:
+	.string "I have to get these to the lab\n"
+	.string "before they warm up. See you!$"
+
+EarnestStateCampus_ARHU_Text_PaigeAboutBattler:
+	.string "{STR_VAR_1} has been chasing a varsity\n"
+	.string "spot since freshman year.$"
+
+EarnestStateCampus_ARHU_Text_BattlerGottaGo:
+	.string "Laps! Coach'll kill me if I'm\n"
+	.string "late. Later!$"
+
+EarnestStateCampus_ARHU_Text_PaigeAboutNurse:
+	.string "That's {STR_VAR_1}. Works more shifts than\n"
+	.string "anyone in there. Sweetest person\l"
+	.string "on campus.$"
+
+EarnestStateCampus_ARHU_Text_NurseGottaGo:
+	.string "Ahh, I'm so late! It was nice\n"
+	.string "meeting you!$"
 
 EarnestStateCampus_ARHU_Text_TourSchedule:
-	.string "PAIGE: Tip! Students keep a\n"
-	.string "schedule.\p"
-	.string "Mornings, they're in their\n"
-	.string "department buildings.\p"
-	.string "Afternoons and evenings, a lot of\n"
-	.string "them hang out at the STUDENT UNION\l"
-	.string "in NEWSOM HALL.\p"
-	.string "At night, they're back in the dorms.$"
+	.string "Oh, one more thing!\p"
+	.string "Students here go to class, then to\n"
+	.string "their college building to study and\l"
+	.string "work, and then the STUDENT UNION\l"
+	.string "and the dorms.\p"
+	.string "So there's usually something to do,\n"
+	.string "depending on the day.$"
 
 EarnestStateCampus_ARHU_Text_TourGoodbye:
 	.string "That's the tour! Welcome to\n"
 	.string "EARNEST STATE, {PLAYER}!$"
-
-EarnestStateCampus_ARHU_Text_TourStudent:
-	.string "Nice to meet you!$"
 
 EarnestStateCampus_ARHU_Text_BattleGroundsSign:
 	.string "EARNEST STATE BATTLE GROUNDS\n"
@@ -539,14 +1308,6 @@ EarnestStateCampus_ARHU_EventScript_GardenSign::
 	msgbox EarnestStateCampus_ARHU_Text_GardenSign, MSGBOX_SIGN
 	end
 
-EarnestStateCampus_ARHU_Text_TourGuide:
-	.string "Welcome to EARNEST STATE UNIVERSITY!\n"
-	.string "I'm PAIGE, a student ambassador.\p"
-	.string "Founded in 1887, we're the oldest\n"
-	.string "POK?MON college in the region.\p"
-	.string "First time on campus? Want the\n"
-	.string "grand tour?$"
-
 EarnestStateCampus_ARHU_Text_Zigzagoon:
 	.string "ZIGZAGOON: Guguu!\p"
 	.string "It's the unofficial campus mascot.\n"
@@ -610,50 +1371,48 @@ EarnestStateCampus_ARHU_Text_HexManiac:
 	.string "Hehehe… Sweet dreams.$"
 
 EarnestStateCampus_ARHU_Text_AdminHallSign:
-	.string "NEWSOM HALL\n"
+	.string "ADMIN BUILDING\n"
 	.string "Admin Offices - STUDENT UNION$"
 
 EarnestStateCampus_ARHU_Text_LectureHallSign:
-	.string "WESLEY ARTS & SCIENCE HALL\n"
+	.string "LECTURE HALL\n"
 	.string "Now in session: BATTLE THEORY 201$"
 
 EarnestStateCampus_ARHU_Text_MediaCenterSign:
-	.string "MASS COMMUNICATIONS CENTER\n"
+	.string "MEDIA CENTER\n"
 	.string "Home of KEST 88.1 Campus Radio$"
 
 EarnestStateCampus_ARHU_Text_CampusStoreSign:
-	.string "SMITH COLLEGE OF BUSINESS\n"
-	.string "Student-run CAMPUS STORE (POK? MART)$"
+	.string "CAMPUS STORE\n"
+	.string "Student-run POKé MART$"
 
 EarnestStateCampus_ARHU_Text_LibrarySign:
-	.string "HALLIE Q. BROWN MEMORIAL LIBRARY\n"
+	.string "EARNEST STATE LIBRARY\n"
 	.string "Quiet, please!$"
 
 EarnestStateCampus_ARHU_Text_HealthCenterSign:
-	.string "LACKEY-LEE HEALTH CENTER\n"
-	.string "Campus POK?MON CENTER$"
+	.string "HEALTH CENTER\n"
+	.string "Campus POKéMON CENTER$"
 
 EarnestStateCampus_ARHU_Text_ScienceTowerSign:
-	.string "McLIN SCIENCE TOWER\n"
+	.string "SCIENCE CENTER\n"
 	.string "Water Resources & Natural Sciences$"
 
 EarnestStateCampus_ARHU_Text_DormSign:
-	.string "JOHNS LIVING-LEARNING CENTER\n"
+	.string "EARNEST DORMS\n"
 	.string "Residents and guests only$"
 
 EarnestStateCampus_ARHU_Text_MuseumSign:
-	.string "ROBESON CULTURAL MUSEUM\n"
+	.string "CULTURAL MUSEUM\n"
 	.string "Art, history and POKéMON legends$"
 
 EarnestStateCampus_ARHU_Text_GymnasiumSign:
-	.string "WALKER GYMNASIUM\n"
-	.string "Varsity Battle Team practice gym\p"
-	.string "NOT an official POK?MON LEAGUE GYM.\n"
-	.string "No badges awarded.$"
+	.string "GYMNASIUM\n"
+	.string "Home of the Varsity Battle Team$"
 
 EarnestStateCampus_ARHU_Text_FountainPlaque:
 	.string "FOUNDERS' FOUNTAIN\n"
-	.string "EARNEST STATE UNIVERSITY, est. 1887\p"
+	.string "EARNEST STATE UNIVERSITY\p"
 	.string "“Learn by battling.\n"
 	.string "Battle by learning.”$"
 
@@ -673,9 +1432,9 @@ EarnestStateCampus_ARHU_EventScript_DirectionsSign::
 EarnestStateCampus_ARHU_Text_Directions:
 	.string "EARNEST STATE UNIVERSITY\n"
 	.string "CAMPUS DIRECTORY\p"
-	.string "NORTH: NEWSOM HALL, WESLEY HALL,\n"
+	.string "NORTH: ADMIN BUILDING, LECTURE HALL,\n"
 	.string "BATTLE GROUNDS, MEDIA CENTER\p"
 	.string "SOUTH: LIBRARY, SCIENCE TOWER,\n"
-	.string "DORMS, MUSEUM, WALKER GYMNASIUM\p"
+	.string "DORMS, MUSEUM, GYMNASIUM\p"
 	.string "EAST: HEALTH CENTER, CAMPUS STORE,\n"
 	.string "GARDEN, ROUTE 1 CYCLING ROAD$"

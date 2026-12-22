@@ -52,6 +52,7 @@ extern const struct Tileset gTileset_LavenderTown;
 extern const struct Tileset gTileset_VermilionCity;
 extern const struct Tileset gTileset_CeladonCity;
 extern const struct Tileset gTileset_FuchsiaCity;
+extern const struct Tileset gTileset_PewterCity_ARHU;
 extern const struct Tileset gTileset_CinnabarIsland;
 extern const struct Tileset gTileset_SeviiIslands123;
 extern const struct Tileset gTileset_SeviiIslands45;
