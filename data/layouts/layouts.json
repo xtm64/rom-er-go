@@ -9855,6 +9855,30 @@
       "border_width": 2
     },
     {
+      "id": "LAYOUT_EARNEST_STATE_CAMPUS_ADMIN_HALL_ARHU",
+      "name": "EarnestStateCampus_AdminHall_ARHU_Layout",
+      "width": 31,
+      "height": 17,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TrainerHill",
+      "border_filepath": "data/layouts/EarnestStateCampus_AdminHall_ARHU/border.bin",
+      "blockdata_filepath": "data/layouts/EarnestStateCampus_AdminHall_ARHU/map.bin",
+      "border_height": 2,
+      "border_width": 2
+    },
+    {
+      "id": "LAYOUT_EARNEST_STATE_CAMPUS_ADMIN_HALL_2F_ARHU",
+      "name": "EarnestStateCampus_AdminHall_2F_ARHU_Layout",
+      "width": 19,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Facility",
+      "border_filepath": "data/layouts/EarnestStateCampus_AdminHall_2F_ARHU/border.bin",
+      "blockdata_filepath": "data/layouts/EarnestStateCampus_AdminHall_2F_ARHU/map.bin",
+      "border_height": 2,
+      "border_width": 2
+    },
+    {
       "id": "LAYOUT_EARNEST_STATE_CAMPUS_GYMNASIUM_ARHU",
       "name": "EarnestStateCampus_Gymnasium_ARHU_Layout",
       "width": 20,

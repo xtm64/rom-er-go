@@ -1302,6 +1302,18 @@ static void PokeballGlowEffect_TryPlaySe(struct Sprite *sprite)
     }
 }
 
+// The glow palette can fail to load when all 16 sprite palette slots are in use. IndexOfSpritePaletteTag
+// then returns 0xFF and OBJ_PLTT_ID(0xFF) points ~4KB past gPlttBufferUnfaded, so writing there corrupts
+// EWRAM (text stopped rendering everywhere after healing). Skip the tint instead.
+static void TintPokeballGlowColor(u32 color, u8 phase)
+{
+    u32 paletteNum = IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW);
+
+    if (paletteNum >= 16)
+        return;
+    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(paletteNum) + color, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+}
+
 static void PokeballGlowEffect_Flash1(struct Sprite *sprite)
 {
     u8 phase;
@@ -1315,14 +1327,14 @@ static void PokeballGlowEffect_Flash1(struct Sprite *sprite)
             sprite->data[3]++;
     }
     phase = (sprite->sCounter + 3) & 3;
-    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 8, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+    TintPokeballGlowColor(8, phase);
     phase = (sprite->sCounter + 2) & 3;
-    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 6, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+    TintPokeballGlowColor(6, phase);
     phase = (sprite->sCounter + 1) & 3;
-    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 2, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+    TintPokeballGlowColor(2, phase);
     phase = sprite->sCounter;
-    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 5, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
-    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 3, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+    TintPokeballGlowColor(5, phase);
+    TintPokeballGlowColor(3, phase);
     if (sprite->data[3] > 2)
     {
         sprite->sState++;
@@ -1346,11 +1358,11 @@ static void PokeballGlowEffect_Flash2(struct Sprite *sprite)
         }
     }
     phase = sprite->sCounter;
-    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 8, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
-    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 6, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
-    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 2, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
-    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 5, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
-    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 3, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+    TintPokeballGlowColor(8, phase);
+    TintPokeballGlowColor(6, phase);
+    TintPokeballGlowColor(2, phase);
+    TintPokeballGlowColor(5, phase);
+    TintPokeballGlowColor(3, phase);
 }
 
 static void PokeballGlowEffect_WaitAfterFlash(struct Sprite *sprite)

@@ -1808,6 +1808,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 
         .include "data/maps/EarnestStateCampus_ARHU/scripts.inc"
         .include "data/maps/EarnestStateCampus_AdminHall_ARHU/scripts.inc"
+        .include "data/maps/EarnestStateCampus_AdminHall_2F_ARHU/scripts.inc"
         .include "data/maps/EarnestStateCampus_LectureHall_ARHU/scripts.inc"
         .include "data/maps/EarnestStateCampus_MediaCenter_ARHU/scripts.inc"
         .include "data/maps/EarnestStateCampus_CampusStore_ARHU/scripts.inc"

@@ -8,11 +8,16 @@ EarnestStateCampus_Gymnasium_ARHU_OnTransition_CampusLife:
 	setvar VAR_0x8004, CAMPUS_LOC_CAREER
 	setvar VAR_0x8005, CAMPUS_STUDENT_BATTLER
 	special CampusLife_SetupMapStudents
+	setflag FLAG_TEMP_11
 	call_if_eq VAR_EARNEST_STATE_SCENE, EARNEST_SCENE_GYM_GAUNTLET, EarnestStateCampus_Gymnasium_ARHU_EventScript_TeamHoldPositions
 	end
 
-@ The varsity team wanders the court, but stands in line at (4..7,3) when the gauntlet starts.
+@ The varsity team wanders the court, but holds its bench spots when the gauntlet starts.
+@ The crowd (announcer, stands, sidelines: FLAG_TEMP_11) only spawns for the gauntlet, which re-enters the
+@ room through a fade; the campus student steps out to keep the room under the 16-object limit.
 EarnestStateCampus_Gymnasium_ARHU_EventScript_TeamHoldPositions::
+	clearflag FLAG_TEMP_11
+	setflag FLAG_TEMP_1F
 	setobjectmovementtype LOCALID_ESU_GYM_TASHA, MOVEMENT_TYPE_FACE_DOWN
 	setobjectmovementtype LOCALID_ESU_GYM_DARIUS, MOVEMENT_TYPE_FACE_DOWN
 	setobjectmovementtype LOCALID_ESU_GYM_MALIK, MOVEMENT_TYPE_FACE_DOWN
@@ -29,7 +34,7 @@ EarnestStateCampus_Gymnasium_ARHU_OnFrame:
 	.2byte 0
 
 @ Coach Briggs starts the gauntlet by re-entering the room with the player on the left podium (5,6).
-@ The stands are full of students; LOCALID_ESU_GYM_FAN_1..4 cheer after every win.
+@ The announcer, stands (FAN_1..6) and sidelines (SIDELINE_1..2) cheer after every win.
 EarnestStateCampus_Gymnasium_ARHU_EventScript_Coach::
 	lock
 	faceplayer
@@ -64,6 +69,9 @@ EarnestStateCampus_Gymnasium_ARHU_EventScript_RunGauntlet::
 	setvar VAR_EARNEST_STATE_SCENE, EARNEST_SCENE_NONE
 	turnobject LOCALID_PLAYER, DIR_EAST
 	call EarnestStateCampus_Gymnasium_ARHU_EventScript_CrowdCheer
+	msgbox EarnestStateCampus_Gymnasium_ARHU_Text_AnnouncerWelcome, MSGBOX_DEFAULT
+	closemessage
+	call EarnestStateCampus_Gymnasium_ARHU_EventScript_CrowdCheer
 	msgbox EarnestStateCampus_Gymnasium_ARHU_Text_GauntletRules, MSGBOX_DEFAULT
 	closemessage
 	@ Round 1: TASHA
@@ -78,6 +86,8 @@ EarnestStateCampus_Gymnasium_ARHU_EventScript_RunGauntlet::
 	applymovement LOCALID_ESU_GYM_TASHA, EarnestStateCampus_Gymnasium_ARHU_Movement_TashaOut
 	waitmovement 0
 	@ Round 2: DARIUS
+	msgbox EarnestStateCampus_Gymnasium_ARHU_Text_AnnounceRoundDarius, MSGBOX_DEFAULT
+	closemessage
 	applymovement LOCALID_ESU_GYM_DARIUS, EarnestStateCampus_Gymnasium_ARHU_Movement_DariusIn
 	waitmovement 0
 	msgbox EarnestStateCampus_Gymnasium_ARHU_Text_DariusIntro, MSGBOX_DEFAULT
@@ -89,6 +99,8 @@ EarnestStateCampus_Gymnasium_ARHU_EventScript_RunGauntlet::
 	applymovement LOCALID_ESU_GYM_DARIUS, EarnestStateCampus_Gymnasium_ARHU_Movement_DariusOut
 	waitmovement 0
 	@ Round 3: SIMONE
+	msgbox EarnestStateCampus_Gymnasium_ARHU_Text_AnnounceRoundSimone, MSGBOX_DEFAULT
+	closemessage
 	applymovement LOCALID_ESU_GYM_SIMONE, EarnestStateCampus_Gymnasium_ARHU_Movement_SimoneIn
 	waitmovement 0
 	msgbox EarnestStateCampus_Gymnasium_ARHU_Text_SimoneIntro, MSGBOX_DEFAULT
@@ -100,6 +112,8 @@ EarnestStateCampus_Gymnasium_ARHU_EventScript_RunGauntlet::
 	applymovement LOCALID_ESU_GYM_SIMONE, EarnestStateCampus_Gymnasium_ARHU_Movement_SimoneOut
 	waitmovement 0
 	@ Round 4: Captain MALIK
+	msgbox EarnestStateCampus_Gymnasium_ARHU_Text_AnnounceRoundMalik, MSGBOX_DEFAULT
+	closemessage
 	applymovement LOCALID_ESU_GYM_MALIK, EarnestStateCampus_Gymnasium_ARHU_Movement_MalikIn
 	waitmovement 0
 	msgbox EarnestStateCampus_Gymnasium_ARHU_Text_MalikIntro, MSGBOX_DEFAULT
@@ -132,10 +146,16 @@ EarnestStateCampus_Gymnasium_ARHU_EventScript_BagFull::
 	goto EarnestStateCampus_Gymnasium_ARHU_EventScript_GauntletEnd
 	end
 
+@ Win or bag-full, the crowd files out: fade out, reload the room without them.
 EarnestStateCampus_Gymnasium_ARHU_EventScript_GauntletEnd::
 	closemessage
 	applymovement LOCALID_ESU_GYM_MALIK, EarnestStateCampus_Gymnasium_ARHU_Movement_MalikOut
 	waitmovement 0
+	call EarnestStateCampus_Gymnasium_ARHU_EventScript_CrowdCheer
+	msgbox EarnestStateCampus_Gymnasium_ARHU_Text_AnnouncerSignOff, MSGBOX_DEFAULT
+	closemessage
+	warpsilent MAP_EARNEST_STATE_CAMPUS_GYMNASIUM_ARHU, 5, 7
+	waitstate
 	releaseall
 	end
 
@@ -202,6 +222,10 @@ EarnestStateCampus_Gymnasium_ARHU_EventScript_CrowdCheer::
 	applymovement LOCALID_ESU_GYM_FAN_2, EarnestStateCampus_Gymnasium_ARHU_Movement_Cheer
 	applymovement LOCALID_ESU_GYM_FAN_3, EarnestStateCampus_Gymnasium_ARHU_Movement_Cheer
 	applymovement LOCALID_ESU_GYM_FAN_4, EarnestStateCampus_Gymnasium_ARHU_Movement_Cheer
+	applymovement LOCALID_ESU_GYM_FAN_5, EarnestStateCampus_Gymnasium_ARHU_Movement_Cheer
+	applymovement LOCALID_ESU_GYM_FAN_6, EarnestStateCampus_Gymnasium_ARHU_Movement_Cheer
+	applymovement LOCALID_ESU_GYM_SIDELINE_1, EarnestStateCampus_Gymnasium_ARHU_Movement_Cheer
+	applymovement LOCALID_ESU_GYM_SIDELINE_2, EarnestStateCampus_Gymnasium_ARHU_Movement_Cheer
 	waitmovement 0
 	return
 
@@ -436,3 +460,29 @@ EarnestStateCampus_Gymnasium_ARHU_Text_UnofficialNotice:
 	.string "Afternoons: sparring.\p"
 	.string "Visitors welcome. Ask COACH BRIGGS\n"
 	.string "about the gauntlet!$"
+
+EarnestStateCampus_Gymnasium_ARHU_Text_AnnouncerWelcome:
+	.string "ANNOUNCER: Ladies and gentlemen,\n"
+	.string "welcome to the GYMNASIUM!\p"
+	.string "Today, a challenger takes on the\n"
+	.string "EARNEST STATE VARSITY BATTLE TEAM!\p"
+	.string "Four battles! No healing! Let's hear\n"
+	.string "it for {PLAYER}!$"
+
+EarnestStateCampus_Gymnasium_ARHU_Text_AnnounceRoundDarius:
+	.string "ANNOUNCER: One down! Next up, the\n"
+	.string "powerhouse of the squad… DARIUS!$"
+
+EarnestStateCampus_Gymnasium_ARHU_Text_AnnounceRoundSimone:
+	.string "ANNOUNCER: Two down! Stepping up,\n"
+	.string "the team's top strategist… SIMONE!$"
+
+EarnestStateCampus_Gymnasium_ARHU_Text_AnnounceRoundMalik:
+	.string "ANNOUNCER: Three down! The crowd is\n"
+	.string "on its feet! And here he is…\p"
+	.string "Three-time Collegiate Cup champion,\n"
+	.string "team captain… MALIK!$"
+
+EarnestStateCampus_Gymnasium_ARHU_Text_AnnouncerSignOff:
+	.string "ANNOUNCER: That's the gauntlet,\n"
+	.string "folks! Drive home safe!$"

@@ -2,6 +2,7 @@ EarnestStateCampus_AdminHall_ARHU_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, EarnestStateCampus_AdminHall_ARHU_OnTransition_CampusLife
 	.byte 0
 
+@ STUDENT CENTER (ground floor; the admin offices are upstairs on 2F).
 @ Campus Life students who hang out here (see data/scripts/campus_life.inc)
 EarnestStateCampus_AdminHall_ARHU_OnTransition_CampusLife:
 	setvar VAR_0x8004, CAMPUS_LOC_UNION
@@ -28,110 +29,99 @@ EarnestStateCampus_AdminHall_ARHU_EventScript_CampusStudent3::
 	goto CampusLife_EventScript_Student
 	end
 
-EarnestStateCampus_AdminHall_ARHU_EventScript_Receptionist::
-	msgbox EarnestStateCampus_AdminHall_ARHU_Text_Receptionist, MSGBOX_NPC
+EarnestStateCampus_AdminHall_ARHU_EventScript_ActivitiesDesk::
+	msgbox EarnestStateCampus_AdminHall_ARHU_Text_ActivitiesDesk, MSGBOX_NPC
 	end
 
-EarnestStateCampus_AdminHall_ARHU_EventScript_Bursar::
+EarnestStateCampus_AdminHall_ARHU_EventScript_Regular::
+	msgbox EarnestStateCampus_AdminHall_ARHU_Text_Regular, MSGBOX_NPC
+	end
+
+EarnestStateCampus_AdminHall_ARHU_EventScript_StudyGroup::
+	msgbox EarnestStateCampus_AdminHall_ARHU_Text_StudyGroup, MSGBOX_NPC
+	end
+
+EarnestStateCampus_AdminHall_ARHU_EventScript_BulletinBoard::
+	msgbox EarnestStateCampus_AdminHall_ARHU_Text_BulletinBoard, MSGBOX_SIGN
+	end
+
+EarnestStateCampus_AdminHall_ARHU_Text_ActivitiesDesk:
+	.string "STUDENT ACTIVITIES! Clubs, trips,\n"
+	.string "open-mic night, you name it.\p"
+	.string "The admin offices are upstairs, and\n"
+	.string "the café is down the east side.$"
+
+EarnestStateCampus_AdminHall_ARHU_Text_Regular:
+	.string "I have a dorm room. I just never\n"
+	.string "go there. This place has snacks.$"
+
+EarnestStateCampus_AdminHall_ARHU_Text_StudyGroup:
+	.string "Study group meets here every night.\n"
+	.string "Mostly we just talk about POKéMON.$"
+
+EarnestStateCampus_AdminHall_ARHU_Text_BulletinBoard:
+	.string "STUDENT CENTER BULLETIN BOARD\p"
+	.string "“LOST: one ZIGZAGOON. Answers to\n"
+	.string "‘Snacks.’ Probably in the quad.”\p"
+	.string "“Battle Club tryouts this weekend!\n"
+	.string "Meet at the BATTLE GROUNDS.”\p"
+	.string "“Open mic night, Thursday.\n"
+	.string "Bring your loudest POKéMON.”$"
+
+@ ---- Café wing (east side of the student center) ----
+EarnestStateCampus_AdminHall_ARHU_Cafe_EventScript_Barista::
 	lock
 	faceplayer
-	goto_if_set FLAG_RECEIVED_EARNEST_STATE_AMULET_COIN, EarnestStateCampus_AdminHall_ARHU_EventScript_BursarAfter
-	msgbox EarnestStateCampus_AdminHall_ARHU_Text_BursarScholarship, MSGBOX_DEFAULT
-	giveitem ITEM_AMULET_COIN
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_EARNEST_STATE_AMULET_COIN
-	msgbox EarnestStateCampus_AdminHall_ARHU_Text_BursarExplainAmuletCoin, MSGBOX_DEFAULT
+	message EarnestStateCampus_AdminHall_ARHU_Cafe_Text_BaristaWelcome
+	waitmessage
+	pokemart EarnestStateCampus_AdminHall_ARHU_Cafe_Pokemart_Menu
+	msgbox EarnestStateCampus_AdminHall_ARHU_Cafe_Text_BaristaBye, MSGBOX_DEFAULT
 	release
 	end
 
-EarnestStateCampus_AdminHall_ARHU_EventScript_BursarAfter::
-	msgbox EarnestStateCampus_AdminHall_ARHU_Text_BursarAfter, MSGBOX_DEFAULT
-	release
+	.align 2
+EarnestStateCampus_AdminHall_ARHU_Cafe_Pokemart_Menu:
+	.2byte ITEM_FRESH_WATER
+	.2byte ITEM_SODA_POP
+	.2byte ITEM_LEMONADE
+	.2byte ITEM_MOOMOO_MILK
+	pokemartlistend
+
+EarnestStateCampus_AdminHall_ARHU_Cafe_EventScript_Cook::
+	msgbox EarnestStateCampus_AdminHall_ARHU_Cafe_Text_Cook, MSGBOX_NPC
 	end
 
-EarnestStateCampus_AdminHall_ARHU_EventScript_Dean::
-	msgbox EarnestStateCampus_AdminHall_ARHU_Text_Dean, MSGBOX_NPC
+EarnestStateCampus_AdminHall_ARHU_Cafe_EventScript_Patron1::
+	msgbox EarnestStateCampus_AdminHall_ARHU_Cafe_Text_Patron1, MSGBOX_NPC
 	end
 
-EarnestStateCampus_AdminHall_ARHU_EventScript_StairGuard::
-	msgbox EarnestStateCampus_AdminHall_ARHU_Text_StairGuard, MSGBOX_NPC
+EarnestStateCampus_AdminHall_ARHU_Cafe_EventScript_Patron2::
+	msgbox EarnestStateCampus_AdminHall_ARHU_Cafe_Text_Patron2, MSGBOX_NPC
 	end
 
-EarnestStateCampus_AdminHall_ARHU_EventScript_Freshman::
-	msgbox EarnestStateCampus_AdminHall_ARHU_Text_Freshman, MSGBOX_NPC
+EarnestStateCampus_AdminHall_ARHU_Cafe_EventScript_Patron3::
+	msgbox EarnestStateCampus_AdminHall_ARHU_Cafe_Text_Patron3, MSGBOX_NPC
 	end
 
-EarnestStateCampus_AdminHall_ARHU_EventScript_TrophyCase::
-	msgbox EarnestStateCampus_AdminHall_ARHU_Text_TrophyCase, MSGBOX_SIGN
-	end
+EarnestStateCampus_AdminHall_ARHU_Cafe_Text_BaristaWelcome:
+	.string "Welcome to the STUDENT CENTER café!\n"
+	.string "What can I get you?$"
 
-EarnestStateCampus_AdminHall_ARHU_EventScript_Charter::
-	msgbox EarnestStateCampus_AdminHall_ARHU_Text_Charter, MSGBOX_SIGN
-	end
+EarnestStateCampus_AdminHall_ARHU_Cafe_Text_BaristaBye:
+	.string "Good luck on your exams!$"
 
-EarnestStateCampus_AdminHall_ARHU_Text_Receptionist:
-	.string "Welcome to EARNEST STATE's\n"
-	.string "administration building.\p"
-	.string "Admissions are open year-round to\n"
-	.string "Trainers of all ages.\p"
-	.string "For financial aid, please see the\n"
-	.string "BURSAR by the west wall.$"
+EarnestStateCampus_AdminHall_ARHU_Cafe_Text_Patron1:
+	.string "I've been nursing this LEMONADE for\n"
+	.string "three hours. It's called studying.$"
 
-EarnestStateCampus_AdminHall_ARHU_Text_BursarScholarship:
-	.string "BURSAR's OFFICE. Let me pull up\n"
-	.string "your account…\p"
-	.string "{PLAYER}… {PLAYER}… Ah, there you\n"
-	.string "are!\p"
-	.string "You aren't enrolled, but the Board\n"
-	.string "voted to award a Field Study\l"
-	.string "Scholarship to visiting Trainers!\p"
-	.string "It isn't money, exactly.\n"
-	.string "It's something that MAKES money.$"
+EarnestStateCampus_AdminHall_ARHU_Cafe_Text_Patron2:
+	.string "Best seat in the house. I can see\n"
+	.string "everybody who walks in.$"
 
-EarnestStateCampus_AdminHall_ARHU_Text_BursarExplainAmuletCoin:
-	.string "Have a POKéMON hold that AMULET\n"
-	.string "COIN, and you'll earn double the\l"
-	.string "prize money from battles.\p"
-	.string "Consider it an investment in your\n"
-	.string "education!$"
+EarnestStateCampus_AdminHall_ARHU_Cafe_Text_Patron3:
+	.string "My MOOMOO MILK, my notes, and zero\n"
+	.string "plans to leave. Perfect afternoon.$"
 
-EarnestStateCampus_AdminHall_ARHU_Text_BursarAfter:
-	.string "Tuition is due at the end of the\n"
-	.string "month… for students, anyway.\p"
-	.string "Lucky you!$"
-
-EarnestStateCampus_AdminHall_ARHU_Text_Dean:
-	.string "I'm the DEAN of EARNEST STATE.\p"
-	.string "Our motto is “Learn by battling,\n"
-	.string "battle by learning.”\p"
-	.string "Professors write about POKéMON,\n"
-	.string "but Trainers live beside them.\l"
-	.string "Both kinds of knowledge matter.\p"
-	.string "If you have time, sit in on\n"
-	.string "PROFESSOR ROWE's lecture.\p"
-	.string "The professor loves a pop quiz.$"
-
-EarnestStateCampus_AdminHall_ARHU_Text_StairGuard:
-	.string "The REGISTRAR's office upstairs is\n"
-	.string "closed for transcript season.\p"
-	.string "Try back next semester!$"
-
-EarnestStateCampus_AdminHall_ARHU_Text_Freshman:
-	.string "I'm in line to declare my major…\p"
-	.string "POKéMON Breeding? Battle Theory?\n"
-	.string "BERRY Agriculture?\p"
-	.string "They all sound amazing! How is\n"
-	.string "anyone supposed to choose?$"
-
-EarnestStateCampus_AdminHall_ARHU_Text_TrophyCase:
-	.string "A trophy case. The biggest cup\n"
-	.string "is engraved:\p"
-	.string "“EARNEST STATE VARSITY BATTLE TEAM\n"
-	.string "Collegiate Cup Champions”$"
-
-EarnestStateCampus_AdminHall_ARHU_Text_Charter:
-	.string "A framed charter, yellowed with age.\p"
-	.string "“EARNEST STATE UNIVERSITY is hereby\n"
-	.string "founded…\p"
-	.string "…for the study of POKéMON, and of\n"
-	.string "the people who love them.”$"
+EarnestStateCampus_AdminHall_ARHU_Cafe_Text_Cook:
+	.string "The kitchen's closed till the lunch\n"
+	.string "rush. Drinks are at the other end!$"
