@@ -3,7 +3,9 @@
 #include "berry.h"
 #include "easy_chat.h"
 #include "event_data.h"
+#include "event_object_movement.h"
 #include "field_name_box.h"
+#include "fieldmap.h"
 #include "item.h"
 #include "item_menu.h"
 #include "main.h"
@@ -54,7 +56,10 @@
 #define CONFESS_TRUST         50
 
 EWRAM_DATA u8 gCampusLifeText[1000] = {0};
+static EWRAM_DATA u8 sCampusLifeNarration[160] = {0};
 static EWRAM_DATA u16 sCampusWord = 0;
+static EWRAM_DATA u8 sLastEventTier = 0; // Tier CampusLife_CompleteEvent just finished, for CampusLife_EventAfterword
+static EWRAM_DATA u8 sStudentMapLoc = CAMPUS_LOC_NONE; // CAMPUS_LOC_* of the map the students were last set up on
 
 static const u16 sIdVars[CAMPUS_STUDENT_COUNT] = {VAR_CAMPUS_STUDENT_0_ID, VAR_CAMPUS_STUDENT_1_ID, VAR_CAMPUS_STUDENT_2_ID, VAR_CAMPUS_STUDENT_3_ID};
 static const u16 sBondVars[CAMPUS_STUDENT_COUNT] = {VAR_CAMPUS_STUDENT_0_BOND, VAR_CAMPUS_STUDENT_1_BOND, VAR_CAMPUS_STUDENT_2_BOND, VAR_CAMPUS_STUDENT_3_BOND};
@@ -64,6 +69,7 @@ static const u16 sTalkAFlags[CAMPUS_STUDENT_COUNT] = {FLAG_DAILY_CAMPUS_S0_TALK_
 static const u16 sTalkBFlags[CAMPUS_STUDENT_COUNT] = {FLAG_DAILY_CAMPUS_S0_TALK_B, FLAG_DAILY_CAMPUS_S1_TALK_B, FLAG_DAILY_CAMPUS_S2_TALK_B, FLAG_DAILY_CAMPUS_S3_TALK_B};
 static const u16 sGiftFlags[CAMPUS_STUDENT_COUNT] = {FLAG_DAILY_CAMPUS_S0_GIFT, FLAG_DAILY_CAMPUS_S1_GIFT, FLAG_DAILY_CAMPUS_S2_GIFT, FLAG_DAILY_CAMPUS_S3_GIFT};
 static const u16 sDateFlags[CAMPUS_STUDENT_COUNT] = {FLAG_DAILY_CAMPUS_S0_DATE, FLAG_DAILY_CAMPUS_S1_DATE, FLAG_DAILY_CAMPUS_S2_DATE, FLAG_DAILY_CAMPUS_S3_DATE};
+static const u16 sEventFlags[CAMPUS_STUDENT_COUNT] = {FLAG_DAILY_CAMPUS_S0_EVENT, FLAG_DAILY_CAMPUS_S1_EVENT, FLAG_DAILY_CAMPUS_S2_EVENT, FLAG_DAILY_CAMPUS_S3_EVENT};
 
 // ---------------------------------------------------------------------------
 // Fixed career identities
@@ -221,7 +227,7 @@ static const struct CampusPersonality sPersonalities[CAMPUS_PERSONALITY_COUNT] =
         .name = COMPOUND_STRING("VISIONARY"),
         .greeting = COMPOUND_STRING("Ten years from now, this whole\nregion's going to look different.\pI want to be part of that."),
         .giftHint = COMPOUND_STRING("STARDUST, STAR PIECES, MOON\nSTONES… Anything from the sky.\pIt reminds me how big the world is."),
-        .hangout = COMPOUND_STRING("You sit on the roof of the\nSCIENCE CENTER and talk about the\lfuture until the stars come out.\pThey have plans for everything.\nSome of them include you."),
+        .hangout = COMPOUND_STRING("You tour the SCIENCE CENTER's new\nlabs while they sketch out the\lfuture on every whiteboard.\pThey have plans for everything.\nSome of them include you."),
         .loves = sLoves_Visionary,
     },
     [CAMPUS_PERSONALITY_OBSERVER] =
@@ -245,7 +251,7 @@ static const struct CampusPersonality sPersonalities[CAMPUS_PERSONALITY_COUNT] =
         .name = COMPOUND_STRING("DREAMER"),
         .greeting = COMPOUND_STRING("Did you ever notice the clouds\nover the quad look like LAPRAS?"),
         .giftHint = COMPOUND_STRING("Pretty things I can make art with.\nSHOAL SHELLS, BLUE SHARDS…\pA SWEET HEART is basically a\nsculpture you can eat."),
-        .hangout = COMPOUND_STRING("You find a hill above WILLOW LAKE\nand watch the sunset paint the\lwater gold.\pThey sketch the view. You end up in\nthe corner of the drawing."),
+        .hangout = COMPOUND_STRING("You find a hill above WILLOW LAKE\nand watch the clouds drift by.\pThey sketch the view. You end up in\nthe corner of the drawing."),
         .loves = sLoves_Dreamer,
     },
     [CAMPUS_PERSONALITY_FREE_SPIRIT] =
@@ -269,7 +275,7 @@ static const struct CampusPersonality sPersonalities[CAMPUS_PERSONALITY_COUNT] =
         .name = COMPOUND_STRING("ORGANIZER"),
         .greeting = COMPOUND_STRING("I'm putting together a study group.\nYou're in. I already wrote you down."),
         .giftHint = COMPOUND_STRING("Useful supplies, honestly. SUPER\nPOTIONS, REPELS, GREAT BALLS…\pI hand them out to the whole floor."),
-        .hangout = COMPOUND_STRING("You help run a group trivia night\nat the student union.\pThey keep the whole room on\nschedule. Your team wins."),
+        .hangout = COMPOUND_STRING("You help them run a study session\nat the student union.\pThey keep the whole table on\nschedule. Everyone aces the quiz."),
         .loves = sLoves_Organizer,
     },
     [CAMPUS_PERSONALITY_SCHOLAR] =
@@ -285,7 +291,7 @@ static const struct CampusPersonality sPersonalities[CAMPUS_PERSONALITY_COUNT] =
         .name = COMPOUND_STRING("SHOWMAN"),
         .greeting = COMPOUND_STRING("{PLAYER}! Did you see me on the\ncampus radio? Everyone did!"),
         .giftHint = COMPOUND_STRING("Something with flair! A bright\nSCARF, a SHINY STONE…\pIf it sparkles on stage, I want it."),
-        .hangout = COMPOUND_STRING("You go to an open-mic night at the\nstudent union.\pThey drag you up on stage. The\ncrowd goes wild anyway."),
+        .hangout = COMPOUND_STRING("You watch them rehearse a skit on\nthe quad lawn.\pThey pull you into the scene. A\ncrowd gathers anyway."),
         .loves = sLoves_Showman,
     },
     [CAMPUS_PERSONALITY_STRATEGIST] =
@@ -293,7 +299,7 @@ static const struct CampusPersonality sPersonalities[CAMPUS_PERSONALITY_COUNT] =
         .name = COMPOUND_STRING("STRATEGIST"),
         .greeting = COMPOUND_STRING("I've planned out my whole week.\nYou were on it. Right about now."),
         .giftHint = COMPOUND_STRING("Planners and reference books are\nmy thing. In POKéMON terms?\pAn EVERSTONE or a DIRE HIT. Tools\nfor people who plan ahead."),
-        .hangout = COMPOUND_STRING("You play strategy board games in\nthe union lounge until closing.\pThey win most rounds. The one you\nwin, they talk about all night."),
+        .hangout = COMPOUND_STRING("You play strategy board games in\nthe union lounge all afternoon.\pThey win most rounds. The one you\nwin, they talk about all day."),
         .loves = sLoves_Strategist,
     },
     [CAMPUS_PERSONALITY_MAVERICK] =
@@ -309,7 +315,7 @@ static const struct CampusPersonality sPersonalities[CAMPUS_PERSONALITY_COUNT] =
         .name = COMPOUND_STRING("ENIGMA"),
         .greeting = COMPOUND_STRING("…You found me. Most people don't\nbother looking."),
         .giftHint = COMPOUND_STRING("Something uncommon. A DUSK STONE,\na SPELL TAG…\pThoughtful beats expensive."),
-        .hangout = COMPOUND_STRING("You talk late into the night in an\nempty lecture hall.\pThey tell you things they've never\ntold anyone. You can tell."),
+        .hangout = COMPOUND_STRING("You sit in an empty classroom while\nthe rest of campus is at lunch.\pThey tell you things they've never\ntold anyone. You can tell."),
         .loves = sLoves_Enigma,
     },
     [CAMPUS_PERSONALITY_INNOVATOR] =
@@ -320,6 +326,27 @@ static const struct CampusPersonality sPersonalities[CAMPUS_PERSONALITY_COUNT] =
         .hangout = COMPOUND_STRING("You try out every new gadget at\nthe tech fair in the MEDIA CENTER.\pThey take apart two of them.\nNobody notices. Probably."),
         .loves = sLoves_Innovator,
     },
+};
+
+// Hangouts in the evening or at night. The `hangout` text above is the daytime version.
+static const u8 *const sHangoutsNight[CAMPUS_PERSONALITY_COUNT] =
+{
+    [CAMPUS_PERSONALITY_TRADITIONALIST] = COMPOUND_STRING("You walk the old campus loop under\nthe lamps, past the quiet FOUNDERS'\lFOUNTAIN.\pThey know every bench by heart.\nTonight, they save one for you."),
+    [CAMPUS_PERSONALITY_CARETAKER]      = COMPOUND_STRING("You help settle the POKéMON at\nthe day park's overnight kennels.\pA little SKITTY dozes off in their\narms. Neither of you dares move."),
+    [CAMPUS_PERSONALITY_IDEALIST]       = COMPOUND_STRING("You fold flyers for tomorrow's food\ndrive in a corner of the union.\pThey hum while they work. Every\nflyer gets a little drawn heart."),
+    [CAMPUS_PERSONALITY_VISIONARY]      = COMPOUND_STRING("You sit on the roof of the\nSCIENCE CENTER and talk about the\lfuture until the stars come out.\pThey have plans for everything.\nSome of them include you."),
+    [CAMPUS_PERSONALITY_OBSERVER]       = COMPOUND_STRING("You lie on the quad lawn and watch\nfor HOOTHOOT in the dark trees.\pThey whisper a fact about each one.\nYou spot the last one first."),
+    [CAMPUS_PERSONALITY_ADVENTURER]     = COMPOUND_STRING("You sneak out to the trail north of\ncampus with one flashlight.\pEvery rustle makes them grab your\narm. They swear it's for your sake."),
+    [CAMPUS_PERSONALITY_DREAMER]        = COMPOUND_STRING("You find a hill above WILLOW LAKE\nand watch the moon rise.\pThey sketch the view by its light.\nYou end up in the corner of it."),
+    [CAMPUS_PERSONALITY_FREE_SPIRIT]    = COMPOUND_STRING("They grab your hand and drag you\nonto the last bus out of town.\pNeither of you knows where it goes.\nYou both make it back by dawn."),
+    [CAMPUS_PERSONALITY_PERFECTIONIST]  = COMPOUND_STRING("You share a desk in the LIBRARY's\nlate-night study room.\pThey correct your notes. Gently.\nThen they share their cocoa."),
+    [CAMPUS_PERSONALITY_ORGANIZER]      = COMPOUND_STRING("You help run a group trivia night\nat the student union.\pThey keep the whole room on\nschedule. Your team wins."),
+    [CAMPUS_PERSONALITY_SCHOLAR]        = COMPOUND_STRING("The CULTURAL MUSEUM is closed, so\nthey give you the tour from memory,\lright there on the front steps.\pThey don't miss a single placard."),
+    [CAMPUS_PERSONALITY_SHOWMAN]        = COMPOUND_STRING("You go to an open-mic night at the\nstudent union.\pThey drag you up on stage. The\ncrowd goes wild anyway."),
+    [CAMPUS_PERSONALITY_STRATEGIST]     = COMPOUND_STRING("You play strategy board games in\nthe union lounge until closing.\pThey win most rounds. The one you\nwin, they talk about all night."),
+    [CAMPUS_PERSONALITY_MAVERICK]       = COMPOUND_STRING("They talk you into the weirdest\nthing at the late-night food cart.\pIt's terrible. You both laugh until\nthe cart closes."),
+    [CAMPUS_PERSONALITY_ENIGMA]         = COMPOUND_STRING("You talk late into the night in an\nempty lecture hall.\pThey tell you things they've never\ntold anyone. You can tell."),
+    [CAMPUS_PERSONALITY_INNOVATOR]      = COMPOUND_STRING("You stay late in the MEDIA CENTER\nwhile they fix a broken radio.\pIt picks up a station three regions\naway. They high-five you."),
 };
 
 static const u16 sCareerLikes[CAMPUS_STUDENT_COUNT][5] =
@@ -337,6 +364,23 @@ static const u16 sReturnGifts[CAMPUS_STUDENT_COUNT][4] =
     [CAMPUS_STUDENT_JOURNALIST] = {ITEM_FRESH_WATER, ITEM_SODA_POP, ITEM_LEMONADE, ITEM_PP_UP},
     [CAMPUS_STUDENT_NURSE]      = {ITEM_POTION, ITEM_SUPER_POTION, ITEM_HYPER_POTION, ITEM_REVIVE},
     [CAMPUS_STUDENT_BATTLER]    = {ITEM_X_ATTACK, ITEM_X_SPEED, ITEM_PROTEIN, ITEM_HP_UP},
+};
+
+// What each student gives back for a gift they didn't like: a common item their track keeps plenty of.
+static const u16 sDislikedReturnGifts[CAMPUS_STUDENT_COUNT] =
+{
+    [CAMPUS_STUDENT_RESEARCHER] = ITEM_POKE_BALL,
+    [CAMPUS_STUDENT_JOURNALIST] = ITEM_FRESH_WATER,
+    [CAMPUS_STUDENT_NURSE]      = ITEM_POTION,
+    [CAMPUS_STUDENT_BATTLER]    = ITEM_ORAN_BERRY,
+};
+
+static const u8 *const sDislikedReturnLines[CAMPUS_STUDENT_COUNT] =
+{
+    [CAMPUS_STUDENT_RESEARCHER] = COMPOUND_STRING("\pUm… here, take this. The lab\norders them by the crate."),
+    [CAMPUS_STUDENT_JOURNALIST] = COMPOUND_STRING("\pHere… the newsroom fridge is full\nof these anyway."),
+    [CAMPUS_STUDENT_NURSE]      = COMPOUND_STRING("\pUm, here. There's a whole closet of\nthese at the HEALTH CENTER."),
+    [CAMPUS_STUDENT_BATTLER]    = COMPOUND_STRING("\pHere. COACH BRIGGS hands these\nout after every practice."),
 };
 
 // ---------------------------------------------------------------------------
@@ -411,8 +455,8 @@ static const u8 *const sRecognize[CAMPUS_AXIS_COUNT][2] =
     },
     [CAMPUS_AXIS_IMAGINATION] =
     {
-        COMPOUND_STRING("You always pick the logical answer.\nIt's kind of your thing."),
-        COMPOUND_STRING("You always come up with the most\ncreative answers. Every time."),
+        COMPOUND_STRING("You always think things through.\nIt's kind of your thing."),
+        COMPOUND_STRING("You always come up with the most\ncreative ideas. Every time."),
     },
     [CAMPUS_AXIS_SPONTANEITY] =
     {
@@ -488,27 +532,28 @@ static const u8 sText_FeelingsLowTrust[] = _("\pI don't open up to people easily
 static const u8 sText_FeelingsNeedEvent[] = _("\pFeels like we're overdue for a\nreal heart-to-heart.");
 static const u8 sText_FeelingsCrush[] = _("\p…Why are you looking at me like\nthat? You're making me nervous.");
 
-// Status changes
+// Status changes. Narration: shown in its own box, without the student's name box (see AppendNarration).
 static const u8 *const sStatusUp[4] =
 {
     NULL,
-    COMPOUND_STRING("\p{STR_VAR_1} now thinks of you as a\nFRIEND!"),
-    COMPOUND_STRING("\p{STR_VAR_1} now thinks of you as a\nCLOSE FRIEND!"),
-    COMPOUND_STRING("\p{STR_VAR_1} and {PLAYER} are now\nmore than friends!"),
+    COMPOUND_STRING("{STR_VAR_1} now thinks of you as a\nFRIEND!"),
+    COMPOUND_STRING("{STR_VAR_1} now thinks of you as a\nCLOSE FRIEND!"),
+    COMPOUND_STRING("{STR_VAR_1} and {PLAYER} are now\nmore than friends!"),
 };
 
 // Special events
-static const u8 sText_EventBond[] = _("\pSomething between you and\n{STR_VAR_1} just changed.");
+static const u8 sText_EventBond[] = _("Something between you and\n{STR_VAR_1} just changed.");
 static const u8 sText_EventAgree[] = _("You really get me, {PLAYER}.\nThank you.");
 static const u8 sText_EventDisagree[] = _("I didn't expect that answer…\nbut I'm glad you were honest.");
 
 // Class discussions [competitive][outgoing]
 static const u8 *const sClassComments[2][2] =
 {
-    {COMPOUND_STRING("{STR_VAR_1} slides a notebook over.\p“I took extra notes on {STR_VAR_2}.\nYou can borrow them if you want.”"),
-     COMPOUND_STRING("{STR_VAR_1} waves you over.\p“That lecture on {STR_VAR_2} was a\nlot. Want to form a study group?”")},
-    {COMPOUND_STRING("{STR_VAR_1} closes their notebook.\p“{STR_VAR_2}? I already knew most of\nthat. Did you?”"),
-     COMPOUND_STRING("{STR_VAR_1} jumps out of their seat.\p“I'm using {STR_VAR_2} on the next\nTRAINER I see. Bet I master it first!”")},
+    // Class names run up to 19 characters ("WEATHER AND TERRAIN"), so {STR_VAR_2} gets a short line.
+    {COMPOUND_STRING("{STR_VAR_1} slides a notebook over.\p“I took extra notes on\n{STR_VAR_2}.\pYou can borrow them if you want.”"),
+     COMPOUND_STRING("{STR_VAR_1} stretches in their seat.\p“{STR_VAR_2} was a lot.\nWant to form a study group?”")},
+    {COMPOUND_STRING("{STR_VAR_1} closes their notebook.\p“{STR_VAR_2}?\nI knew most of that. Did you?”"),
+     COMPOUND_STRING("{STR_VAR_1} jumps out of their seat.\p“I'm trying {STR_VAR_2}\nout on the next TRAINER. Race you!”")},
 };
 
 static const u8 *const sClassNames[EARNEST_CLASS_COUNT] =
@@ -688,6 +733,15 @@ static void AppendParagraph(const u8 *text)
     StringAppend(gCampusLifeText, text);
 }
 
+// Narration (status changes, event bonds) is kept apart from the student's lines so the script can show it
+// in a box of its own, without their name box. CampusLife_TakeNarration hands it to the script.
+static void AppendNarration(const u8 *text)
+{
+    if (sCampusLifeNarration[0] != EOS)
+        StringAppend(sCampusLifeNarration, COMPOUND_STRING("\p"));
+    StringAppend(sCampusLifeNarration, text);
+}
+
 // Raises status when the thresholds are met and appends the announcement.
 static void UpdateStatus(u8 s)
 {
@@ -703,7 +757,7 @@ static void UpdateStatus(u8 s)
     if (newStatus != status)
     {
         SetHeart(s, GetRomance(s), newStatus, GetEvents(s));
-        StringAppend(gCampusLifeText, sStatusUp[newStatus]);
+        AppendNarration(sStatusUp[newStatus]);
     }
 }
 
@@ -720,6 +774,46 @@ static u8 GetReadyEventTier(u8 s)
     if (GetStatus(s) < (tier == 0 ? CAMPUS_STATUS_FRIEND : CAMPUS_STATUS_CLOSE_FRIEND))
         return 0;
     return tier + 1;
+}
+
+// When of day each special event can play. Events only play at the student's track building.
+#define EVENT_TIME_ANY      0
+#define EVENT_TIME_DAYLIGHT 1 // morning or day
+#define EVENT_TIME_DARK     2 // evening or night
+
+static const u8 sEventTimes[CAMPUS_STUDENT_COUNT][4] =
+{
+    [CAMPUS_STUDENT_RESEARCHER] = {EVENT_TIME_DAYLIGHT, EVENT_TIME_ANY, EVENT_TIME_ANY, EVENT_TIME_ANY}, // 1: WINGULL over the garden
+    [CAMPUS_STUDENT_JOURNALIST] = {EVENT_TIME_ANY, EVENT_TIME_ANY, EVENT_TIME_ANY, EVENT_TIME_ANY},
+    [CAMPUS_STUDENT_NURSE]      = {EVENT_TIME_DARK, EVENT_TIME_ANY, EVENT_TIME_ANY, EVENT_TIME_ANY},     // 1: alone on the night shift
+    [CAMPUS_STUDENT_BATTLER]    = {EVENT_TIME_ANY, EVENT_TIME_ANY, EVENT_TIME_ANY, EVENT_TIME_ANY},
+};
+
+static bool8 IsDark(void)
+{
+    enum TimeOfDay time = GetTimeOfDay();
+    return time == TIME_EVENING || time == TIME_NIGHT;
+}
+
+static bool8 IsEventTimeNow(u8 s, u8 tier)
+{
+    switch (sEventTimes[s][tier - 1])
+    {
+    case EVENT_TIME_DAYLIGHT:
+        return !IsDark();
+    case EVENT_TIME_DARK:
+        return IsDark();
+    default:
+        return TRUE;
+    }
+}
+
+// Ready tier that hasn't been held back by today's event (one special event per student per day), or 0.
+static u8 GetTodaysEventTier(u8 s)
+{
+    if (FlagGet(sEventFlags[s]))
+        return 0;
+    return GetReadyEventTier(s);
 }
 
 static bool8 IsCampusTourDone(void)
@@ -759,21 +853,62 @@ static void InitCampusLife(void)
     VarSet(VAR_CAMPUS_STATE, VarGet(VAR_CAMPUS_STATE) | STATE_SETUP_DONE);
 }
 
-// Where a student hangs out right now.
+// A roll that stays the same all day for one student, so nobody flickers between buildings while the
+// player walks in and out. `salt` gives independent rolls for different parts of the day. Call after
+// GetTimeOfDay(), which refreshes gLocalTime.
+static u32 DailyRoll(u8 s, u8 salt)
+{
+    u32 x = ((u32)gLocalTime.days + 1) * 2654435761u;
+
+    x ^= (u32)(s * 4 + salt + 1) * 40503u;
+    x ^= x >> 16;
+    x *= 0x7FEB352D;
+    x ^= x >> 15;
+    return x;
+}
+
+// Chance out of 256 that a student drops by the student center on a given day / evening.
+#define UNION_BREAK_HOURS           3
+#define UNION_DAY_CHANCE_OUTGOING   128 // 50%
+#define UNION_DAY_CHANCE_RESERVED   64  // 25%
+#define UNION_EVENING_CHANCE_SOCIAL 128 // 50%, outgoing or spontaneous
+#define UNION_EVENING_CHANCE_HOMEBODY 51 // 20%
+
+// Some days a student takes a few hours' break at the student center; the hours are rolled too.
+static bool8 IsOnUnionBreak(u8 s, bool8 outgoing)
+{
+    u32 roll = DailyRoll(s, 0);
+    u8 start;
+
+    if ((roll & 0xFF) >= (outgoing ? UNION_DAY_CHANCE_OUTGOING : UNION_DAY_CHANCE_RESERVED))
+        return FALSE;
+    start = DAY_HOUR_BEGIN + (roll >> 8) % (DAY_HOUR_END - DAY_HOUR_BEGIN - UNION_BREAK_HOURS + 1);
+    return gLocalTime.hours >= start && gLocalTime.hours < start + UNION_BREAK_HOURS;
+}
+
+// Where a student is right now: their track building through the morning and day, home in the dorm at
+// night. Some days they take a break at the student center, and some evenings they stay out there.
 static u8 GetStudentLocation(u8 s)
 {
     u8 personality = GetPersonality(s);
     bool8 outgoing = personality & 1;
     bool8 spontaneous = (personality >> 2) & 1;
+    u8 tier = GetTodaysEventTier(s);
+
+    // Picks up a shift for an event that needs them at their building after dark (the Nurse's night shift).
+    if (tier != 0 && sEventTimes[s][tier - 1] == EVENT_TIME_DARK && IsDark())
+        return CAMPUS_LOC_CAREER;
 
     switch (GetTimeOfDay())
     {
     case TIME_MORNING:
         return CAMPUS_LOC_CAREER;
     case TIME_DAY:
-        return outgoing ? CAMPUS_LOC_UNION : CAMPUS_LOC_CAREER;
+        return IsOnUnionBreak(s, outgoing) ? CAMPUS_LOC_UNION : CAMPUS_LOC_CAREER;
     case TIME_EVENING:
-        return (outgoing || spontaneous) ? CAMPUS_LOC_UNION : CAMPUS_LOC_DORM;
+        if ((DailyRoll(s, 1) & 0xFF) < ((outgoing || spontaneous) ? UNION_EVENING_CHANCE_SOCIAL : UNION_EVENING_CHANCE_HOMEBODY))
+            return CAMPUS_LOC_UNION;
+        return CAMPUS_LOC_DORM;
     default:
         return CAMPUS_LOC_DORM;
     }
@@ -797,6 +932,7 @@ void CampusLife_SetupMapStudents(void)
     u8 loc = gSpecialVar_0x8004;
 
     InitCampusLife();
+    sStudentMapLoc = loc;
     for (s = 0; s < CAMPUS_STUDENT_COUNT; s++)
     {
         bool8 present = IsCampusTourDone() && loc != CAMPUS_LOC_NONE && GetStudentLocation(s) == loc;
@@ -877,19 +1013,123 @@ void CampusLife_IntroLine(void)
     AppendParagraph(sPersonalities[GetPersonality(s)].greeting);
 }
 
-// VAR_RESULT = special event tier ready to play (0 = none). Composes the greeting otherwise.
+// What they're up to where the player finds them, said on the first chat of the day.
+#define CAMPUS_LOC_CLASS 0xFF // Internal: seated in the lecture hall after a class
+
+static const u8 *const sLocationLines[CAMPUS_STUDENT_COUNT][4] =
+{
+    [CAMPUS_STUDENT_RESEARCHER] =
+    {
+        COMPOUND_STRING("I've been staring at the same\nsample since breakfast. Save me."),
+        COMPOUND_STRING("I'm on a break. My cultures need a\nfew hours to settle anyway."),
+        COMPOUND_STRING("Ignore the stacks of papers.\nThose are notes. Mostly."),
+        COMPOUND_STRING("ROWE talks fast. I got maybe half\nof that down."),
+    },
+    [CAMPUS_STUDENT_JOURNALIST] =
+    {
+        COMPOUND_STRING("Deadline's tonight. I can spare a\nminute, though. Maybe two."),
+        COMPOUND_STRING("Best gossip on campus happens right\nhere. Strictly for research."),
+        COMPOUND_STRING("Pardon the newspapers everywhere.\nI'm archiving. Sort of."),
+        COMPOUND_STRING("I took notes on the lecture AND on\nthe people asleep in it."),
+    },
+    [CAMPUS_STUDENT_NURSE] =
+    {
+        COMPOUND_STRING("It's quiet on the ward right now.\nKnock on wood."),
+        COMPOUND_STRING("My shift's on break. The café's\ncocoa is my one weakness."),
+        COMPOUND_STRING("Sorry, I'm still in my scrubs.\nLong day."),
+        COMPOUND_STRING("I could listen to ROWE all day.\nI might need to, for the exam."),
+    },
+    [CAMPUS_STUDENT_BATTLER] =
+    {
+        COMPOUND_STRING("Just finished drills. My arms\nfeel like jelly."),
+        COMPOUND_STRING("Rest day. COACH BRIGGS's orders.\nI hate rest days."),
+        COMPOUND_STRING("I was just icing my shoulder.\nCome in, it's fine."),
+        COMPOUND_STRING("Sitting still that long is harder\nthan any practice."),
+    },
+};
+
+static const u8 *GetLocationLine(u8 s)
+{
+    switch (sStudentMapLoc)
+    {
+    case CAMPUS_LOC_CAREER:
+        return sLocationLines[s][0];
+    case CAMPUS_LOC_UNION:
+        return sLocationLines[s][1];
+    case CAMPUS_LOC_DORM:
+        return sLocationLines[s][2];
+    case CAMPUS_LOC_CLASS:
+        return sLocationLines[s][3];
+    default:
+        return NULL;
+    }
+}
+
+// Said when a special event is ready but the player found them somewhere else (or at the wrong hour).
+static const u8 *const sEventHints[CAMPUS_STUDENT_COUNT] =
+{
+    [CAMPUS_STUDENT_RESEARCHER] = COMPOUND_STRING("Come by the SCIENCE CENTER when\nyou get a chance. I want to show\lyou something."),
+    [CAMPUS_STUDENT_JOURNALIST] = COMPOUND_STRING("Swing by the MEDIA CENTER later?\nI need your take on something."),
+    [CAMPUS_STUDENT_NURSE]      = COMPOUND_STRING("Come find me at the HEALTH CENTER\nlater. I could use a hand."),
+    [CAMPUS_STUDENT_BATTLER]    = COMPOUND_STRING("Meet me at the GYMNASIUM later.\nThere's something on my mind."),
+};
+
+// Hints for events that only play at certain hours (see sEventTimes).
+static const u8 sText_ResearcherDaylightHint[] = _("Come by the SCIENCE CENTER in the\ndaytime. There's something outside\lI want you to see.");
+static const u8 sText_NurseNightHint[] = _("Come find me at the HEALTH CENTER\ntonight. I'm the only one on shift,\land I could use a hand.");
+
+static const u8 *GetEventHint(u8 s, u8 tier)
+{
+    switch (sEventTimes[s][tier - 1])
+    {
+    case EVENT_TIME_DAYLIGHT:
+        return sText_ResearcherDaylightHint;
+    case EVENT_TIME_DARK:
+        return sText_NurseNightHint;
+    default:
+        return sEventHints[s];
+    }
+}
+
+// VAR_RESULT = special event tier to play now (0 = none). Composes the greeting otherwise.
+// Events play only at the student's track building, at the right time of day, once per day.
 void CampusLife_Greet(void)
 {
     u8 s = gSpecialVar_0x8004;
+    u8 tier = GetTodaysEventTier(s);
+    const u8 *where;
 
     BufferStudentName(s);
     gCampusLifeText[0] = EOS;
-    gSpecialVar_Result = GetReadyEventTier(s);
-    if (gSpecialVar_Result != 0)
+    sCampusLifeNarration[0] = EOS;
+    gSpecialVar_Result = 0;
+    if (tier != 0 && sStudentMapLoc == CAMPUS_LOC_CAREER && IsEventTimeNow(s, tier))
+    {
+        gSpecialVar_Result = tier;
         return;
+    }
     AppendParagraph(sStatusGreetings[GetStatus(s)]);
     if (GetTalkCount(s) == 0)
+    {
+        where = GetLocationLine(s);
+        if (where != NULL)
+            AppendParagraph(where);
         AppendParagraph(sPersonalities[GetPersonality(s)].greeting);
+    }
+    if (tier != 0)
+        AppendParagraph(GetEventHint(s, tier));
+}
+
+// Moves any pending narration (status changes, event bonds) into gStringVar4 for `msgbox gStringVar4` and
+// drops the name box so it reads as narration. VAR_RESULT = TRUE if there was any.
+void CampusLife_TakeNarration(void)
+{
+    gSpecialVar_Result = (sCampusLifeNarration[0] != EOS);
+    if (!gSpecialVar_Result)
+        return;
+    StringCopy(gStringVar4, sCampusLifeNarration);
+    sCampusLifeNarration[0] = EOS;
+    gSpeakerName = NULL;
 }
 
 // VAR_RESULT: 0 = none, 1 = "Hang out" (close friends), 2 = "Date" (romance unlocked)
@@ -1139,10 +1379,11 @@ void CampusLife_ReceiveGift(void)
         AddRomance(s, level - 1);
     UpdateStatus(s);
 
-    giveBack = sReturnGifts[s][GetStatus(s)];
+    // A gift they didn't like gets something ordinary from their track back, a bit awkwardly.
+    giveBack = (level == 0) ? sDislikedReturnGifts[s] : sReturnGifts[s][GetStatus(s)];
     if (CheckBagHasSpace(giveBack, 1))
     {
-        StringAppend(gCampusLifeText, sText_GiftReturn);
+        StringAppend(gCampusLifeText, (level == 0) ? sDislikedReturnLines[s] : sText_GiftReturn);
         gSpecialVar_Result = giveBack;
     }
 }
@@ -1173,7 +1414,10 @@ void CampusLife_HangoutScene(void)
     BufferStudentName(s);
     gCampusLifeText[0] = EOS;
     FlagSet(sDateFlags[s]);
-    AppendParagraph(sPersonalities[GetPersonality(s)].hangout);
+    if (IsDark())
+        AppendParagraph(sHangoutsNight[GetPersonality(s)]);
+    else
+        AppendParagraph(sPersonalities[GetPersonality(s)].hangout);
 }
 
 // VAR_0x8005 = tone of the player's choice during the hangout.
@@ -1199,7 +1443,7 @@ void CampusLife_HangoutChoice(void)
         {
             StringAppend(gCampusLifeText, sText_Confession);
             SetHeart(s, GetRomance(s), CAMPUS_STATUS_ROMANTIC, GetEvents(s));
-            StringAppend(gCampusLifeText, sStatusUp[CAMPUS_STATUS_ROMANTIC]);
+            AppendNarration(sStatusUp[CAMPUS_STATUS_ROMANTIC]);
             return;
         }
     }
@@ -1238,17 +1482,41 @@ void CampusLife_CompleteEvent(void)
 
     BufferStudentName(s);
     gCampusLifeText[0] = EOS;
+    sLastEventTier = tier;
     if (tier == 0)
         return;
+    FlagSet(sEventFlags[s]);
     if (tone != CAMPUS_TONE_NONE)
         NudgePlayerStyle(tone);
+    // Their reaction to your answer comes first; the script shows their closing line after it.
     AppendParagraph(agree ? sText_EventAgree : sText_EventDisagree);
-    StringAppend(gCampusLifeText, sText_EventBond);
+    AppendNarration(sText_EventBond);
     SetHeart(s, GetRomance(s), GetStatus(s), GetEvents(s) | (1 << (tier - 1)));
     AddBond(s, agree ? 15 : 10, agree ? 15 : 10);
     if (GetStatus(s) >= CAMPUS_STATUS_FRIEND)
         AddRomance(s, 8);
     UpdateStatus(s);
+}
+
+// Extra words at the end of a final (tier 4) event when you're together. Composed after the closing line.
+static const u8 *const sFinalEventRomance[CAMPUS_STUDENT_COUNT] =
+{
+    [CAMPUS_STUDENT_RESEARCHER] = COMPOUND_STRING("…And after we graduate? Wherever\nthe fieldwork takes me, I want you\lthere too."),
+    [CAMPUS_STUDENT_JOURNALIST] = COMPOUND_STRING("Off the record? You're the best\nstory I ever stumbled into.\pI'm not letting it end at\ngraduation."),
+    [CAMPUS_STUDENT_NURSE]      = COMPOUND_STRING("And {PLAYER}? Placement or not,\nyou're stuck with me. Okay?"),
+    [CAMPUS_STUDENT_BATTLER]    = COMPOUND_STRING("Win or lose, I want you to be the\nfirst person I see after. Every\ltime. Got it?"),
+};
+
+// After CampusLife_CompleteEvent. VAR_RESULT = TRUE if the student has more to say (the romance line).
+void CampusLife_EventAfterword(void)
+{
+    u8 s = gSpecialVar_0x8004;
+
+    gCampusLifeText[0] = EOS;
+    gSpecialVar_Result = (sLastEventTier == 4 && GetStatus(s) == CAMPUS_STATUS_ROMANTIC);
+    if (gSpecialVar_Result)
+        AppendParagraph(sFinalEventRomance[s]);
+    sLastEventTier = 0;
 }
 
 // VAR_0x8004 = class just finished. VAR_RESULT = TRUE if a student comes over; stores them in VAR_0x8007.
@@ -1259,6 +1527,7 @@ void CampusLife_ClassDiscussion(void)
     u8 personality;
 
     gSpecialVar_Result = FALSE;
+    sCampusLifeNarration[0] = EOS;
     if (!IsCampusTourDone())
         return;
     InitCampusLife();
@@ -1279,6 +1548,54 @@ void CampusLife_PeekClassDiscussion(void)
         gSpecialVar_Result = CAMPUS_STUDENT_COUNT;
     else
         gSpecialVar_Result = (VarGet(VAR_CAMPUS_STATE) >> STATE_DISCUSS_SHIFT) & 3;
+}
+
+// Lecture hall back row (y = 10). The student who talks to the player after class takes the far-left
+// seat; the other three fill the remaining seats, clear of the player's path down column 2.
+#define CLASS_ROW_Y         10
+#define CLASS_TALKER_SEAT_X 1
+static const u8 sClassSeatsX[CAMPUS_STUDENT_COUNT - 1] = {3, 8, 10};
+
+// All four students attend every lecture once the tour is done.
+// VAR_0x8005 = local id of student 0's lecture hall object (students 1-3 follow in order).
+// Moves each object to its seat and clears its hide flag; the script then calls addobject.
+void CampusLife_SeatClassmates(void)
+{
+    u8 s, talker;
+    u16 baseLocalId = gSpecialVar_0x8005;
+
+    if (!IsCampusTourDone())
+        return;
+    talker = (VarGet(VAR_CAMPUS_STATE) >> STATE_DISCUSS_SHIFT) & 3;
+    for (s = 0; s < CAMPUS_STUDENT_COUNT; s++)
+    {
+        u8 x = (s == talker) ? CLASS_TALKER_SEAT_X : sClassSeatsX[s - (s > talker)];
+        SetObjEventTemplateCoords(baseLocalId + s, x, CLASS_ROW_Y);
+        FlagClear(FLAG_TEMP_1C + s);
+    }
+    sStudentMapLoc = CAMPUS_LOC_CLASS;
+}
+
+// VAR_0x8005 = local id of student 0's lecture hall object, VAR_0x8008 = column to look toward.
+// Each seated student turns east or west to face that column.
+void CampusLife_ClassmatesLookToward(void)
+{
+    u8 s, objectEventId;
+    u16 baseLocalId = gSpecialVar_0x8005;
+    s16 targetX = gSpecialVar_0x8008;
+
+    for (s = 0; s < CAMPUS_STUDENT_COUNT; s++)
+    {
+        s16 x;
+        if (TryGetObjectEventIdByLocalIdAndMap(baseLocalId + s, gSaveBlock1Ptr->location.mapNum,
+                                               gSaveBlock1Ptr->location.mapGroup, &objectEventId))
+            continue;
+        x = gObjectEvents[objectEventId].currentCoords.x - MAP_OFFSET;
+        if (x < targetX)
+            ObjectEventTurn(&gObjectEvents[objectEventId], DIR_EAST);
+        else if (x > targetX)
+            ObjectEventTurn(&gObjectEvents[objectEventId], DIR_WEST);
+    }
 }
 
 // VAR_0x8005 = tone of the player's reply. The student is in VAR_0x8007.

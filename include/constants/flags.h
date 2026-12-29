@@ -1561,10 +1561,10 @@
 #define FLAG_DAILY_CAMPUS_S3_TALK_B                 (DAILY_FLAGS_START + 0x22) // Campus student 3 talk count bit 1 today
 #define FLAG_DAILY_CAMPUS_S3_GIFT                   (DAILY_FLAGS_START + 0x23) // Campus student 3 received a gift today
 #define FLAG_DAILY_CAMPUS_S3_DATE                   (DAILY_FLAGS_START + 0x24) // Campus student 3 went on a date today
-#define FLAG_UNUSED_0x945                           (DAILY_FLAGS_START + 0x25) // Unused Flag
-#define FLAG_UNUSED_0x946                           (DAILY_FLAGS_START + 0x26) // Unused Flag
-#define FLAG_UNUSED_0x947                           (DAILY_FLAGS_START + 0x27) // Unused Flag
-#define FLAG_UNUSED_0x948                           (DAILY_FLAGS_START + 0x28) // Unused Flag
+#define FLAG_DAILY_CAMPUS_S0_EVENT                  (DAILY_FLAGS_START + 0x25) // Campus student 0 had a special event today
+#define FLAG_DAILY_CAMPUS_S1_EVENT                  (DAILY_FLAGS_START + 0x26) // Campus student 1 had a special event today
+#define FLAG_DAILY_CAMPUS_S2_EVENT                  (DAILY_FLAGS_START + 0x27) // Campus student 2 had a special event today
+#define FLAG_DAILY_CAMPUS_S3_EVENT                  (DAILY_FLAGS_START + 0x28) // Campus student 3 had a special event today
 #define FLAG_UNUSED_0x949                           (DAILY_FLAGS_START + 0x29) // Unused Flag
 #define FLAG_UNUSED_0x94A                           (DAILY_FLAGS_START + 0x2A) // Unused Flag
 #define FLAG_UNUSED_0x94B                           (DAILY_FLAGS_START + 0x2B) // Unused Flag

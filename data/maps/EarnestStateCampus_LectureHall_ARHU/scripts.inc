@@ -4,8 +4,8 @@ EarnestStateCampus_LectureHall_ARHU_MapScripts::
 
 @ Lectures: the player is walked to the front seat (3,6), the room dims while the class fills in
 @ (FLAG_TEMP_12..15), and PROFESSOR ROWE lectures from the aisle (7,7) with everyone turned toward him.
-@ Afterwards the player is walked to the back row, where the Campus Life student who wants to talk
-@ sits at (1,10) (FLAG_TEMP_1C..1F, one per student).
+@ All four Campus Life students sit in the back row (FLAG_TEMP_1C..1F, one per student). Afterwards the
+@ player is walked to (2,10), beside the student who wants to talk at (1,10).
 EarnestStateCampus_LectureHall_ARHU_OnTransition:
 	setvar VAR_0x8004, CAMPUS_LOC_NONE
 	special CampusLife_SetupMapStudents
@@ -33,10 +33,7 @@ EarnestStateCampus_LectureHall_ARHU_EventScript_ClassStart::
 	removeobject LOCALID_ESU_LECTURE_CAMPUS_2
 	removeobject LOCALID_ESU_LECTURE_CAMPUS_3
 	special CampusLife_PeekClassDiscussion
-	call_if_eq VAR_RESULT, 0, EarnestStateCampus_LectureHall_ARHU_EventScript_SeatCampus0
-	call_if_eq VAR_RESULT, 1, EarnestStateCampus_LectureHall_ARHU_EventScript_SeatCampus1
-	call_if_eq VAR_RESULT, 2, EarnestStateCampus_LectureHall_ARHU_EventScript_SeatCampus2
-	call_if_eq VAR_RESULT, 3, EarnestStateCampus_LectureHall_ARHU_EventScript_SeatCampus3
+	call_if_ne VAR_RESULT, CAMPUS_STUDENT_COUNT, EarnestStateCampus_LectureHall_ARHU_EventScript_SeatCampusStudents
 	playse SE_DING_DONG
 	waitse
 	delay 30
@@ -57,24 +54,21 @@ EarnestStateCampus_LectureHall_ARHU_EventScript_WalkToSeatFromRight::
 	waitmovement 0
 	return
 
-EarnestStateCampus_LectureHall_ARHU_EventScript_SeatCampus0::
-	clearflag FLAG_TEMP_1C
+@ All four Campus Life students attend. The one who talks after class sits at (1,10); the others take
+@ (3,10), (8,10) and (10,10). CampusLife_SeatClassmates moves the objects and clears their flags.
+EarnestStateCampus_LectureHall_ARHU_EventScript_SeatCampusStudents::
+	setvar VAR_0x8005, LOCALID_ESU_LECTURE_CAMPUS_0
+	special CampusLife_SeatClassmates
 	addobject LOCALID_ESU_LECTURE_CAMPUS_0
-	return
-
-EarnestStateCampus_LectureHall_ARHU_EventScript_SeatCampus1::
-	clearflag FLAG_TEMP_1D
 	addobject LOCALID_ESU_LECTURE_CAMPUS_1
-	return
-
-EarnestStateCampus_LectureHall_ARHU_EventScript_SeatCampus2::
-	clearflag FLAG_TEMP_1E
 	addobject LOCALID_ESU_LECTURE_CAMPUS_2
+	addobject LOCALID_ESU_LECTURE_CAMPUS_3
 	return
 
-EarnestStateCampus_LectureHall_ARHU_EventScript_SeatCampus3::
-	clearflag FLAG_TEMP_1F
-	addobject LOCALID_ESU_LECTURE_CAMPUS_3
+@ VAR_0x8008 = column the seated Campus Life students turn to look at.
+EarnestStateCampus_LectureHall_ARHU_EventScript_CampusStudentsLookToward::
+	setvar VAR_0x8005, LOCALID_ESU_LECTURE_CAMPUS_0
+	special CampusLife_ClassmatesLookToward
 	return
 
 @ The professor walks down the aisle to (7,7); the whole room turns to follow him.
@@ -88,10 +82,8 @@ EarnestStateCampus_LectureHall_ARHU_EventScript_EveryoneWatchProfessor::
 	turnobject LOCALID_ESU_LECTURE_STAB, DIR_WEST
 	turnobject LOCALID_ESU_LECTURE_LINK_CABLE, DIR_WEST
 	turnobject LOCALID_ESU_LECTURE_QUINN, DIR_WEST
-	turnobject LOCALID_ESU_LECTURE_CAMPUS_0, DIR_EAST
-	turnobject LOCALID_ESU_LECTURE_CAMPUS_1, DIR_EAST
-	turnobject LOCALID_ESU_LECTURE_CAMPUS_2, DIR_EAST
-	turnobject LOCALID_ESU_LECTURE_CAMPUS_3, DIR_EAST
+	setvar VAR_0x8008, 7
+	call EarnestStateCampus_LectureHall_ARHU_EventScript_CampusStudentsLookToward
 	return
 
 EarnestStateCampus_LectureHall_ARHU_EventScript_ClassOver::
@@ -106,6 +98,10 @@ EarnestStateCampus_LectureHall_ARHU_EventScript_ClassOver::
 	turnobject LOCALID_ESU_LECTURE_STAB, DIR_NORTH
 	turnobject LOCALID_ESU_LECTURE_LINK_CABLE, DIR_EAST
 	turnobject LOCALID_ESU_LECTURE_QUINN, DIR_WEST
+	turnobject LOCALID_ESU_LECTURE_CAMPUS_0, DIR_NORTH
+	turnobject LOCALID_ESU_LECTURE_CAMPUS_1, DIR_NORTH
+	turnobject LOCALID_ESU_LECTURE_CAMPUS_2, DIR_NORTH
+	turnobject LOCALID_ESU_LECTURE_CAMPUS_3, DIR_NORTH
 	msgbox EarnestStateCampus_LectureHall_ARHU_Text_ClassDismissed, MSGBOX_DEFAULT
 	closemessage
 	return
@@ -122,10 +118,8 @@ EarnestStateCampus_LectureHall_ARHU_EventScript_WalkToClassmate::
 	closemessage
 	applymovement LOCALID_PLAYER, EarnestStateCampus_LectureHall_ARHU_Movement_ToClassmate
 	waitmovement 0
-	turnobject LOCALID_ESU_LECTURE_CAMPUS_0, DIR_EAST
-	turnobject LOCALID_ESU_LECTURE_CAMPUS_1, DIR_EAST
-	turnobject LOCALID_ESU_LECTURE_CAMPUS_2, DIR_EAST
-	turnobject LOCALID_ESU_LECTURE_CAMPUS_3, DIR_EAST
+	setvar VAR_0x8008, 2
+	call EarnestStateCampus_LectureHall_ARHU_EventScript_CampusStudentsLookToward
 EarnestStateCampus_LectureHall_ARHU_EventScript_WalkToClassmateEnd::
 	return
 
@@ -203,14 +197,13 @@ EarnestStateCampus_LectureHall_ARHU_Movement_ProfessorToLectern:
 	face_down
 	step_end
 
-@ From the front seat (3,6) to (2,10), beside the student at (1,10).
+@ From the front seat (3,6) down the column-2 aisle to (2,10), beside the student at (1,10).
+@ (3,10) holds another classmate now, so the old route along row 10 is blocked.
 EarnestStateCampus_LectureHall_ARHU_Movement_ToClassmate:
-	walk_right
+	walk_left
 	.rept 4
 	walk_down
 	.endr
-	walk_left
-	walk_left
 	face_left
 	step_end
 

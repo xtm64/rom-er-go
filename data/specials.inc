@@ -671,6 +671,10 @@ gSpecials::
 	def_special CampusLife_ClassDiscussion
 	def_special CampusLife_ClassResponse
 	def_special CampusLife_PeekClassDiscussion
+	def_special CampusLife_SeatClassmates
+	def_special CampusLife_ClassmatesLookToward
+	def_special CampusLife_TakeNarration
+	def_special CampusLife_EventAfterword
 	def_special EarnestClasses_GetBadgeCount
 	def_special EarnestClasses_IsPassed
 	def_special EarnestClasses_MarkPassed

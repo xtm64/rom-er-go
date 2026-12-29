@@ -2,14 +2,10 @@ Route3_ARHU_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route3_ARHU_OnTransition
 	.byte 0
 
-@ The roadblock lifts once Earnest's badge is earned (by the Gym or by the Contest Hall).
+@ The road east stays closed for now: the guard is an indefinite block (the area beyond is unfinished).
 Route3_ARHU_OnTransition:
-	call_if_set FLAG_BADGE01_GET, Route3_ARHU_EventScript_OpenRoad
+	setvar VAR_TEMP_0, 0
 	end
-
-Route3_ARHU_EventScript_OpenRoad::
-	setvar VAR_TEMP_0, 1
-	return
 
 Route3_ARHU_EventScript_Guard::
 	lockall
@@ -42,11 +38,10 @@ Route3_ARHU_EventScript_DirectionsSign::
 
 Route3_ARHU_Text_NoTrainersAllowed:
 	.string "Hold it right there, Trainer!\p"
-	.string "Past here the road climbs to IKPEE\n"
-	.string "VALLEY and the GENEVIEVE range.\p"
-	.string "The rangers only let Trainers pass\n"
-	.string "once they've earned a badge in\l"
-	.string "EARNEST.$"
+	.string "The road to IKPEE VALLEY and the\n"
+	.string "GENEVIEVE range is closed.\p"
+	.string "The rangers are still clearing it.\n"
+	.string "Come back another time.$"
 
 Route3_ARHU_Text_Directions:
 	.string "EAST: IKPEE VALLEY\n"

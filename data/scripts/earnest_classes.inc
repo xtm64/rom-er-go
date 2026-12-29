@@ -170,7 +170,9 @@ EarnestClasses_EventScript_ClassFailed::
 EarnestClasses_EventScript_ClassStatus::
 	setvar VAR_0x8004, EARNEST_CLASS_STATUS
 	call EarnestClasses_EventScript_BeginClass
-	msgbox EarnestClasses_Text_StatusLecture, MSGBOX_DEFAULT
+	msgbox EarnestClasses_Text_StatusLectureA, MSGBOX_DEFAULT
+	msgbox EarnestClasses_Text_StatusInterject, MSGBOX_DEFAULT
+	msgbox EarnestClasses_Text_StatusLectureB, MSGBOX_DEFAULT
 	msgbox EarnestClasses_Text_QuizTime, MSGBOX_DEFAULT
 	earnest_question EarnestClasses_Text_StatusQ1, EarnestClasses_Text_AnsPhysical, EarnestClasses_Text_AnsSpecial, EarnestClasses_Text_AnsStatusMoves, 0, EarnestClasses_Text_StatusE1
 	earnest_question EarnestClasses_Text_StatusQ2, EarnestClasses_Text_AnsGround, EarnestClasses_Text_AnsElectric, EarnestClasses_Text_AnsNormal, 1, EarnestClasses_Text_StatusE2
@@ -184,7 +186,9 @@ EarnestClasses_EventScript_ClassStatus::
 EarnestClasses_EventScript_ClassTypes::
 	setvar VAR_0x8004, EARNEST_CLASS_TYPES
 	call EarnestClasses_EventScript_BeginClass
-	msgbox EarnestClasses_Text_TypesLecture, MSGBOX_DEFAULT
+	msgbox EarnestClasses_Text_TypesLectureA, MSGBOX_DEFAULT
+	msgbox EarnestClasses_Text_TypesInterject, MSGBOX_DEFAULT
+	msgbox EarnestClasses_Text_TypesLectureB, MSGBOX_DEFAULT
 	msgbox EarnestClasses_Text_QuizTime, MSGBOX_DEFAULT
 	earnest_question EarnestClasses_Text_TypesQ1, EarnestClasses_Text_AnsTimes4, EarnestClasses_Text_AnsTimes2, EarnestClasses_Text_AnsTimes1, 0, EarnestClasses_Text_TypesE1
 	earnest_question EarnestClasses_Text_TypesQ2, EarnestClasses_Text_AnsDouble, EarnestClasses_Text_AnsHalfMore, EarnestClasses_Text_AnsTenPercent, 1, EarnestClasses_Text_TypesE2
@@ -198,7 +202,9 @@ EarnestClasses_EventScript_ClassTypes::
 EarnestClasses_EventScript_ClassAbilities::
 	setvar VAR_0x8004, EARNEST_CLASS_ABILITIES
 	call EarnestClasses_EventScript_BeginClass
-	msgbox EarnestClasses_Text_AbilitiesLecture, MSGBOX_DEFAULT
+	msgbox EarnestClasses_Text_AbilitiesLectureA, MSGBOX_DEFAULT
+	msgbox EarnestClasses_Text_AbilitiesInterject, MSGBOX_DEFAULT
+	msgbox EarnestClasses_Text_AbilitiesLectureB, MSGBOX_DEFAULT
 	msgbox EarnestClasses_Text_QuizTime, MSGBOX_DEFAULT
 	earnest_question EarnestClasses_Text_AbilitiesQ1, EarnestClasses_Text_AnsAttack, EarnestClasses_Text_AnsDefense, EarnestClasses_Text_AnsSpeed, 0, EarnestClasses_Text_AbilitiesE1
 	earnest_question EarnestClasses_Text_AbilitiesQ2, EarnestClasses_Text_AnsFlyingMoves, EarnestClasses_Text_AnsGroundMoves, EarnestClasses_Text_AnsStatusCond, 1, EarnestClasses_Text_AbilitiesE2
@@ -212,7 +218,9 @@ EarnestClasses_EventScript_ClassAbilities::
 EarnestClasses_EventScript_ClassStats::
 	setvar VAR_0x8004, EARNEST_CLASS_STATS
 	call EarnestClasses_EventScript_BeginClass
-	msgbox EarnestClasses_Text_StatsLecture, MSGBOX_DEFAULT
+	msgbox EarnestClasses_Text_StatsLectureA, MSGBOX_DEFAULT
+	msgbox EarnestClasses_Text_StatsInterject, MSGBOX_DEFAULT
+	msgbox EarnestClasses_Text_StatsLectureB, MSGBOX_DEFAULT
 	msgbox EarnestClasses_Text_QuizTime, MSGBOX_DEFAULT
 	earnest_question EarnestClasses_Text_StatsQ1, EarnestClasses_Text_AnsSpAtk, EarnestClasses_Text_AnsAttack, EarnestClasses_Text_AnsSpeed, 0, EarnestClasses_Text_StatsE1
 	earnest_question EarnestClasses_Text_StatsQ2, EarnestClasses_Text_AnsHalfMore, EarnestClasses_Text_AnsTenPercent, EarnestClasses_Text_AnsOnePoint, 1, EarnestClasses_Text_StatsE2
@@ -592,161 +600,235 @@ EarnestClasses_Text_AnsDark:
 	.string "DARK$"
 
 @ ---- Class 1 ----
-EarnestClasses_Text_StatusLecture:
-	.string "Today: STATUS CONDITIONS.\p"
-	.string "There are five: BURN, POISON,\n"
-	.string "PARALYSIS, SLEEP and FREEZE.\l"
-	.string "A POKéMON can only have one.\p"
-	.string "BURN chips 1/16 of max HP each\n"
-	.string "turn, and halves the damage of\l"
-	.string "PHYSICAL moves. FIRE types are\l"
-	.string "immune.\p"
-	.string "POISON takes 1/8 HP each turn.\n"
-	.string "TOXIC's bad poison starts small and\l"
-	.string "grows every turn. POISON and STEEL\l"
-	.string "types can't be poisoned.\p"
-	.string "PARALYSIS halves SPEED, and the\n"
-	.string "POKéMON may be unable to move.\l"
-	.string "ELECTRIC types can't be paralyzed.\p"
-	.string "SLEEP stops a POKéMON for a few\n"
-	.string "turns. FREEZE lasts until it thaws.\l"
-	.string "ICE types never freeze.\p"
-	.string "Status stays when you switch out!\n"
-	.string "Cure it with items like FULL HEAL,\l"
-	.string "or BERRIES like LUM.$"
+EarnestClasses_Text_StatusLectureA:
+	.string "PROFESSOR ROWE: Today: STATUS\n"
+	.string "CONDITIONS. Five ways a battle\l"
+	.string "can turn against you.\p"
+	.string "First, BURN. Picture a POKéMON\n"
+	.string "smoldering, every swing of its\l"
+	.string "claws gone weak.\p"
+	.string "A burn halves the damage of\n"
+	.string "PHYSICAL moves, and it chips away\l"
+	.string "a little HP every turn.\p"
+	.string "Next, POISON. It drains HP every\n"
+	.string "turn, too.\p"
+	.string "TOXIC is worse. It drains more\n"
+	.string "with each turn that passes.$"
+
+EarnestClasses_Text_StatusInterject:
+	.string "A STUDENT: Does switching out\n"
+	.string "cure them?$"
+
+EarnestClasses_Text_StatusLectureB:
+	.string "PROFESSOR ROWE: Ah, no! A status\n"
+	.string "stays with the POKéMON. Only\l"
+	.string "TOXIC's count starts over.\p"
+	.string "To cure one, use a FULL HEAL, or\n"
+	.string "a LUM BERRY.\p"
+	.string "Now, PARALYSIS. The POKéMON turns\n"
+	.string "sluggish. Its SPEED is halved, and\l"
+	.string "now and then it can't move at all.\p"
+	.string "SLEEP robs a POKéMON of a few\n"
+	.string "turns. FREEZE is worse. It lasts\l"
+	.string "until the ice thaws.\p"
+	.string "One comfort: type is a shield.\n"
+	.string "FIRE can't be burned and ICE can't\l"
+	.string "be frozen.\p"
+	.string "ELECTRIC can't be paralyzed. And\n"
+	.string "POISON and STEEL can't be poisoned.$"
 
 EarnestClasses_Text_StatusQ1:
-	.string "Question! A burned POKéMON's\n"
-	.string "damage drops for which moves?$"
+	.string "PROFESSOR ROWE: A burned POKéMON\n"
+	.string "is smoldering. Its damage drops\l"
+	.string "for which kind of move?$"
 EarnestClasses_Text_StatusE1:
-	.string "BURN halves PHYSICAL damage.\n"
-	.string "Burn the foe's heavy hitters!$"
+	.string "PHYSICAL moves. A burn halves\n"
+	.string "them. Burn the foe's heavy hitters!$"
 EarnestClasses_Text_StatusQ2:
-	.string "Which type can never be\n"
-	.string "paralyzed?$"
+	.string "PROFESSOR ROWE: Which type is\n"
+	.string "never paralyzed, whatever hits it?$"
 EarnestClasses_Text_StatusE2:
-	.string "ELECTRIC types are immune to\n"
-	.string "paralysis, no matter the move.$"
+	.string "ELECTRIC. Sparks don't slow\n"
+	.string "those who ride the current.$"
 EarnestClasses_Text_StatusQ3:
-	.string "What makes TOXIC worse than a\n"
-	.string "regular POISON?$"
+	.string "PROFESSOR ROWE: What makes TOXIC\n"
+	.string "worse than ordinary POISON?$"
 EarnestClasses_Text_StatusE3:
-	.string "Bad poison grows every turn.\n"
+	.string "Its damage grows every turn.\n"
 	.string "Switching out resets the count!$"
 
 @ ---- Class 2 ----
-EarnestClasses_Text_TypesLecture:
-	.string "Today: TYPE MATCHUPS and STAB.\p"
+EarnestClasses_Text_TypesLectureA:
+	.string "PROFESSOR ROWE: Today: TYPE\n"
+	.string "MATCHUPS. Every battle begins here.\p"
 	.string "A super-effective hit does double\n"
-	.string "damage. A resisted hit does half.\l"
-	.string "Some types are immune entirely.\p"
-	.string "Dual types multiply! Hit both\n"
-	.string "weaknesses and it's 4x. Hit both\l"
-	.string "resistances and it's 1/4.\p"
-	.string "Remember the immunities: GHOST\n"
-	.string "ignores NORMAL and FIGHTING, GROUND\l"
-	.string "ignores ELECTRIC, FLYING ignores\l"
-	.string "GROUND, DARK ignores PSYCHIC, and\l"
+	.string "damage. A resisted hit, half.\p"
+	.string "Many POKéMON have two types, and\n"
+	.string "the effects multiply!\p"
+	.string "Take LOTAD, WATER and GRASS. FIRE\n"
+	.string "beats one and loses to the other,\l"
+	.string "so it evens out.\p"
+	.string "But NUMEL is FIRE and GROUND.\n"
+	.string "WATER beats both. Two times two\l"
+	.string "is four.\p"
+	.string "A 4x hit. That ends battles.$"
+
+EarnestClasses_Text_TypesInterject:
+	.string "A STUDENT: Does anything ignore a\n"
+	.string "type completely?$"
+
+EarnestClasses_Text_TypesLectureB:
+	.string "PROFESSOR ROWE: Good question!\n"
+	.string "Yes. Immunities. Seven types\l"
+	.string "ignore certain attacks entirely.\p"
+	.string "GHOST ignores NORMAL and FIGHTING.\n"
+	.string "NORMAL, in turn, ignores GHOST.\p"
+	.string "GROUND ignores ELECTRIC.\n"
+	.string "FLYING floats over GROUND.\p"
+	.string "STEEL ignores POISON.\n"
+	.string "DARK ignores PSYCHIC.\l"
 	.string "FAIRY ignores DRAGON.\p"
-	.string "STAB, the Same-Type Attack Bonus:\n"
-	.string "a move that matches its user's type\l"
-	.string "gets 1.5x power.$"
+	.string "Last lesson: STAB, the Same-Type\n"
+	.string "Attack Bonus.\p"
+	.string "A POKéMON using a move of its own\n"
+	.string "type hits 1.5 times harder.\p"
+	.string "Teach moves that suit your partner!$"
 
 EarnestClasses_Text_TypesQ1:
-	.string "A WATER move hits a ROCK and\n"
+	.string "PROFESSOR ROWE: Let's test it.\n"
+	.string "A WATER move hits a ROCK and\l"
 	.string "GROUND POKéMON. How hard?$"
 EarnestClasses_Text_TypesE1:
-	.string "WATER beats ROCK and GROUND.\n"
-	.string "2 times 2 makes 4x damage!$"
+	.string "WATER beats ROCK, and it beats\n"
+	.string "GROUND. Two times two: 4x damage!$"
 EarnestClasses_Text_TypesQ2:
-	.string "How much does STAB boost a\n"
-	.string "move's power?$"
+	.string "PROFESSOR ROWE: A POKéMON uses a\n"
+	.string "move of its own type. How much\l"
+	.string "does STAB boost the power?$"
 EarnestClasses_Text_TypesE2:
-	.string "STAB gives 1.5x. Teach your\n"
-	.string "POKéMON moves of its own type!$"
+	.string "STAB gives 1.5x. Same type,\n"
+	.string "stronger move. Remember it!$"
 EarnestClasses_Text_TypesQ3:
-	.string "Which type can't be hit by\n"
-	.string "GROUND moves at all?$"
+	.string "PROFESSOR ROWE: Which type floats\n"
+	.string "right over GROUND moves?$"
 EarnestClasses_Text_TypesE3:
-	.string "FLYING types are immune to\n"
-	.string "GROUND. EARTHQUAKE flies right\l"
-	.string "under them.$"
+	.string "FLYING. EARTHQUAKE rumbles\n"
+	.string "harmlessly beneath its wings.$"
 
 @ ---- Class 3 ----
-EarnestClasses_Text_AbilitiesLecture:
-	.string "Today: ABILITIES.\p"
-	.string "Every POKéMON has one. Each species\n"
-	.string "has one or two normal choices, and\l"
-	.string "sometimes a rare hidden one.\p"
-	.string "INTIMIDATE lowers the foe's ATTACK\n"
-	.string "when its user enters battle.\p"
-	.string "LEVITATE makes a POKéMON immune\n"
-	.string "to GROUND moves.\p"
-	.string "BLAZE, TORRENT and OVERGROW power\n"
-	.string "up their type's moves when HP is\l"
-	.string "low.\p"
-	.string "STURDY lets a POKéMON at full HP\n"
-	.string "survive any single hit.\p"
+EarnestClasses_Text_AbilitiesLectureA:
+	.string "PROFESSOR ROWE: Today: ABILITIES.\n"
+	.string "Every POKéMON has one.\p"
+	.string "Each species has one or two usual\n"
+	.string "abilities, and sometimes a rare\l"
+	.string "hidden one.\p"
+	.string "INTIMIDATE is a glare. It saps the\n"
+	.string "foe's ATTACK the moment its owner\l"
+	.string "steps into battle.\p"
+	.string "LEVITATE floats its owner above\n"
+	.string "the ground. GROUND moves can't\l"
+	.string "touch it.\p"
+	.string "And STURDY! At full HP, its owner\n"
+	.string "survives any single hit with 1 HP\l"
+	.string "left. One-hit knockout moves\l"
+	.string "fail against it entirely.$"
+
+EarnestClasses_Text_AbilitiesInterject:
+	.string "A STUDENT: Can you ever change a\n"
+	.string "POKéMON's ability?$"
+
+EarnestClasses_Text_AbilitiesLectureB:
+	.string "PROFESSOR ROWE: You can!\p"
 	.string "An ABILITY CAPSULE swaps between\n"
-	.string "normal abilities. An ABILITY PATCH\l"
-	.string "unlocks the hidden one.$"
+	.string "a POKéMON's usual abilities.\p"
+	.string "An ABILITY PATCH unlocks the\n"
+	.string "hidden one.\p"
+	.string "One last family. BLAZE, TORRENT\n"
+	.string "and OVERGROW wait quietly.\p"
+	.string "When the owner is down to a third\n"
+	.string "of its HP, they wake. FIRE, WATER\l"
+	.string "or GRASS moves hit 1.5 times\l"
+	.string "harder.\p"
+	.string "A last stand, written into the\n"
+	.string "POKéMON itself.$"
 
 EarnestClasses_Text_AbilitiesQ1:
-	.string "INTIMIDATE lowers which of the\n"
-	.string "foe's stats?$"
+	.string "PROFESSOR ROWE: INTIMIDATE is a\n"
+	.string "glare. Which of the foe's stats\l"
+	.string "does it lower?$"
 EarnestClasses_Text_AbilitiesE1:
-	.string "INTIMIDATE lowers ATTACK. Great\n"
-	.string "against PHYSICAL attackers!$"
+	.string "ATTACK. A real nuisance for\n"
+	.string "PHYSICAL attackers!$"
 EarnestClasses_Text_AbilitiesQ2:
-	.string "A POKéMON with LEVITATE is immune\n"
-	.string "to what?$"
+	.string "PROFESSOR ROWE: A LEVITATE\n"
+	.string "POKéMON floats. What can't touch\l"
+	.string "it?$"
 EarnestClasses_Text_AbilitiesE2:
-	.string "LEVITATE dodges GROUND moves.\n"
+	.string "GROUND moves pass beneath it.\n"
 	.string "Not FLYING moves, mind you!$"
 EarnestClasses_Text_AbilitiesQ3:
-	.string "When does BLAZE power up FIRE\n"
-	.string "moves?$"
+	.string "PROFESSOR ROWE: When does BLAZE\n"
+	.string "power up a POKéMON's FIRE moves?$"
 EarnestClasses_Text_AbilitiesE3:
-	.string "BLAZE kicks in when HP falls to\n"
-	.string "a third or less. A last stand!$"
+	.string "When HP falls to a third or less.\n"
+	.string "A last stand!$"
 
 @ ---- Class 4 ----
-EarnestClasses_Text_StatsLecture:
-	.string "Today: POKéMON STATS.\p"
-	.string "Six stats: HP, ATTACK, DEFENSE,\n"
-	.string "SP. ATK, SP. DEF and SPEED.\p"
-	.string "PHYSICAL moves use ATTACK against\n"
-	.string "DEFENSE. SPECIAL moves use SP. ATK\l"
+EarnestClasses_Text_StatsLectureA:
+	.string "PROFESSOR ROWE: Today: POKéMON\n"
+	.string "STATS. Six numbers tell a story.\p"
+	.string "HP is how much it can take. SPEED\n"
+	.string "is who strikes first.\p"
+	.string "ATTACK and DEFENSE are the brawn.\n"
+	.string "A PHYSICAL move pits ATTACK\l"
+	.string "against DEFENSE.\p"
+	.string "SP. ATK and SP. DEF are the mind.\n"
+	.string "A SPECIAL move pits SP. ATK\l"
 	.string "against SP. DEF.\p"
-	.string "A NATURE raises one stat by 10%\n"
-	.string "and lowers another by 10%. Some\l"
-	.string "natures change nothing.\p"
-	.string "Every POKéMON is born with hidden\n"
-	.string "strengths, and grows from the\l"
-	.string "POKéMON it battles.\p"
-	.string "In battle, moves like SWORDS DANCE\n"
-	.string "raise stats in stages. Those boosts\l"
-	.string "vanish when the POKéMON switches\l"
-	.string "out!$"
+	.string "Know which side your POKéMON is\n"
+	.string "strong on, and choose its moves\l"
+	.string "to match.$"
+
+EarnestClasses_Text_StatsInterject:
+	.string "A STUDENT: Why are two of the same\n"
+	.string "POKéMON never quite alike?$"
+
+EarnestClasses_Text_StatsLectureB:
+	.string "PROFESSOR ROWE: Two reasons.\p"
+	.string "First, NATURE. It raises one stat\n"
+	.string "by 10 percent and lowers another\l"
+	.string "by 10 percent. A few natures do\l"
+	.string "neither.\p"
+	.string "Second, every POKéMON is born with\n"
+	.string "hidden gifts, and grows from the\l"
+	.string "foes it fights.\p"
+	.string "Lastly, in battle. SWORDS DANCE\n"
+	.string "lifts ATTACK by stages. Mighty!\p"
+	.string "But the moment that POKéMON\n"
+	.string "switches out, the boosts are gone.\p"
+	.string "Unless it passes them on with\n"
+	.string "BATON PASS. A clever trick!$"
 
 EarnestClasses_Text_StatsQ1:
-	.string "A SPECIAL move uses which of the\n"
-	.string "attacker's stats?$"
+	.string "PROFESSOR ROWE: A SPECIAL move.\n"
+	.string "Which of the attacker's stats\l"
+	.string "does it use?$"
 EarnestClasses_Text_StatsE1:
-	.string "SPECIAL moves use SP. ATK.\n"
-	.string "Match your moves to your stats!$"
+	.string "SP. ATK. Match the moves to the\n"
+	.string "stats!$"
 EarnestClasses_Text_StatsQ2:
-	.string "A NATURE raises its stat by how\n"
-	.string "much?$"
+	.string "PROFESSOR ROWE: A NATURE raises\n"
+	.string "one stat. By how much?$"
 EarnestClasses_Text_StatsE2:
-	.string "Natures move stats by 10% up and\n"
-	.string "10% down. Small, but it adds up.$"
+	.string "Ten percent up, ten percent down.\n"
+	.string "Small, but it adds up!$"
 EarnestClasses_Text_StatsQ3:
-	.string "When do in-battle stat boosts\n"
-	.string "go away?$"
+	.string "PROFESSOR ROWE: A POKéMON has\n"
+	.string "boosted a stat mid-battle. When\l"
+	.string "do the boosts vanish?$"
 EarnestClasses_Text_StatsE3:
-	.string "Switch out, and the boosts are\n"
-	.string "gone. Think before you swap!$"
+	.string "When it switches out. Think\n"
+	.string "before you swap!$"
 
 @ ---- Class 5 ----
 EarnestClasses_Text_WeatherLecture:

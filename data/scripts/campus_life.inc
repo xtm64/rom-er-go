@@ -40,9 +40,19 @@ CampusLife_EventScript_Bye::
 	end
 
 CampusLife_EventScript_End::
+	call CampusLife_EventScript_ShowNarration
 	closemessage
 	release
 	end
+
+@ Status changes and event bonds show as narration in their own box, without the student's name box.
+CampusLife_EventScript_ShowNarration::
+	special CampusLife_TakeNarration
+	goto_if_eq VAR_RESULT, FALSE, CampusLife_EventScript_ShowNarrationEnd
+	closemessage
+	msgbox gStringVar4, MSGBOX_DEFAULT
+CampusLife_EventScript_ShowNarrationEnd::
+	return
 
 CampusLife_EventScript_Talk::
 	special CampusLife_Talk
@@ -57,6 +67,7 @@ CampusLife_EventScript_WordPrompt::
 	fadescreen FADE_TO_BLACK
 	special CampusLife_OpenWordPicker
 	waitstate
+	special CampusLife_SetSpeaker
 	special CampusLife_ReactToWord
 	msgbox gCampusLifeText, MSGBOX_DEFAULT
 	goto CampusLife_EventScript_End
@@ -70,6 +81,7 @@ CampusLife_EventScript_Gift::
 	fadescreen FADE_TO_BLACK
 	special CampusLife_OpenGiftBag
 	waitstate
+	special CampusLife_SetSpeaker
 	goto_if_eq VAR_0x8005, ITEM_NONE, CampusLife_EventScript_GiftCancelled
 	special CampusLife_ReceiveGift
 	msgbox gCampusLifeText, MSGBOX_DEFAULT
@@ -94,7 +106,8 @@ CampusLife_EventScript_Hangout::
 	special CampusLife_HangoutScene
 	msgbox gCampusLifeText, MSGBOX_DEFAULT
 	msgbox CampusLife_Text_HangoutWhatDo, MSGBOX_DEFAULT
-	dynmultipush CampusLife_Text_HangHoldHand, CAMPUS_TONE_SPONTANEOUS
+	call_if_eq VAR_0x8006, 2, CampusLife_EventScript_PushHoldHand
+	call_if_ne VAR_0x8006, 2, CampusLife_EventScript_PushSuggest
 	dynmultipush CampusLife_Text_HangJoke, CAMPUS_TONE_OUTGOING
 	dynmultipush CampusLife_Text_HangDreams, CAMPUS_TONE_IMAGINATIVE
 	dynmultipush CampusLife_Text_HangListen, CAMPUS_TONE_RESERVED
@@ -105,6 +118,15 @@ CampusLife_EventScript_Hangout::
 	goto CampusLife_EventScript_End
 	end
 
+@ VAR_0x8006 = hangout type from the menu (2 = date). Holding hands is only offered on dates.
+CampusLife_EventScript_PushHoldHand::
+	dynmultipush CampusLife_Text_HangHoldHand, CAMPUS_TONE_SPONTANEOUS
+	return
+
+CampusLife_EventScript_PushSuggest::
+	dynmultipush CampusLife_Text_HangSuggest, CAMPUS_TONE_SPONTANEOUS
+	return
+
 CampusLife_EventScript_Feelings::
 	special CampusLife_Feelings
 	msgbox gCampusLifeText, MSGBOX_DEFAULT
@@ -112,8 +134,10 @@ CampusLife_EventScript_Feelings::
 	end
 
 @ ---------------------------------------------------------------------------
-@ Special events: one per student every two badges (VAR_RESULT = tier 1-4).
-@ Each ends by setting VAR_0x8005 to the tone of the player's answer and calling CampusLife_EventScript_FinishEvent.
+@ Special events: one per student every two badges (VAR_RESULT = tier 1-4), at most one a day, and only at
+@ the student's track building (see CampusLife_Greet). Each sets VAR_0x8005 to the tone of the player's
+@ answer, calls CampusLife_EventScript_EventReaction (their reaction to it), shows its closing line, then
+@ goes to CampusLife_EventScript_FinishEvent.
 @ ---------------------------------------------------------------------------
 
 CampusLife_EventScript_SpecialEvent::
@@ -124,8 +148,15 @@ CampusLife_EventScript_SpecialEvent::
 	goto CampusLife_EventScript_BattlerEvent
 	end
 
-CampusLife_EventScript_FinishEvent::
+CampusLife_EventScript_EventReaction::
 	special CampusLife_CompleteEvent
+	msgbox gCampusLifeText, MSGBOX_DEFAULT
+	return
+
+@ The romance line after a final event, if you're together; then the bond narration (in _End).
+CampusLife_EventScript_FinishEvent::
+	special CampusLife_EventAfterword
+	goto_if_eq VAR_RESULT, FALSE, CampusLife_EventScript_End
 	msgbox gCampusLifeText, MSGBOX_DEFAULT
 	goto CampusLife_EventScript_End
 	end
@@ -150,6 +181,7 @@ CampusLife_EventScript_Researcher1::
 	dynmultipush CampusLife_Text_R1_Data, CAMPUS_TONE_LOGICAL
 	dynmultipush CampusLife_Text_R1_Sense, CAMPUS_TONE_IMAGINATIVE
 	call CampusLife_EventScript_ChooseTone
+	call CampusLife_EventScript_EventReaction
 	msgbox CampusLife_Text_Researcher1End, MSGBOX_DEFAULT
 	goto CampusLife_EventScript_FinishEvent
 	end
@@ -160,6 +192,7 @@ CampusLife_EventScript_Researcher2::
 	dynmultipush CampusLife_Text_R2_Plan, CAMPUS_TONE_PLANNED
 	dynmultipush CampusLife_Text_R2_Regret, CAMPUS_TONE_RESERVED
 	call CampusLife_EventScript_ChooseTone
+	call CampusLife_EventScript_EventReaction
 	msgbox CampusLife_Text_Researcher2End, MSGBOX_DEFAULT
 	goto CampusLife_EventScript_FinishEvent
 	end
@@ -170,6 +203,7 @@ CampusLife_EventScript_Researcher3::
 	dynmultipush CampusLife_Text_Debate_Fun, CAMPUS_TONE_OUTGOING
 	dynmultipush CampusLife_Text_Debate_Both, CAMPUS_TONE_COOPERATIVE
 	call CampusLife_EventScript_ChooseTone
+	call CampusLife_EventScript_EventReaction
 	msgbox CampusLife_Text_Researcher3End, MSGBOX_DEFAULT
 	goto CampusLife_EventScript_FinishEvent
 	end
@@ -179,6 +213,7 @@ CampusLife_EventScript_Researcher4::
 	dynmultipush CampusLife_Text_FrontRow, CAMPUS_TONE_OUTGOING
 	dynmultipush CampusLife_Text_CheerQuietly, CAMPUS_TONE_RESERVED
 	call CampusLife_EventScript_ChooseTone
+	call CampusLife_EventScript_EventReaction
 	msgbox CampusLife_Text_Researcher4End, MSGBOX_DEFAULT
 	goto CampusLife_EventScript_FinishEvent
 	end
@@ -203,11 +238,13 @@ CampusLife_EventScript_Journalist1::
 	special CampusLife_SetSpeaker
 	goto_if_eq VAR_0x8005, CAMPUS_TONE_NONE, CampusLife_EventScript_Journalist1Plain
 	msgbox CampusLife_Text_Journalist1Quote, MSGBOX_DEFAULT
+	call CampusLife_EventScript_EventReaction
 	goto CampusLife_EventScript_FinishEvent
 	end
 
 CampusLife_EventScript_Journalist1Plain::
 	msgbox CampusLife_Text_Journalist1NoQuote, MSGBOX_DEFAULT
+	call CampusLife_EventScript_EventReaction
 	goto CampusLife_EventScript_FinishEvent
 	end
 
@@ -217,16 +254,18 @@ CampusLife_EventScript_Journalist2::
 	dynmultipush CampusLife_Text_J2_TalkFirst, CAMPUS_TONE_COOPERATIVE
 	dynmultipush CampusLife_Text_J2_RunIt, CAMPUS_TONE_COMPETITIVE
 	call CampusLife_EventScript_ChooseTone
+	call CampusLife_EventScript_EventReaction
 	msgbox CampusLife_Text_Journalist2End, MSGBOX_DEFAULT
 	goto CampusLife_EventScript_FinishEvent
 	end
 
 CampusLife_EventScript_Journalist3::
 	msgbox CampusLife_Text_Journalist3, MSGBOX_DEFAULT
-	dynmultipush CampusLife_Text_Leap, CAMPUS_TONE_SPONTANEOUS
-	dynmultipush CampusLife_Text_FinishSchool, CAMPUS_TONE_PLANNED
+	dynmultipush CampusLife_Text_J3_Protect, CAMPUS_TONE_RESERVED
+	dynmultipush CampusLife_Text_J3_Proof, CAMPUS_TONE_PLANNED
 	dynmultipush CampusLife_Text_Gut, CAMPUS_TONE_IMAGINATIVE
 	call CampusLife_EventScript_ChooseTone
+	call CampusLife_EventScript_EventReaction
 	msgbox CampusLife_Text_Journalist3End, MSGBOX_DEFAULT
 	goto CampusLife_EventScript_FinishEvent
 	end
@@ -236,6 +275,7 @@ CampusLife_EventScript_Journalist4::
 	dynmultipush CampusLife_Text_J4_GoAhead, CAMPUS_TONE_OUTGOING
 	dynmultipush CampusLife_Text_J4_KeepSmall, CAMPUS_TONE_RESERVED
 	call CampusLife_EventScript_ChooseTone
+	call CampusLife_EventScript_EventReaction
 	msgbox CampusLife_Text_Journalist4End, MSGBOX_DEFAULT
 	goto CampusLife_EventScript_FinishEvent
 	end
@@ -255,6 +295,7 @@ CampusLife_EventScript_Nurse1::
 	dynmultipush CampusLife_Text_N1_Steps, CAMPUS_TONE_LOGICAL
 	dynmultipush CampusLife_Text_N1_Hum, CAMPUS_TONE_IMAGINATIVE
 	call CampusLife_EventScript_ChooseTone
+	call CampusLife_EventScript_EventReaction
 	msgbox CampusLife_Text_Nurse1End, MSGBOX_DEFAULT
 	goto CampusLife_EventScript_FinishEvent
 	end
@@ -265,6 +306,7 @@ CampusLife_EventScript_Nurse2::
 	dynmultipush CampusLife_Text_N2_Crush, CAMPUS_TONE_COMPETITIVE
 	dynmultipush CampusLife_Text_N2_Break, CAMPUS_TONE_SPONTANEOUS
 	call CampusLife_EventScript_ChooseTone
+	call CampusLife_EventScript_EventReaction
 	msgbox CampusLife_Text_Nurse2End, MSGBOX_DEFAULT
 	goto CampusLife_EventScript_FinishEvent
 	end
@@ -275,6 +317,7 @@ CampusLife_EventScript_Nurse3::
 	dynmultipush CampusLife_Text_N3_Health, CAMPUS_TONE_COOPERATIVE
 	dynmultipush CampusLife_Text_N3_Trust, CAMPUS_TONE_IMAGINATIVE
 	call CampusLife_EventScript_ChooseTone
+	call CampusLife_EventScript_EventReaction
 	msgbox CampusLife_Text_Nurse3End, MSGBOX_DEFAULT
 	goto CampusLife_EventScript_FinishEvent
 	end
@@ -284,6 +327,7 @@ CampusLife_EventScript_Nurse4::
 	dynmultipush CampusLife_Text_N4_Visit, CAMPUS_TONE_OUTGOING
 	dynmultipush CampusLife_Text_N4_Miss, CAMPUS_TONE_RESERVED
 	call CampusLife_EventScript_ChooseTone
+	call CampusLife_EventScript_EventReaction
 	msgbox CampusLife_Text_Nurse4End, MSGBOX_DEFAULT
 	goto CampusLife_EventScript_FinishEvent
 	end
@@ -303,6 +347,7 @@ CampusLife_EventScript_Battler1::
 	dynmultipush CampusLife_Text_B1_Crush, CAMPUS_TONE_COMPETITIVE
 	dynmultipush CampusLife_Text_B1_Rest, CAMPUS_TONE_PLANNED
 	call CampusLife_EventScript_ChooseTone
+	call CampusLife_EventScript_EventReaction
 	msgbox CampusLife_Text_Battler1End, MSGBOX_DEFAULT
 	goto CampusLife_EventScript_FinishEvent
 	end
@@ -313,16 +358,18 @@ CampusLife_EventScript_Battler2::
 	dynmultipush CampusLife_Text_B2_Rules, CAMPUS_TONE_LOGICAL
 	dynmultipush CampusLife_Text_B2_Listen, CAMPUS_TONE_COOPERATIVE
 	call CampusLife_EventScript_ChooseTone
+	call CampusLife_EventScript_EventReaction
 	msgbox CampusLife_Text_Battler2End, MSGBOX_DEFAULT
 	goto CampusLife_EventScript_FinishEvent
 	end
 
 CampusLife_EventScript_Battler3::
 	msgbox CampusLife_Text_Battler3, MSGBOX_DEFAULT
-	dynmultipush CampusLife_Text_B3_GoPro, CAMPUS_TONE_SPONTANEOUS
-	dynmultipush CampusLife_Text_FinishSchool, CAMPUS_TONE_PLANNED
-	dynmultipush CampusLife_Text_B3_AskCoach, CAMPUS_TONE_COOPERATIVE
+	dynmultipush CampusLife_Text_B3_TakeIt, CAMPUS_TONE_COMPETITIVE
+	dynmultipush CampusLife_Text_B3_CheckOnHim, CAMPUS_TONE_COOPERATIVE
+	dynmultipush CampusLife_Text_B3_SleepOnIt, CAMPUS_TONE_PLANNED
 	call CampusLife_EventScript_ChooseTone
+	call CampusLife_EventScript_EventReaction
 	msgbox CampusLife_Text_Battler3End, MSGBOX_DEFAULT
 	goto CampusLife_EventScript_FinishEvent
 	end
@@ -332,6 +379,7 @@ CampusLife_EventScript_Battler4::
 	dynmultipush CampusLife_Text_B4_There, CAMPUS_TONE_OUTGOING
 	dynmultipush CampusLife_Text_B4_Rival, CAMPUS_TONE_COMPETITIVE
 	call CampusLife_EventScript_ChooseTone
+	call CampusLife_EventScript_EventReaction
 	msgbox CampusLife_Text_Battler4End, MSGBOX_DEFAULT
 	goto CampusLife_EventScript_FinishEvent
 	end
@@ -353,6 +401,7 @@ CampusLife_EventScript_ClassDiscussion::
 	copyvar VAR_0x8004, VAR_0x8007
 	special CampusLife_SetSpeaker
 	msgbox gCampusLifeText, MSGBOX_DEFAULT
+	call CampusLife_EventScript_ShowNarration
 CampusLife_EventScript_ClassDiscussionNone::
 	return
 
@@ -384,6 +433,8 @@ CampusLife_Text_HangoutWhatDo:
 	.string "What do you do?$"
 CampusLife_Text_HangHoldHand:
 	.string "Take their hand$"
+CampusLife_Text_HangSuggest:
+	.string "Suggest something new$"
 CampusLife_Text_HangJoke:
 	.string "Make them laugh$"
 CampusLife_Text_HangDreams:
@@ -404,10 +455,6 @@ CampusLife_Text_Debate_Fun:
 	.string "It's for the fans.$"
 CampusLife_Text_Debate_Both:
 	.string "It can be both.$"
-CampusLife_Text_FinishSchool:
-	.string "Finish school first.$"
-CampusLife_Text_Leap:
-	.string "Take the leap!$"
 CampusLife_Text_Gut:
 	.string "What does your gut say?$"
 CampusLife_Text_FrontRow:
@@ -503,14 +550,20 @@ CampusLife_Text_Journalist2End:
 	.string "I'm going to write.$"
 
 CampusLife_Text_Journalist3:
-	.string "A TV station offered me\n"
-	.string "an internship. Full time.\p"
-	.string "I'd have to drop out.\p"
-	.string "Everyone has an opinion. I want\n"
-	.string "yours.$"
+	.string "Someone at the STEAM PLANT says\n"
+	.string "it dumps runoff into WILLOW LAKE.\p"
+	.string "They'll only talk if I keep their\n"
+	.string "name out of it.\p"
+	.string "My editor says no name, no story.\n"
+	.string "What would you do?$"
+CampusLife_Text_J3_Protect:
+	.string "Protect your source.$"
+CampusLife_Text_J3_Proof:
+	.string "Dig up more proof.$"
 CampusLife_Text_Journalist3End:
-	.string "Wherever I end up, I'm\n"
-	.string "still going to cover your story.$"
+	.string "I'm going to get this one right.\p"
+	.string "And it's going in my portfolio\n"
+	.string "the day I graduate. Watch me.$"
 
 CampusLife_Text_Journalist4:
 	.string "My final feature is\n"
@@ -530,8 +583,8 @@ CampusLife_Text_Journalist4End:
 CampusLife_Text_Nurse1:
 	.string "{PLAYER}, help! A\n"
 	.string "ZIGZAGOON came in with a fever.\p"
-	.string "I'm the only one on the night\n"
-	.string "shift. Can you hold it steady?$"
+	.string "I'm the only one on shift tonight.\n"
+	.string "Can you hold it steady?$"
 CampusLife_Text_N1_GotIt:
 	.string "I've got it. Go!$"
 CampusLife_Text_N1_Steps:
@@ -539,8 +592,8 @@ CampusLife_Text_N1_Steps:
 CampusLife_Text_N1_Hum:
 	.string "Hum to it. It helps.$"
 CampusLife_Text_Nurse1End:
-	.string "The ZIGZAGOON's breathing slows.\n"
-	.string "Its fever breaks by morning.\p"
+	.string "Look, its breathing's slowing down.\n"
+	.string "The fever's breaking…\p"
 	.string "We did it. You were\n"
 	.string "amazing back there.$"
 
@@ -619,16 +672,23 @@ CampusLife_Text_Battler2End:
 	.string "For real this time.$"
 
 CampusLife_Text_Battler3:
-	.string "A pro scout came to the\n"
-	.string "gym. They want me on the circuit.\p"
-	.string "Now. No degree. No waiting.$"
-CampusLife_Text_B3_GoPro:
-	.string "Go pro!$"
-CampusLife_Text_B3_AskCoach:
-	.string "Ask COACH BRIGGS.$"
+	.string "MALIK hurt his wrist. Right\n"
+	.string "before the Collegiate Cup.\p"
+	.string "COACH BRIGGS wants me to take his\n"
+	.string "spot. After everything he's said\l"
+	.string "about me…\p"
+	.string "Do I just take it?$"
+CampusLife_Text_B3_TakeIt:
+	.string "Take it. You earned it.$"
+CampusLife_Text_B3_CheckOnHim:
+	.string "Check on him first.$"
+CampusLife_Text_B3_SleepOnIt:
+	.string "Sleep on it.$"
 CampusLife_Text_Battler3End:
-	.string "Whatever I pick, I'm\n"
-	.string "picking it because you believed in me.$"
+	.string "A year ago I'd have just grabbed\n"
+	.string "it. No questions.\p"
+	.string "Guess I'm growing up. Don't tell\n"
+	.string "anyone.$"
 
 CampusLife_Text_Battler4:
 	.string "Big tournament coming\n"
