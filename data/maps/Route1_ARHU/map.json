@@ -17,7 +17,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
       "x": 20,
-      "y": 7,
+      "y": 11,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -30,7 +30,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_LASS",
       "x": 20,
-      "y": 11,
+      "y": 15,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -44,7 +44,7 @@
       "local_id": "LOCALID_ROUTE1_HOLT",
       "graphics_id": "OBJ_EVENT_GFX_MAN_3",
       "x": 38,
-      "y": 10,
+      "y": 14,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
@@ -58,7 +58,7 @@
       "local_id": "LOCALID_ROUTE1_ROOK",
       "graphics_id": "OBJ_EVENT_GFX_SCHOOL_KID_M",
       "x": 39,
-      "y": 9,
+      "y": 13,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
@@ -72,7 +72,7 @@
       "local_id": "LOCALID_ROUTE1_DASH",
       "graphics_id": "OBJ_EVENT_GFX_BOY_1",
       "x": 39,
-      "y": 11,
+      "y": 15,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
@@ -86,7 +86,7 @@
       "local_id": "LOCALID_ROUTE1_WESTIN",
       "graphics_id": "OBJ_EVENT_GFX_RED",
       "x": 37,
-      "y": 9,
+      "y": 13,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -100,7 +100,7 @@
       "local_id": "LOCALID_ROUTE1_MIRA",
       "graphics_id": "OBJ_EVENT_GFX_LEAF",
       "x": 37,
-      "y": 11,
+      "y": 15,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -114,7 +114,7 @@
       "local_id": "LOCALID_ROUTE1_TANGLEWOOD",
       "graphics_id": "OBJ_EVENT_GFX_PROF_BIRCH",
       "x": 44,
-      "y": 10,
+      "y": 14,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
@@ -128,7 +128,7 @@
       "local_id": "LOCALID_ROUTE1_MOM",
       "graphics_id": "OBJ_EVENT_GFX_MOM",
       "x": 44,
-      "y": 10,
+      "y": 14,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
@@ -142,63 +142,63 @@
   "warp_events": [
     {
       "x": 44,
-      "y": 10,
+      "y": 14,
       "elevation": 3,
       "dest_map": "MAP_ROUTE1_EAST_GATE_ARHU",
       "dest_warp_id": "0"
     },
     {
       "x": 24,
-      "y": 21,
+      "y": 23,
       "elevation": 0,
       "dest_map": "MAP_ROUTE1_CYCLING_ROAD_ARHU",
       "dest_warp_id": "4"
     },
     {
       "x": 25,
-      "y": 21,
+      "y": 23,
       "elevation": 0,
       "dest_map": "MAP_ROUTE1_CYCLING_ROAD_ARHU",
       "dest_warp_id": "5"
     },
     {
       "x": 26,
-      "y": 21,
+      "y": 23,
       "elevation": 0,
       "dest_map": "MAP_ROUTE1_CYCLING_ROAD_ARHU",
       "dest_warp_id": "6"
     },
     {
       "x": 27,
-      "y": 21,
+      "y": 23,
       "elevation": 0,
       "dest_map": "MAP_ROUTE1_CYCLING_ROAD_ARHU",
       "dest_warp_id": "7"
     },
     {
       "x": 10,
-      "y": 0,
+      "y": 6,
       "elevation": 0,
       "dest_map": "MAP_ROUTE2_NORTH_ARHU",
       "dest_warp_id": "0"
     },
     {
       "x": 11,
-      "y": 0,
+      "y": 6,
       "elevation": 0,
       "dest_map": "MAP_ROUTE2_NORTH_ARHU",
       "dest_warp_id": "1"
     },
     {
       "x": 12,
-      "y": 0,
+      "y": 6,
       "elevation": 0,
       "dest_map": "MAP_ROUTE2_NORTH_ARHU",
       "dest_warp_id": "2"
     },
     {
       "x": 13,
-      "y": 0,
+      "y": 6,
       "elevation": 0,
       "dest_map": "MAP_ROUTE2_NORTH_ARHU",
       "dest_warp_id": "3"
@@ -209,7 +209,7 @@
     {
       "type": "sign",
       "x": 43,
-      "y": 10,
+      "y": 14,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Route1_ARHU_EventScript_DirectionsSign"
