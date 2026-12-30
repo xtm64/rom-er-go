@@ -14,7 +14,6 @@ void CampusLife_BufferName(void);
 void CampusLife_IsPaigeMet(void);
 void CampusLife_SetPaigeMet(void);
 void CampusLife_SetSpeaker(void);
-void CampusLife_BumpLine(void);
 void CampusLife_IntroLine(void);
 void CampusLife_Greet(void);
 void CampusLife_GetHangoutType(void);

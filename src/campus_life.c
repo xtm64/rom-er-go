@@ -91,14 +91,6 @@ static const u16 sStudentGfx[CAMPUS_STUDENT_COUNT][2] =
     [CAMPUS_STUDENT_BATTLER]    = {OBJ_EVENT_GFX_BOY_3,       OBJ_EVENT_GFX_LASS},
 };
 
-static const u8 *const sCareerNames[CAMPUS_STUDENT_COUNT] =
-{
-    [CAMPUS_STUDENT_RESEARCHER] = COMPOUND_STRING("RESEARCHER"),
-    [CAMPUS_STUDENT_JOURNALIST] = COMPOUND_STRING("JOURNALIST"),
-    [CAMPUS_STUDENT_NURSE]      = COMPOUND_STRING("NURSE"),
-    [CAMPUS_STUDENT_BATTLER]    = COMPOUND_STRING("BATTLER"),
-};
-
 static const u8 *const sCareerWhy[CAMPUS_STUDENT_COUNT] =
 {
     [CAMPUS_STUDENT_RESEARCHER] = COMPOUND_STRING("I'm on the RESEARCHER track up in\nthe SCIENCE CENTER.\pPOKéMON still do things nobody can\nexplain. That drives me nuts."),
@@ -982,35 +974,66 @@ void CampusLife_SetSpeaker(void)
     gSpeakerName = sStudentNames[s][ID_IS_GIRL(GetId(s))];
 }
 
-// Tour run-ins: each student bursts out of their building and collides with the player.
-static const u8 *const sBumpLines[CAMPUS_STUDENT_COUNT] =
+// Tour meetings in front of each track building: a welcome that explains their track, a line in
+// which they name their personality type ({STR_VAR_2} = "a SCHOLAR" / "an IDEALIST"), and a send-off.
+// The RESEARCHER bursts out of the SCIENCE CENTER into the player; the others are standing outside.
+static const u8 *const sTourWelcomes[CAMPUS_STUDENT_COUNT] =
 {
-    [CAMPUS_STUDENT_RESEARCHER] = COMPOUND_STRING("Ack! My samples! …Okay. Okay,\nnothing broke. Phew.\pSorry! I'm {STR_VAR_1}.\nI'm a RESEARCHER in there.\pI usually look where I'm going.\nUsually."),
-    [CAMPUS_STUDENT_JOURNALIST] = COMPOUND_STRING("Whoa! Heads up! …Aw, my notes!\pSorry, sorry! I'm {STR_VAR_1}.\nI write for the campus paper.\pMy deadline's in ten minutes, and\nmy editor is going to end me."),
-    [CAMPUS_STUDENT_NURSE]      = COMPOUND_STRING("Oh no, I'm so sorry! Are you hurt?\nIs your POKéMON hurt?\p…Okay. You're fine. Good.\pI'm {STR_VAR_1}. I'm on the\nNURSE track here.\pMy shift ran long, and now I'm\nlate for class!"),
-    [CAMPUS_STUDENT_BATTLER]    = COMPOUND_STRING("Hah! You didn't even budge.\nGood footwork.\pName's {STR_VAR_1}. I train here.\nNot varsity yet.\pYet."),
+    [CAMPUS_STUDENT_RESEARCHER] = COMPOUND_STRING("Oof! Sorry! Welcome to campus,\nnewcomer. I'm {STR_VAR_1}, and I study\lhow POKéMON evolve in that lab."),
+    [CAMPUS_STUDENT_JOURNALIST] = COMPOUND_STRING("Hey, welcome to campus, newcomer!\nI'm {STR_VAR_1}, and I cover campus\lnews for the student paper."),
+    [CAMPUS_STUDENT_NURSE]      = COMPOUND_STRING("Welcome to campus, newcomer! I'm\n{STR_VAR_1}, and I'm training to heal\lPOKéMON at the HEALTH CENTER."),
+    [CAMPUS_STUDENT_BATTLER]    = COMPOUND_STRING("Welcome to campus, newcomer. I'm\n{STR_VAR_1}, a BATTLER. I train in\lthere for a spot on varsity."),
 };
 
-void CampusLife_BumpLine(void)
+static const u8 *const sTourPersonalityLines[CAMPUS_STUDENT_COUNT] =
+{
+    [CAMPUS_STUDENT_RESEARCHER] = COMPOUND_STRING("I tackle every experiment like\n{STR_VAR_2}."),
+    [CAMPUS_STUDENT_JOURNALIST] = COMPOUND_STRING("I chase every story the way\n{STR_VAR_2} would."),
+    [CAMPUS_STUDENT_NURSE]      = COMPOUND_STRING("I care for every patient like\n{STR_VAR_2}."),
+    [CAMPUS_STUDENT_BATTLER]    = COMPOUND_STRING("I like to look at situations in\nbattle as {STR_VAR_2}."),
+};
+
+static const u8 *const sTourSendOffs[CAMPUS_STUDENT_COUNT] =
+{
+    [CAMPUS_STUDENT_RESEARCHER] = COMPOUND_STRING("Anyway, these samples won't wait.\nEnjoy the rest of the tour!"),
+    [CAMPUS_STUDENT_JOURNALIST] = COMPOUND_STRING("I'll let you two get back to it.\nLook for me in tomorrow's paper!"),
+    [CAMPUS_STUDENT_NURSE]      = COMPOUND_STRING("I won't keep you from the tour.\nBring your team by anytime!"),
+    [CAMPUS_STUDENT_BATTLER]    = COMPOUND_STRING("Don't let me hold up the tour.\nCome spar with me sometime!"),
+};
+
+// "a TRADITIONALIST", "an IDEALIST", ... into gStringVar2.
+static void BufferPersonalityWithArticle(u8 s)
+{
+    const u8 *name = sPersonalities[GetPersonality(s)].name;
+
+    switch (name[0])
+    {
+    case CHAR_A:
+    case CHAR_E:
+    case CHAR_I:
+    case CHAR_O:
+    case CHAR_U:
+        StringCopy(gStringVar2, COMPOUND_STRING("an "));
+        break;
+    default:
+        StringCopy(gStringVar2, COMPOUND_STRING("a "));
+        break;
+    }
+    StringAppend(gStringVar2, name);
+}
+
+// The student's side of their tour meeting (VAR_0x8004). Leaves their name in STR_VAR_1 for PAIGE.
+void CampusLife_IntroLine(void)
 {
     u8 s = gSpecialVar_0x8004;
 
     InitCampusLife();
     BufferStudentName(s);
+    BufferPersonalityWithArticle(s);
     gCampusLifeText[0] = EOS;
-    AppendParagraph(sBumpLines[s]);
-    AppendParagraph(sPersonalities[GetPersonality(s)].greeting);
-}
-
-// Tour introduction: "{name}: Hi! I'm ..., ... track." plus their personality's opener.
-void CampusLife_IntroLine(void)
-{
-    u8 s = gSpecialVar_0x8004;
-
-    BufferStudentName(s);
-    StringCopy(gStringVar2, sCareerNames[s]);
-    StringCopy(gCampusLifeText, COMPOUND_STRING("{STR_VAR_1}: Hi! I'm {STR_VAR_1}.\nI'm on the {STR_VAR_2} track."));
-    AppendParagraph(sPersonalities[GetPersonality(s)].greeting);
+    AppendParagraph(sTourWelcomes[s]);
+    AppendParagraph(sTourPersonalityLines[s]);
+    AppendParagraph(sTourSendOffs[s]);
 }
 
 // What they're up to where the player finds them, said on the first chat of the day.

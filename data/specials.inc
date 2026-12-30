@@ -652,7 +652,6 @@ gSpecials::
 	def_special CampusLife_IsPaigeMet
 	def_special CampusLife_SetPaigeMet
 	def_special CampusLife_SetSpeaker
-	def_special CampusLife_BumpLine
 	def_special CampusLife_IntroLine
 	def_special CampusLife_Greet
 	def_special CampusLife_GetHangoutType

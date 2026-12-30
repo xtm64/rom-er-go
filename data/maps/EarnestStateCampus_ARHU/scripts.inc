@@ -221,13 +221,14 @@ EarnestStateCampus_ARHU_EventScript_Tour::
 	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
 	msgbox EarnestStateCampus_ARHU_Text_TourBattleGrounds, MSGBOX_DEFAULT
 	closemessage
+	call_if_eq VAR_TEMP_4, FALSE, EarnestStateCampus_ARHU_EventScript_PlaceJournalist
 	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeToMediaCenter
 	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerToMediaCenter
 	waitmovement 0
 	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
 	msgbox EarnestStateCampus_ARHU_Text_TourMediaCenter, MSGBOX_DEFAULT
 	closemessage
-	call_if_eq VAR_TEMP_4, FALSE, EarnestStateCampus_ARHU_EventScript_BumpJournalist
+	call_if_eq VAR_TEMP_4, FALSE, EarnestStateCampus_ARHU_EventScript_MeetJournalist
 	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
 	msgbox EarnestStateCampus_ARHU_Text_TourMediaCenter2, MSGBOX_DEFAULT
 	closemessage
@@ -268,16 +269,18 @@ EarnestStateCampus_ARHU_EventScript_Tour::
 	msgbox EarnestStateCampus_ARHU_Text_TourScienceCenter, MSGBOX_DEFAULT
 	closemessage
 	call_if_eq VAR_TEMP_4, FALSE, EarnestStateCampus_ARHU_EventScript_BumpResearcher
+	call_if_eq VAR_TEMP_4, FALSE, EarnestStateCampus_ARHU_EventScript_PlaceBattler
 	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeToGymnasium
 	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerToGymnasium
 	waitmovement 0
 	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
 	msgbox EarnestStateCampus_ARHU_Text_TourGymnasium, MSGBOX_DEFAULT
 	closemessage
-	call_if_eq VAR_TEMP_4, FALSE, EarnestStateCampus_ARHU_EventScript_BumpBattler
+	call_if_eq VAR_TEMP_4, FALSE, EarnestStateCampus_ARHU_EventScript_MeetBattler
 	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
 	msgbox EarnestStateCampus_ARHU_Text_TourGymnasium2, MSGBOX_DEFAULT
 	closemessage
+	call_if_eq VAR_TEMP_4, FALSE, EarnestStateCampus_ARHU_EventScript_PlaceNurse
 	applymovement LOCALID_ESU_TOUR_GUIDE, EarnestStateCampus_ARHU_Movement_PaigeToGarden
 	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerToGarden
 	waitmovement 0
@@ -290,7 +293,7 @@ EarnestStateCampus_ARHU_EventScript_Tour::
 	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
 	msgbox EarnestStateCampus_ARHU_Text_TourHealthCenter, MSGBOX_DEFAULT
 	closemessage
-	call_if_eq VAR_TEMP_4, FALSE, EarnestStateCampus_ARHU_EventScript_BumpNurse
+	call_if_eq VAR_TEMP_4, FALSE, EarnestStateCampus_ARHU_EventScript_MeetNurse
 	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
 	msgbox EarnestStateCampus_ARHU_Text_TourHealthCenter2, MSGBOX_DEFAULT
 	closemessage
@@ -304,37 +307,50 @@ EarnestStateCampus_ARHU_EventScript_Tour::
 	releaseall
 	end
 
-EarnestStateCampus_ARHU_EventScript_BumpJournalist::
-	setvar VAR_0x8004, CAMPUS_STUDENT_JOURNALIST
+@ First tour only. The JOURNALIST, BATTLER and NURSE are placed in front of their buildings while the
+@ tour is still out of sight, and PAIGE calls them over when it arrives. The RESEARCHER bursts out of
+@ the SCIENCE CENTER into the player. Each student's own lines come from CampusLife_IntroLine.
+EarnestStateCampus_ARHU_EventScript_PlaceJournalist::
 	clearflag FLAG_TEMP_1C+CAMPUS_STUDENT_JOURNALIST
-	setobjectxyperm LOCALID_ESU_TOUR_STUDENT_1, 30, 21
-	opendoor 30, 21
-	waitdooranim
+	setobjectxyperm LOCALID_ESU_TOUR_STUDENT_1, 30, 22
 	addobject LOCALID_ESU_TOUR_STUDENT_1
-	applymovement LOCALID_ESU_TOUR_STUDENT_1, EarnestStateCampus_ARHU_Movement_StudentBurstOut
-	waitmovement 0
-	closedoor 30, 21
-	waitdooranim
-	playse SE_WALL_HIT
-	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerBumped
-	waitmovement 0
-	special CampusLife_SetSpeaker
-	special CampusLife_BumpLine
-	msgbox gCampusLifeText, MSGBOX_DEFAULT
-	closemessage
+	return
+
+EarnestStateCampus_ARHU_EventScript_PlaceBattler::
+	clearflag FLAG_TEMP_1C+CAMPUS_STUDENT_BATTLER
+	setobjectxyperm LOCALID_ESU_TOUR_STUDENT_3, 29, 40
+	addobject LOCALID_ESU_TOUR_STUDENT_3
+	return
+
+EarnestStateCampus_ARHU_EventScript_PlaceNurse::
+	clearflag FLAG_TEMP_1C+CAMPUS_STUDENT_NURSE
+	setobjectxyperm LOCALID_ESU_TOUR_STUDENT_2, 31, 29
+	addobject LOCALID_ESU_TOUR_STUDENT_2
+	return
+
+EarnestStateCampus_ARHU_EventScript_MeetJournalist::
+	setvar VAR_0x8004, CAMPUS_STUDENT_JOURNALIST
 	special CampusLife_BufferName
 	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
-	msgbox EarnestStateCampus_ARHU_Text_PaigeAboutJournalist, MSGBOX_DEFAULT
+	msgbox EarnestStateCampus_ARHU_Text_PaigeCallsJournalist, MSGBOX_DEFAULT
 	closemessage
+	applymovement LOCALID_ESU_TOUR_STUDENT_1, Common_Movement_FaceDown
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	waitmovement 0
 	special CampusLife_SetSpeaker
-	msgbox EarnestStateCampus_ARHU_Text_JournalistGottaGo, MSGBOX_DEFAULT
+	special CampusLife_IntroLine
+	msgbox gCampusLifeText, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_ESU_TOUR_STUDENT_1, EarnestStateCampus_ARHU_Movement_StudentRunOffMediaCenter
 	waitmovement 0
 	removeobject LOCALID_ESU_TOUR_STUDENT_1
 	setflag FLAG_TEMP_1C+CAMPUS_STUDENT_JOURNALIST
 	applymovement LOCALID_ESU_TOUR_GUIDE, Common_Movement_FacePlayer
+	turnobject LOCALID_PLAYER, DIR_EAST
 	waitmovement 0
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
+	msgbox EarnestStateCampus_ARHU_Text_PaigeAboutJournalist, MSGBOX_DEFAULT
+	closemessage
 	return
 
 EarnestStateCampus_ARHU_EventScript_BumpResearcher::
@@ -348,88 +364,69 @@ EarnestStateCampus_ARHU_EventScript_BumpResearcher::
 	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerBumped
 	waitmovement 0
 	special CampusLife_SetSpeaker
-	special CampusLife_BumpLine
+	special CampusLife_IntroLine
 	msgbox gCampusLifeText, MSGBOX_DEFAULT
-	closemessage
-	special CampusLife_BufferName
-	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
-	msgbox EarnestStateCampus_ARHU_Text_PaigeAboutResearcher, MSGBOX_DEFAULT
-	closemessage
-	special CampusLife_SetSpeaker
-	msgbox EarnestStateCampus_ARHU_Text_ResearcherGottaGo, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_ESU_TOUR_STUDENT_0, EarnestStateCampus_ARHU_Movement_StudentRunOffScienceCenter
 	waitmovement 0
 	removeobject LOCALID_ESU_TOUR_STUDENT_0
 	setflag FLAG_TEMP_1C+CAMPUS_STUDENT_RESEARCHER
 	applymovement LOCALID_ESU_TOUR_GUIDE, Common_Movement_FacePlayer
+	turnobject LOCALID_PLAYER, DIR_EAST
 	waitmovement 0
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
+	msgbox EarnestStateCampus_ARHU_Text_PaigeAboutResearcher, MSGBOX_DEFAULT
+	closemessage
 	return
 
-EarnestStateCampus_ARHU_EventScript_BumpBattler::
+EarnestStateCampus_ARHU_EventScript_MeetBattler::
 	setvar VAR_0x8004, CAMPUS_STUDENT_BATTLER
-	clearflag FLAG_TEMP_1C+CAMPUS_STUDENT_BATTLER
-	setobjectxyperm LOCALID_ESU_TOUR_STUDENT_3, 29, 39
-	opendoor 29, 39
-	waitdooranim
-	addobject LOCALID_ESU_TOUR_STUDENT_3
-	applymovement LOCALID_ESU_TOUR_STUDENT_3, EarnestStateCampus_ARHU_Movement_StudentBurstOut
-	waitmovement 0
-	closedoor 29, 39
-	waitdooranim
-	playse SE_WALL_HIT
-	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerBumped
-	waitmovement 0
-	special CampusLife_SetSpeaker
-	special CampusLife_BumpLine
-	msgbox gCampusLifeText, MSGBOX_DEFAULT
-	closemessage
 	special CampusLife_BufferName
 	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
-	msgbox EarnestStateCampus_ARHU_Text_PaigeAboutBattler, MSGBOX_DEFAULT
+	msgbox EarnestStateCampus_ARHU_Text_PaigeCallsBattler, MSGBOX_DEFAULT
 	closemessage
+	applymovement LOCALID_ESU_TOUR_STUDENT_3, Common_Movement_FaceDown
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	waitmovement 0
 	special CampusLife_SetSpeaker
-	msgbox EarnestStateCampus_ARHU_Text_BattlerGottaGo, MSGBOX_DEFAULT
+	special CampusLife_IntroLine
+	msgbox gCampusLifeText, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_ESU_TOUR_STUDENT_3, EarnestStateCampus_ARHU_Movement_StudentRunOffGymnasium
 	waitmovement 0
 	removeobject LOCALID_ESU_TOUR_STUDENT_3
 	setflag FLAG_TEMP_1C+CAMPUS_STUDENT_BATTLER
 	applymovement LOCALID_ESU_TOUR_GUIDE, Common_Movement_FacePlayer
+	turnobject LOCALID_PLAYER, DIR_WEST
 	waitmovement 0
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
+	msgbox EarnestStateCampus_ARHU_Text_PaigeAboutBattler, MSGBOX_DEFAULT
+	closemessage
 	return
 
-EarnestStateCampus_ARHU_EventScript_BumpNurse::
+EarnestStateCampus_ARHU_EventScript_MeetNurse::
 	setvar VAR_0x8004, CAMPUS_STUDENT_NURSE
-	clearflag FLAG_TEMP_1C+CAMPUS_STUDENT_NURSE
-	setobjectxyperm LOCALID_ESU_TOUR_STUDENT_2, 31, 28
-	opendoor 31, 28
-	waitdooranim
-	addobject LOCALID_ESU_TOUR_STUDENT_2
-	applymovement LOCALID_ESU_TOUR_STUDENT_2, EarnestStateCampus_ARHU_Movement_StudentBurstOut
-	waitmovement 0
-	closedoor 31, 28
-	waitdooranim
-	playse SE_WALL_HIT
-	applymovement LOCALID_PLAYER, EarnestStateCampus_ARHU_Movement_PlayerBumped
-	waitmovement 0
-	special CampusLife_SetSpeaker
-	special CampusLife_BumpLine
-	msgbox gCampusLifeText, MSGBOX_DEFAULT
-	closemessage
 	special CampusLife_BufferName
 	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
-	msgbox EarnestStateCampus_ARHU_Text_PaigeAboutNurse, MSGBOX_DEFAULT
+	msgbox EarnestStateCampus_ARHU_Text_PaigeCallsNurse, MSGBOX_DEFAULT
 	closemessage
+	applymovement LOCALID_ESU_TOUR_STUDENT_2, Common_Movement_FaceDown
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	waitmovement 0
 	special CampusLife_SetSpeaker
-	msgbox EarnestStateCampus_ARHU_Text_NurseGottaGo, MSGBOX_DEFAULT
+	special CampusLife_IntroLine
+	msgbox gCampusLifeText, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_ESU_TOUR_STUDENT_2, EarnestStateCampus_ARHU_Movement_StudentRunOffHealthCenter
 	waitmovement 0
 	removeobject LOCALID_ESU_TOUR_STUDENT_2
 	setflag FLAG_TEMP_1C+CAMPUS_STUDENT_NURSE
 	applymovement LOCALID_ESU_TOUR_GUIDE, Common_Movement_FacePlayer
+	turnobject LOCALID_PLAYER, DIR_EAST
 	waitmovement 0
+	setspeaker EarnestStateCampus_ARHU_Text_SpeakerPaige
+	msgbox EarnestStateCampus_ARHU_Text_PaigeAboutNurse, MSGBOX_DEFAULT
+	closemessage
 	return
 
 @ The four students only appear during their tour run-ins.
@@ -1139,38 +1136,34 @@ EarnestStateCampus_ARHU_Text_TourHealthCenter2:
 	.string "in there, so your POKéMON are in\l"
 	.string "good hands.$"
 
-EarnestStateCampus_ARHU_Text_PaigeAboutJournalist:
-	.string "Ha! That's {STR_VAR_1}. Always chasing a\n"
-	.string "story. Usually at full speed.$"
+EarnestStateCampus_ARHU_Text_PaigeCallsJournalist:
+	.string "Oh! Speaking of the paper… Hey,\n"
+	.string "{STR_VAR_1}! Come meet someone new!$"
 
-EarnestStateCampus_ARHU_Text_JournalistGottaGo:
-	.string "Gotta run! Read the paper\n"
-	.string "tomorrow, okay? Bye!$"
+EarnestStateCampus_ARHU_Text_PaigeCallsBattler:
+	.string "Hey, {STR_VAR_1}! Got a second? Come\n"
+	.string "meet someone new!$"
+
+EarnestStateCampus_ARHU_Text_PaigeCallsNurse:
+	.string "Oh, there's {STR_VAR_1}! Hey! Come\n"
+	.string "say hi to someone new!$"
+
+EarnestStateCampus_ARHU_Text_PaigeAboutJournalist:
+	.string "Ha! {STR_VAR_1}'s always chasing a\n"
+	.string "story. Usually at full speed.$"
 
 EarnestStateCampus_ARHU_Text_PaigeAboutResearcher:
 	.string "{STR_VAR_1} practically lives in that\n"
 	.string "lab. Say hi sometime!$"
 
-EarnestStateCampus_ARHU_Text_ResearcherGottaGo:
-	.string "I have to get these to the lab\n"
-	.string "before they warm up. See you!$"
-
 EarnestStateCampus_ARHU_Text_PaigeAboutBattler:
 	.string "{STR_VAR_1} has been chasing a varsity\n"
 	.string "spot since freshman year.$"
 
-EarnestStateCampus_ARHU_Text_BattlerGottaGo:
-	.string "Laps! Coach'll kill me if I'm\n"
-	.string "late. Later!$"
-
 EarnestStateCampus_ARHU_Text_PaigeAboutNurse:
-	.string "That's {STR_VAR_1}. Works more shifts than\n"
+	.string "{STR_VAR_1} works more shifts than\n"
 	.string "anyone in there. Sweetest person\l"
 	.string "on campus.$"
-
-EarnestStateCampus_ARHU_Text_NurseGottaGo:
-	.string "Ahh, I'm so late! It was nice\n"
-	.string "meeting you!$"
 
 EarnestStateCampus_ARHU_Text_TourSchedule:
 	.string "Oh, one more thing!\p"
