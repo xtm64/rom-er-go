@@ -34,3 +34,23 @@ FervorFieldCity_SafariZone_East_ARHU_Text_Directions::
 	.string "NORTH: AREA 2\n"
 	.string "SOUTH: CENTER AREA$"
 
+
+FervorFieldCity_SafariZone_East_ARHU_EventScript_Lass::
+	msgbox FervorFieldCity_SafariZone_East_ARHU_Text_Lass, MSGBOX_NPC
+	end
+
+FervorFieldCity_SafariZone_East_ARHU_Text_Lass::
+	.string "I've let three Fire types walk\n"
+	.string "right past me already.\p"
+	.string "We only get to keep one, right?\n"
+	.string "I want to feel it when I meet\l"
+	.string "the right one.$"
+
+FervorFieldCity_SafariZone_East_ARHU_EventScript_BugCatcher::
+	msgbox FervorFieldCity_SafariZone_East_ARHU_Text_BugCatcher, MSGBOX_NPC
+	end
+
+FervorFieldCity_SafariZone_East_ARHU_Text_BugCatcher::
+	.string "Shh! Something rustled in there!\p"
+	.string "If it's a Grass type, it's mine.\n"
+	.string "I saw it first!$"

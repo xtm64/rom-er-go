@@ -664,8 +664,8 @@
 #define FLAG_HIDDEN_ITEM_ROUTE_123_RARE_CANDY                (FLAG_HIDDEN_ITEMS_START + 0x6E)
 #define FLAG_HIDDEN_ITEM_ROUTE_105_BIG_PEARL                 (FLAG_HIDDEN_ITEMS_START + 0x6F)
 
-#define FLAG_HIDDEN_ITEM_FERVOR_SAFARI_CENTER_LEAF_STONE (FLAG_HIDDEN_ITEMS_START + 0x71) // Fervor Safari Center hidden item (27,15)
-#define FLAG_HIDDEN_ITEM_FERVOR_SAFARI_WEST_REVIVE      (FLAG_HIDDEN_ITEMS_START + 0x72) // Fervor Safari West hidden item (13,11)
+#define FLAG_ITEM_FERVOR_SAFARI_CENTER_POTION   (FLAG_HIDDEN_ITEMS_START + 0x71) // Fervor Safari Center item ball on the pond island (27,15); was a hidden item, slot kept so saves carry over
+#define FLAG_ITEM_FERVOR_SAFARI_WEST_REVIVE     (FLAG_HIDDEN_ITEMS_START + 0x72) // Fervor Safari West item ball (13,11); was a hidden item, slot kept so saves carry over
 #define FLAG_HIDDEN_ITEM_EARNEST_STATE_MUSEUM_RARE_BONE   (FLAG_HIDDEN_ITEMS_START + 0x73) // Earnest State Museum hidden item (20,12)
 #define FLAG_HIDDEN_ITEM_EARNEST_STATE_DORM_RARE_CANDY    (FLAG_HIDDEN_ITEMS_START + 0x74) // Earnest State Dorm 2F hidden item (13,7)
 #define FLAG_HIDDEN_ITEM_EARNEST_STATE_GARDEN_REVIVAL_HERB (FLAG_HIDDEN_ITEMS_START + 0x75) // Earnest State garden hidden item (29,8)
@@ -710,14 +710,14 @@
 #define FLAG_ITEM_RIDGEHOLT_GYM_REVIVE                   0x290 // Item ball (Timber Yard, east loop)
 #define FLAG_ITEM_RIDGEHOLT_GYM_RARE_CANDY               0x291 // Item ball (Timber Yard, west pocket)
 #define FLAG_HIDE_RIDGEHOLT_CABIN_VICTORIA               0x292 // Victoria headed back down the mountain after the Ridgeholt badge
-#define FLAG_UNUSED_0x293  0x293 // Unused Flag
-#define FLAG_UNUSED_0x294  0x294 // Unused Flag
-#define FLAG_UNUSED_0x295  0x295 // Unused Flag
-#define FLAG_UNUSED_0x296  0x296 // Unused Flag
-#define FLAG_UNUSED_0x297  0x297 // Unused Flag
-#define FLAG_UNUSED_0x298  0x298 // Unused Flag
-#define FLAG_UNUSED_0x299  0x299 // Unused Flag
-#define FLAG_UNUSED_0x29A  0x29A // Unused Flag
+#define FLAG_ITEM_FERVOR_SAFARI_CENTER_GREAT_BALL        0x293 // Fervor Safari Center item ball (ITEM_GREAT_BALL) at 10,16
+#define FLAG_ITEM_FERVOR_SAFARI_CENTER_SITRUS_BERRY      0x294 // Fervor Safari Center item ball (ITEM_SITRUS_BERRY) at 42,10
+#define FLAG_ITEM_FERVOR_SAFARI_EAST_MIRACLE_SEED        0x295 // Fervor Safari East item ball (ITEM_MIRACLE_SEED) at 28,24
+#define FLAG_ITEM_FERVOR_SAFARI_EAST_SUPER_POTION        0x296 // Fervor Safari East item ball (ITEM_SUPER_POTION) at 43,28
+#define FLAG_ITEM_FERVOR_SAFARI_NORTH_MYSTIC_WATER       0x297 // Fervor Safari North item ball (ITEM_MYSTIC_WATER) at 42,22
+#define FLAG_ITEM_FERVOR_SAFARI_NORTH_ETHER              0x298 // Fervor Safari North item ball (ITEM_ETHER) at 10,5
+#define FLAG_ITEM_FERVOR_SAFARI_WEST_CHARCOAL            0x299 // Fervor Safari West item ball (ITEM_CHARCOAL) at 29,30
+#define FLAG_ITEM_FERVOR_SAFARI_WEST_FULL_HEAL           0x29A // Fervor Safari West item ball (ITEM_FULL_HEAL) at 12,8
 #define FLAG_UNUSED_0x29B  0x29B // Unused Flag
 #define FLAG_UNUSED_0x29C  0x29C // Unused Flag
 #define FLAG_UNUSED_0x29D  0x29D // Unused Flag

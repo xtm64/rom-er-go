@@ -52,3 +52,23 @@ FervorFieldCity_SafariZone_North_ARHU_Text_Directions::
 	.string "EAST: AREA 1\p"
 	.string "SOUTH: CENTER AREA$"
 
+
+FervorFieldCity_SafariZone_North_ARHU_EventScript_SchoolKid::
+	msgbox FervorFieldCity_SafariZone_North_ARHU_Text_SchoolKid, MSGBOX_NPC
+	end
+
+FervorFieldCity_SafariZone_North_ARHU_Text_SchoolKid::
+	.string "That Holt guy shoved right past\n"
+	.string "me back there. Didn't even say hi.\p"
+	.string "The Professor told us to help each\n"
+	.string "other out...\p"
+	.string "Guess not everybody was listening.$"
+
+FervorFieldCity_SafariZone_North_ARHU_EventScript_Picnicker::
+	msgbox FervorFieldCity_SafariZone_North_ARHU_Text_Picnicker, MSGBOX_NPC
+	end
+
+FervorFieldCity_SafariZone_North_ARHU_Text_Picnicker::
+	.string "I packed lunch for two!\p"
+	.string "One for me, and one for whoever\n"
+	.string "comes home with me today.$"
