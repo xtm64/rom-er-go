@@ -85,43 +85,43 @@
       "x": 52,
       "y": 35,
       "elevation": 0,
-      "dest_map": "MAP_WILLOWSVILLE_ARHU",
-      "dest_warp_id": "7"
+      "dest_map": "MAP_WILLOW_WOODS_EAST_GATE_ARHU",
+      "dest_warp_id": "0"
     },
     {
       "x": 52,
       "y": 36,
       "elevation": 0,
-      "dest_map": "MAP_WILLOWSVILLE_ARHU",
-      "dest_warp_id": "8"
+      "dest_map": "MAP_WILLOW_WOODS_EAST_GATE_ARHU",
+      "dest_warp_id": "0"
     },
     {
       "x": 52,
       "y": 37,
       "elevation": 0,
-      "dest_map": "MAP_WILLOWSVILLE_ARHU",
-      "dest_warp_id": "9"
+      "dest_map": "MAP_WILLOW_WOODS_EAST_GATE_ARHU",
+      "dest_warp_id": "0"
     },
     {
       "x": 4,
       "y": 9,
       "elevation": 0,
-      "dest_map": "MAP_WILLOW_RANCH_ARHU",
+      "dest_map": "MAP_WILLOW_WOODS_WEST_GATE_ARHU",
       "dest_warp_id": "1"
     },
     {
       "x": 4,
       "y": 10,
       "elevation": 0,
-      "dest_map": "MAP_WILLOW_RANCH_ARHU",
-      "dest_warp_id": "2"
+      "dest_map": "MAP_WILLOW_WOODS_WEST_GATE_ARHU",
+      "dest_warp_id": "1"
     },
     {
       "x": 4,
       "y": 11,
       "elevation": 0,
-      "dest_map": "MAP_WILLOW_RANCH_ARHU",
-      "dest_warp_id": "3"
+      "dest_map": "MAP_WILLOW_WOODS_WEST_GATE_ARHU",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

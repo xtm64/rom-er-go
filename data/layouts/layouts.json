@@ -10069,6 +10069,66 @@
       "blockdata_filepath": "data/layouts/Ridgeholt_Gym_ARHU/map.bin",
       "border_height": 2,
       "border_width": 2
+    },
+    {
+      "id": "LAYOUT_ROUTE1_SOUTH_GATE_ARHU",
+      "name": "Route1_SouthGate_ARHU_Layout",
+      "width": 9,
+      "height": 11,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_GenericBuilding2",
+      "border_filepath": "data/layouts/Route1_SouthGate_ARHU/border.bin",
+      "blockdata_filepath": "data/layouts/Route1_SouthGate_ARHU/map.bin",
+      "border_height": 2,
+      "border_width": 2
+    },
+    {
+      "id": "LAYOUT_ROUTE1_NORTH_GATE_ARHU",
+      "name": "Route1_NorthGate_ARHU_Layout",
+      "width": 9,
+      "height": 11,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_GenericBuilding2",
+      "border_filepath": "data/layouts/Route1_NorthGate_ARHU/border.bin",
+      "blockdata_filepath": "data/layouts/Route1_NorthGate_ARHU/map.bin",
+      "border_height": 2,
+      "border_width": 2
+    },
+    {
+      "id": "LAYOUT_WILLOWSVILLE_SOUTH_GATE_ARHU",
+      "name": "Willowsville_SouthGate_ARHU_Layout",
+      "width": 9,
+      "height": 11,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_GenericBuilding2",
+      "border_filepath": "data/layouts/Willowsville_SouthGate_ARHU/border.bin",
+      "blockdata_filepath": "data/layouts/Willowsville_SouthGate_ARHU/map.bin",
+      "border_height": 2,
+      "border_width": 2
+    },
+    {
+      "id": "LAYOUT_WILLOW_WOODS_EAST_GATE_ARHU",
+      "name": "WillowWoods_EastGate_ARHU_Layout",
+      "width": 13,
+      "height": 9,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_GenericBuilding2",
+      "border_filepath": "data/layouts/WillowWoods_EastGate_ARHU/border.bin",
+      "blockdata_filepath": "data/layouts/WillowWoods_EastGate_ARHU/map.bin",
+      "border_height": 2,
+      "border_width": 2
+    },
+    {
+      "id": "LAYOUT_WILLOW_WOODS_WEST_GATE_ARHU",
+      "name": "WillowWoods_WestGate_ARHU_Layout",
+      "width": 13,
+      "height": 9,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_GenericBuilding2",
+      "border_filepath": "data/layouts/WillowWoods_WestGate_ARHU/border.bin",
+      "blockdata_filepath": "data/layouts/WillowWoods_WestGate_ARHU/map.bin",
+      "border_height": 2,
+      "border_width": 2
     }
   ]
 }

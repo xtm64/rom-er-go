@@ -215,6 +215,58 @@
       "trainer_sight_or_berry_tree_id": "ITEM_BERRY_JUICE",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_WILLOW_RANCH_BERRY_JUICE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(MAREEP)",
+      "x": 26,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 2,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(LILLIPUP)",
+      "x": 30,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 2,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(BUNEARY)",
+      "x": 33,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(HOPPIP)",
+      "x": 26,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_11"
     }
   ],
   "warp_events": [
@@ -229,22 +281,22 @@
       "x": 38,
       "y": 13,
       "elevation": 0,
-      "dest_map": "MAP_WILLOW_WOODS_ARHU",
-      "dest_warp_id": "3"
+      "dest_map": "MAP_WILLOW_WOODS_WEST_GATE_ARHU",
+      "dest_warp_id": "0"
     },
     {
       "x": 38,
       "y": 14,
       "elevation": 0,
-      "dest_map": "MAP_WILLOW_WOODS_ARHU",
-      "dest_warp_id": "4"
+      "dest_map": "MAP_WILLOW_WOODS_WEST_GATE_ARHU",
+      "dest_warp_id": "0"
     },
     {
       "x": 38,
       "y": 15,
       "elevation": 0,
-      "dest_map": "MAP_WILLOW_WOODS_ARHU",
-      "dest_warp_id": "5"
+      "dest_map": "MAP_WILLOW_WOODS_WEST_GATE_ARHU",
+      "dest_warp_id": "0"
     },
     {
       "x": 1,

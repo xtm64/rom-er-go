@@ -55,50 +55,50 @@
       "x": 14,
       "y": 21,
       "elevation": 0,
-      "dest_map": "MAP_ROUTE2_NORTH_ARHU",
-      "dest_warp_id": "4"
+      "dest_map": "MAP_WILLOWSVILLE_SOUTH_GATE_ARHU",
+      "dest_warp_id": "0"
     },
     {
       "x": 15,
       "y": 21,
       "elevation": 0,
-      "dest_map": "MAP_ROUTE2_NORTH_ARHU",
-      "dest_warp_id": "5"
+      "dest_map": "MAP_WILLOWSVILLE_SOUTH_GATE_ARHU",
+      "dest_warp_id": "0"
     },
     {
       "x": 16,
       "y": 21,
       "elevation": 0,
-      "dest_map": "MAP_ROUTE2_NORTH_ARHU",
-      "dest_warp_id": "6"
+      "dest_map": "MAP_WILLOWSVILLE_SOUTH_GATE_ARHU",
+      "dest_warp_id": "0"
     },
     {
       "x": 17,
       "y": 21,
       "elevation": 0,
-      "dest_map": "MAP_ROUTE2_NORTH_ARHU",
-      "dest_warp_id": "7"
+      "dest_map": "MAP_WILLOWSVILLE_SOUTH_GATE_ARHU",
+      "dest_warp_id": "0"
     },
     {
       "x": 4,
       "y": 10,
       "elevation": 0,
-      "dest_map": "MAP_WILLOW_WOODS_ARHU",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_WILLOW_WOODS_EAST_GATE_ARHU",
+      "dest_warp_id": "1"
     },
     {
       "x": 4,
       "y": 11,
       "elevation": 0,
-      "dest_map": "MAP_WILLOW_WOODS_ARHU",
+      "dest_map": "MAP_WILLOW_WOODS_EAST_GATE_ARHU",
       "dest_warp_id": "1"
     },
     {
       "x": 4,
       "y": 12,
       "elevation": 0,
-      "dest_map": "MAP_WILLOW_WOODS_ARHU",
-      "dest_warp_id": "2"
+      "dest_map": "MAP_WILLOW_WOODS_EAST_GATE_ARHU",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

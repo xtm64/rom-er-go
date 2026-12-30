@@ -1904,3 +1904,13 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
         .include "data/maps/Ridgeholt_House_ARHU/scripts.inc"
 
         .include "data/maps/Ridgeholt_TradingPost_ARHU/scripts.inc"
+
+        .include "data/maps/Route1_SouthGate_ARHU/scripts.inc"
+
+        .include "data/maps/Route1_NorthGate_ARHU/scripts.inc"
+
+        .include "data/maps/Willowsville_SouthGate_ARHU/scripts.inc"
+
+        .include "data/maps/WillowWoods_EastGate_ARHU/scripts.inc"
+
+        .include "data/maps/WillowWoods_WestGate_ARHU/scripts.inc"

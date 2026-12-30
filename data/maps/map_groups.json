@@ -1259,7 +1259,12 @@
     "Ridgeholt_RangerOutpost_ARHU",
     "Ridgeholt_Lookout_ARHU",
     "Ridgeholt_House_ARHU",
-    "Ridgeholt_TradingPost_ARHU"
+    "Ridgeholt_TradingPost_ARHU",
+    "Route1_SouthGate_ARHU",
+    "Route1_NorthGate_ARHU",
+    "Willowsville_SouthGate_ARHU",
+    "WillowWoods_EastGate_ARHU",
+    "WillowWoods_WestGate_ARHU"
   ],
   "gMapGroup_SafariZone_ARHU": [
     "FervorFieldCity_SafariZone_Center_ARHU",
