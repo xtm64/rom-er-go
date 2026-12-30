@@ -3,7 +3,6 @@
   "name": "EarnestStateCampus_LectureHall_ARHU",
   "layout": "LAYOUT_RUSTBORO_CITY_POKEMON_SCHOOL",
   "music": "MUS_SCHOOL",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_EARNEST_STATE_CAMPUS",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -256,5 +255,6 @@
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "EarnestStateCampus_LectureHall_ARHU_EventScript_Notebook"
     }
-  ]
+  ],
+  "region": "REGION_HOENN"
 }

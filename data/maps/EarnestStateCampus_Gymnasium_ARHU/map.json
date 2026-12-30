@@ -3,7 +3,6 @@
   "name": "EarnestStateCampus_Gymnasium_ARHU",
   "layout": "LAYOUT_EARNEST_STATE_CAMPUS_GYMNASIUM_ARHU",
   "music": "MUS_GYM",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_EARNEST_STATE_CAMPUS",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -259,5 +258,6 @@
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "EarnestStateCampus_Gymnasium_ARHU_EventScript_UnofficialNotice"
     }
-  ]
+  ],
+  "region": "REGION_HOENN"
 }
