@@ -9371,7 +9371,7 @@
     {
       "id": "LAYOUT_FERVOR_FIELD_CITY_ARHU",
       "name": "FervorFieldCity_ARHU_Layout",
-      "width": 48,
+      "width": 52,
       "height": 40,
       "primary_tileset": "gTileset_General_Frlg",
       "secondary_tileset": "gTileset_FuchsiaCity",

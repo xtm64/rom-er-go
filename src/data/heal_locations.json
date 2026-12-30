@@ -353,7 +353,7 @@
     {
       "id": "HEAL_LOCATION_FERVOR_FIELD",
       "map": "MAP_FERVOR_FIELD_CITY_ARHU",
-      "x": 6,
+      "x": 10,
       "y": 4,
       "respawn_map": "MAP_FERVOR_FIELD_PLAYERS_HOUSE_2F_ARHU",
       "respawn_npc": "0"
@@ -361,7 +361,7 @@
     {
       "id": "HEAL_LOCATION_FERVOR_FIELD_POKEMON_CENTER",
       "map": "MAP_FERVOR_FIELD_CITY_ARHU",
-      "x": 29,
+      "x": 33,
       "y": 22,
       "respawn_map": "MAP_FERVOR_FIELD_POKEMON_CENTER_1F_ARHU",
       "respawn_npc": "LOCALID_FERVOR_FIELD_NURSE"
