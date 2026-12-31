@@ -157,6 +157,15 @@ enum __attribute__((__packed__)) Flavor
 #define BERRY_TREE_WILLOW_RANCH_12    101
 #define BERRY_TREE_WILLOW_RANCH_13    102
 #define BERRY_TREE_WILLOW_RANCH_14    103
+// Earnest State "Seed to Bloom" botanical garden plots (seeded on the first campus visit)
+#define BERRY_TREE_EARNEST_STATE_GARDEN_1 104
+#define BERRY_TREE_EARNEST_STATE_GARDEN_2 105
+#define BERRY_TREE_EARNEST_STATE_GARDEN_3 106
+#define BERRY_TREE_EARNEST_STATE_GARDEN_4 107
+#define BERRY_TREE_EARNEST_STATE_GARDEN_5 108
+#define BERRY_TREE_EARNEST_STATE_GARDEN_6 109
+#define BERRY_TREE_EARNEST_STATE_GARDEN_7 110
+#define BERRY_TREE_EARNEST_STATE_GARDEN_8 111
 
 // Remainder are unused
 

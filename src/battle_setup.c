@@ -474,6 +474,40 @@ void StartWallyTutorialBattle(void)
     CreateBattleStartTask(B_TRANSITION_SLICE, 0);
 }
 
+// Fervor Field: before the challenge, Tanglewood coaches Ellis through a Safari catch as an example.
+// A Safari battle with Ellis's back pic, driven by battle_controller_safari.c instead of the
+// player. Outcomes are fixed so it always plays the same way: POKéBLOCK, GO NEAR, two balls that
+// break open, then FUECOCO flees. Nothing is caught and none of the player's POKéBLOCKs are used.
+EWRAM_DATA bool8 gIsFervorSafariTutorial = FALSE;
+EWRAM_DATA static u8 sNumSafariBallsBeforeTutorial = 0;
+
+static void CB2_EndFervorSafariTutorialBattle(void)
+{
+    gIsFervorSafariTutorial = FALSE;
+    gNumSafariBalls = sNumSafariBallsBeforeTutorial;
+    SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+}
+
+void StartFervorSafariTutorialBattle(void)
+{
+    ZeroEnemyPartyMons();
+    CreateMaleMon(&gParties[B_TRAINER_OPPONENT_A][0], SPECIES_FUECOCO, 5);
+    gIsFervorSafariTutorial = TRUE;
+    sNumSafariBallsBeforeTutorial = gNumSafariBalls;
+    gNumSafariBalls = FERVOR_SAFARI_TUTORIAL_BALLS;
+    LockPlayerFieldControls();
+    gMain.savedCallback = CB2_EndFervorSafariTutorialBattle;
+    gBattleTypeFlags = BATTLE_TYPE_SAFARI;
+    CreateBattleStartTask(GetWildBattleTransition(), 0);
+}
+
+// FUECOCO watches until Ellis's first ball has been thrown, then flees on the next turn,
+// right after the second ball breaks open (the player always acts first in a Safari battle).
+bool32 FervorSafariTutorial_MonFlees(void)
+{
+    return gNumSafariBalls < FERVOR_SAFARI_TUTORIAL_BALLS;
+}
+
 void StartOldManTutorialBattle(void)
 {
     CreateMaleMon(&gParties[B_TRAINER_OPPONENT_A][0], SPECIES_WEEDLE, 5);

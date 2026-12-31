@@ -353,7 +353,7 @@
     {
       "id": "HEAL_LOCATION_FERVOR_FIELD",
       "map": "MAP_FERVOR_FIELD_CITY_ARHU",
-      "x": 6,
+      "x": 10,
       "y": 4,
       "respawn_map": "MAP_FERVOR_FIELD_PLAYERS_HOUSE_2F_ARHU",
       "respawn_npc": "0"
@@ -361,7 +361,7 @@
     {
       "id": "HEAL_LOCATION_FERVOR_FIELD_POKEMON_CENTER",
       "map": "MAP_FERVOR_FIELD_CITY_ARHU",
-      "x": 29,
+      "x": 33,
       "y": 22,
       "respawn_map": "MAP_FERVOR_FIELD_POKEMON_CENTER_1F_ARHU",
       "respawn_npc": "LOCALID_FERVOR_FIELD_NURSE"
@@ -369,7 +369,7 @@
     {
       "id": "HEAL_LOCATION_WILLOWSVILLE",
       "map": "MAP_WILLOWSVILLE_ARHU",
-      "x": 8,
+      "x": 12,
       "y": 8,
       "respawn_map": "MAP_WILLOWSVILLE_WESTINS_HOUSE_2F_ARHU",
       "respawn_npc": "0"
@@ -378,9 +378,25 @@
       "id": "HEAL_LOCATION_EARNEST_TOWNSHIP",
       "map": "MAP_EARNEST_TOWNSHIP_ARHU",
       "x": 24,
-      "y": 15,
+      "y": 20,
       "respawn_map": "MAP_EARNEST_POKEMON_CENTER_1F_ARHU",
       "respawn_npc": "LOCALID_EARNEST_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_IKPEE_VALLEY",
+      "map": "MAP_IKPEE_VALLEY_ARHU",
+      "x": 16,
+      "y": 4,
+      "respawn_map": "MAP_IKPEE_VALLEY_POKEMON_CENTER_1F_ARHU",
+      "respawn_npc": "LOCALID_IKPEE_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_RIDGEHOLT",
+      "map": "MAP_RIDGEHOLT_ARHU",
+      "x": 17,
+      "y": 26,
+      "respawn_map": "MAP_RIDGEHOLT_POKEMON_CENTER_1F_ARHU",
+      "respawn_npc": "LOCALID_RIDGEHOLT_NURSE"
     }
   ]
 }

@@ -133,6 +133,10 @@ static const u8 sSecretBaseEntrancePositions[NUM_SECRET_BASE_GROUPS * 4] =
     [SECRET_BASE_SHRUB2]       = MAP_NUM(MAP_SECRET_BASE_SHRUB2),       0,  1,  2,
     [SECRET_BASE_SHRUB3]       = MAP_NUM(MAP_SECRET_BASE_SHRUB3),       0,  7,  8,
     [SECRET_BASE_SHRUB4]       = MAP_NUM(MAP_SECRET_BASE_SHRUB4),       0,  9,  6,
+    [SECRET_BASE_APT_BASIC]    = MAP_NUM(MAP_EARNEST_APARTMENT_BASIC_ARHU),  0,  2,  3,
+    [SECRET_BASE_APT_MODERN]   = MAP_NUM(MAP_EARNEST_APARTMENT_MODERN_ARHU), 0,  1,  2,
+    [SECRET_BASE_APT_GIRLY]    = MAP_NUM(MAP_EARNEST_APARTMENT_GIRLY_ARHU),  0,  7,  8,
+    [SECRET_BASE_APT_LUXURY]   = MAP_NUM(MAP_EARNEST_APARTMENT_LUXURY_ARHU), 0,  4, 10,
 };
 
 #define GET_BASE_MAP_NUM(group)    (sSecretBaseEntrancePositions[(group) + 0])
@@ -376,6 +380,25 @@ void SetPlayerSecretBase(void)
     VarSet(VAR_SECRET_BASE_MAP, gMapHeader.regionMapSectionId);
 }
 
+// Earnest Apartment: the front desk assigns the room (id in VAR_0x8004) and the resident door enters it.
+void SetPlayerApartmentBase(void)
+{
+    sCurSecretBaseId = gSpecialVar_0x8004;
+    SetPlayerSecretBase();
+}
+
+void GetPlayerSecretBaseId(void)
+{
+    gSpecialVar_Result = gSaveBlock1Ptr->secretBases[0].secretBaseId;
+}
+
+void EnterApartmentBase(void)
+{
+    sCurSecretBaseId = gSaveBlock1Ptr->secretBases[0].secretBaseId;
+    VarSet(VAR_CURRENT_SECRET_BASE, 0);
+    EnterSecretBase();
+}
+
 // Set the 'open' entrance metatile for any occupied secret base on this map
 void SetOccupiedSecretBaseEntranceMetatiles(struct MapEvents const *events)
 {
@@ -509,7 +532,7 @@ void EnterNewlyCreatedSecretBase(void)
 bool8 CurMapIsSecretBase(void)
 {
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SECRET_BASE_RED_CAVE1)
-     && (u8)gSaveBlock1Ptr->location.mapNum <= MAP_NUM(MAP_SECRET_BASE_SHRUB4))
+     && (u8)gSaveBlock1Ptr->location.mapNum <= MAP_NUM(MAP_EARNEST_APARTMENT_LUXURY_ARHU))
         return TRUE;
     else
         return FALSE;

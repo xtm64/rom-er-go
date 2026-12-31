@@ -18,6 +18,7 @@
 #include "constants/battle_tower.h"
 #include "constants/berry.h"
 #include "constants/cable_club.h"
+#include "constants/campus_life.h"
 #include "constants/coins.h"
 #include "constants/comparison_operators.h"
 #include "constants/contest.h"
@@ -1803,9 +1804,11 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
         .include "data/maps/Route1_CyclingRoad_ARHU/scripts.inc"
 	.include "data/maps/Route1_CyclingRoad_NorthGate_ARHU/scripts.inc"
 	.include "data/maps/Route1_CyclingRoad_SouthGate_ARHU/scripts.inc"
+	.include "data/maps/Route1_CyclingRoad_Diner_ARHU/scripts.inc"
 
         .include "data/maps/EarnestStateCampus_ARHU/scripts.inc"
         .include "data/maps/EarnestStateCampus_AdminHall_ARHU/scripts.inc"
+        .include "data/maps/EarnestStateCampus_AdminHall_2F_ARHU/scripts.inc"
         .include "data/maps/EarnestStateCampus_LectureHall_ARHU/scripts.inc"
         .include "data/maps/EarnestStateCampus_MediaCenter_ARHU/scripts.inc"
         .include "data/maps/EarnestStateCampus_CampusStore_ARHU/scripts.inc"
@@ -1816,6 +1819,9 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
         .include "data/maps/EarnestStateCampus_Dorm_2F_ARHU/scripts.inc"
         .include "data/maps/EarnestStateCampus_Museum_ARHU/scripts.inc"
         .include "data/maps/EarnestStateCampus_Gymnasium_ARHU/scripts.inc"
+        .include "data/maps/EarnestStateCampus_Dorm_2F_Rooms_ARHU/scripts.inc"
+        .include "data/scripts/campus_life.inc"
+        .include "data/scripts/earnest_classes.inc"
 
         .include "data/maps/Willowsville_ARHU/scripts.inc"
 
@@ -1839,7 +1845,72 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
         .include "data/maps/Earnest_ContestHall_ARHU/scripts.inc"
         .include "data/maps/Earnest_NameRatersHouse_ARHU/scripts.inc"
         .include "data/maps/Earnest_House_ARHU/scripts.inc"
+        .include "data/maps/Earnest_CollectorsHouse_ARHU/scripts.inc"
+        .include "data/maps/Earnest_BerryFarmersHouse_ARHU/scripts.inc"
+        .include "data/maps/Earnest_RetiredJudgesHouse_ARHU/scripts.inc"
+        .include "data/maps/Earnest_SafariRookiesHouse_ARHU/scripts.inc"
+        .include "data/maps/Earnest_ContestFansHouse_ARHU/scripts.inc"
+        .include "data/maps/Earnest_Apartment_ARHU/scripts.inc"
+        .include "data/maps/Earnest_ReportersHouse_ARHU/scripts.inc"
+        .include "data/maps/Earnest_MoveTutorsHouse_ARHU/scripts.inc"
+        .include "data/maps/Earnest_PokemonFanClub_ARHU/scripts.inc"
 
 	.include "data/maps/Route3_ARHU/scripts.inc"
 
 	.include "data/maps/Route4_ARHU/scripts.inc"
+
+        .include "data/maps/GenevieveMtn_ForestTrail_ARHU/scripts.inc"
+
+        .include "data/maps/IkpeeValley_ARHU/scripts.inc"
+
+        .include "data/maps/GenevieveMtn_SplitTerrain_ARHU/scripts.inc"
+
+        .include "data/maps/GenevieveMtn_Cave_ARHU/scripts.inc"
+
+        .include "data/maps/GenevieveMtn_Hollow_ARHU/scripts.inc"
+
+        .include "data/maps/GenevieveMtn_DeepPass_ARHU/scripts.inc"
+
+        .include "data/maps/IkpeeValley_PokemonCenter_1F_ARHU/scripts.inc"
+
+        .include "data/maps/IkpeeValley_PokemonCenter_2F_ARHU/scripts.inc"
+
+        .include "data/maps/IkpeeValley_Mart_ARHU/scripts.inc"
+
+        .include "data/maps/IkpeeValley_RangerLodge_ARHU/scripts.inc"
+
+        .include "data/maps/IkpeeValley_Gym_ARHU/scripts.inc"
+
+        .include "data/maps/IkpeeValley_House_ARHU/scripts.inc"
+
+        .include "data/maps/Ridgeholt_ARHU/scripts.inc"
+
+        .include "data/maps/Ridgeholt_PokemonCenter_1F_ARHU/scripts.inc"
+
+        .include "data/maps/Ridgeholt_PokemonCenter_2F_ARHU/scripts.inc"
+
+        .include "data/maps/Ridgeholt_Mart_ARHU/scripts.inc"
+
+        .include "data/maps/Ridgeholt_Gym_ARHU/scripts.inc"
+
+        .include "data/maps/Ridgeholt_AbramsCabin_ARHU/scripts.inc"
+
+        .include "data/maps/Ridgeholt_Bunkhouse_ARHU/scripts.inc"
+
+        .include "data/maps/Ridgeholt_RangerOutpost_ARHU/scripts.inc"
+
+        .include "data/maps/Ridgeholt_Lookout_ARHU/scripts.inc"
+
+        .include "data/maps/Ridgeholt_House_ARHU/scripts.inc"
+
+        .include "data/maps/Ridgeholt_TradingPost_ARHU/scripts.inc"
+
+        .include "data/maps/Route1_SouthGate_ARHU/scripts.inc"
+
+        .include "data/maps/Route1_NorthGate_ARHU/scripts.inc"
+
+        .include "data/maps/Willowsville_SouthGate_ARHU/scripts.inc"
+
+        .include "data/maps/WillowWoods_EastGate_ARHU/scripts.inc"
+
+        .include "data/maps/WillowWoods_WestGate_ARHU/scripts.inc"

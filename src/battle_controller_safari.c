@@ -4,6 +4,7 @@
 #include "battle_controllers.h"
 #include "battle_interface.h"
 #include "battle_message.h"
+#include "battle_setup.h"
 #include "bg.h"
 #include "data.h"
 #include "item_menu.h"
@@ -17,6 +18,7 @@
 #include "pokemon.h"
 #include "reshow_battle_screen.h"
 #include "sound.h"
+#include "string_util.h"
 #include "task.h"
 #include "text.h"
 #include "trainer.h"
@@ -40,6 +42,76 @@ static void SafariHandleEndLinkBattle(enum BattlerId battler);
 static void SafariBufferRunCommand(enum BattlerId battler);
 static void CompleteWhenChosePokeblock(enum BattlerId battler);
 static void WaitForMonSelection(enum BattlerId battler);
+static void FervorTutorial_HandleAction(enum BattlerId battler);
+
+// Safari menu cursor positions
+enum {
+    SAFARI_CURSOR_BALL,
+    SAFARI_CURSOR_POKEBLOCK,
+    SAFARI_CURSOR_GO_NEAR,
+    SAFARI_CURSOR_RUN,
+};
+
+struct FervorTutorialStep
+{
+    const u8 *text;  // Tanglewood's coaching, shown before Ellis moves the cursor (NULL for none)
+    u8 cursor;       // menu option Ellis points at
+    bool8 select;    // TRUE: picks it and ends his turn; FALSE: just points at it, then the next step
+};
+
+// One entry per beat. A turn ends at each step with select = TRUE.
+static const struct FervorTutorialStep sFervorTutorialSteps[] =
+{
+    {
+        .text = COMPOUND_STRING("Tanglewood: First, look it\n"
+                                "in the eye. Any connection?\p"
+                                "If not, there's no shame in\n"
+                                "running. Even right away.\p"),
+        .cursor = SAFARI_CURSOR_RUN,
+        .select = FALSE,
+    },
+    {
+        .text = COMPOUND_STRING("Tanglewood: That one's got\n"
+                                "spark, though. Go say hi.\p"
+                                "The best start is a {POKEBLOCK}.\n"
+                                "A Pokémon that's busy eating\l"
+                                "is a Pokémon standing still.\p"),
+        .cursor = SAFARI_CURSOR_POKEBLOCK,
+        .select = TRUE,
+    },
+    {
+        .text = COMPOUND_STRING("Tanglewood: Getting closer\n"
+                                "means better aim…\p"
+                                "But get too close, and you\n"
+                                "might scare it off. Gently…\p"),
+        .cursor = SAFARI_CURSOR_GO_NEAR,
+        .select = TRUE,
+    },
+    {
+        .text = COMPOUND_STRING("Tanglewood: Steady… steady…\n"
+                                "Now!\p"),
+        .cursor = SAFARI_CURSOR_BALL,
+        .select = TRUE,
+    },
+    {
+        .text = COMPOUND_STRING("Tanglewood: Don't be\n"
+                                "discouraged by that.\p"
+                                "It usually takes a few tries.\n"
+                                "Once more!\p"),
+        .cursor = SAFARI_CURSOR_BALL,
+        .select = TRUE,
+    },
+    {
+        // Only reached if FUECOCO somehow stays: walk away.
+        .text = NULL,
+        .cursor = SAFARI_CURSOR_RUN,
+        .select = TRUE,
+    },
+};
+
+EWRAM_DATA static u8 sFervorTutorialStep = 0;
+EWRAM_DATA static u8 sFervorTutorialState = 0;
+EWRAM_DATA static u8 sFervorTutorialTimer = 0;
 
 static void (*const sSafariBufferCommands[CONTROLLER_CMDS_COUNT])(enum BattlerId battler) =
 {
@@ -103,6 +175,8 @@ void SetControllerToSafari(enum BattlerId battler)
     gBattlerBattleController[battler] = BATTLE_CONTROLLER_SAFARI;
     gBattlerControllerEndFuncs[battler] = SafariBufferExecCompleted;
     gBattlerControllerFuncs[battler] = SafariBufferRunCommand;
+    sFervorTutorialStep = 0;
+    sFervorTutorialState = 0;
 }
 
 static void SafariBufferRunCommand(enum BattlerId battler)
@@ -185,6 +259,89 @@ static void HandleInputChooseAction(enum BattlerId battler)
         ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
         gActionSelectionCursor[battler] = 3;
         ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
+    }
+}
+
+static void FervorTutorial_EmitAction(enum BattlerId battler, u8 cursor)
+{
+    switch (cursor)
+    {
+    case SAFARI_CURSOR_BALL:
+        BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_SAFARI_BALL, 0);
+        break;
+    case SAFARI_CURSOR_POKEBLOCK:
+        BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_SAFARI_POKEBLOCK, 0);
+        break;
+    case SAFARI_CURSOR_GO_NEAR:
+        BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_SAFARI_GO_NEAR, 0);
+        break;
+    default:
+        BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_SAFARI_RUN, 0);
+        break;
+    }
+}
+
+// Ellis's turn: show Tanglewood's tip in the message box, then move the menu cursor and pick, like
+// Wally's tutorial does with simulated input.
+static void FervorTutorial_HandleAction(enum BattlerId battler)
+{
+    const struct FervorTutorialStep *step;
+
+    if (sFervorTutorialStep >= ARRAY_COUNT(sFervorTutorialSteps))
+        sFervorTutorialStep = ARRAY_COUNT(sFervorTutorialSteps) - 1;
+    step = &sFervorTutorialSteps[sFervorTutorialStep];
+
+    switch (sFervorTutorialState)
+    {
+    case 0:
+        if (step->text != NULL)
+        {
+            gBattle_BG0_Y = 0;
+            BattleStringExpandPlaceholdersToDisplayedString(step->text);
+            BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MSG);
+            sFervorTutorialState = 1;
+        }
+        else
+        {
+            sFervorTutorialTimer = B_WAIT_TIME_MED;
+            sFervorTutorialState = 2;
+        }
+        break;
+    case 1:
+        if (!IsTextPrinterActiveOnWindow(B_WIN_MSG))
+        {
+            gBattle_BG0_Y = DISPLAY_HEIGHT;
+            sFervorTutorialTimer = B_WAIT_TIME_MED;
+            sFervorTutorialState = 2;
+        }
+        break;
+    case 2:
+        if (--sFervorTutorialTimer == 0)
+        {
+            if (gActionSelectionCursor[battler] != step->cursor)
+            {
+                PlaySE(SE_SELECT);
+                ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
+                gActionSelectionCursor[battler] = step->cursor;
+                ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
+            }
+            sFervorTutorialTimer = B_WAIT_TIME_LONG;
+            sFervorTutorialState = 3;
+        }
+        break;
+    case 3:
+        if (--sFervorTutorialTimer == 0)
+        {
+            sFervorTutorialStep++;
+            sFervorTutorialState = 0;
+            if (step->select)
+            {
+                PlaySE(SE_SELECT);
+                FervorTutorial_EmitAction(battler, step->cursor);
+                BtlController_Complete(battler);
+            }
+        }
+        break;
     }
 }
 
@@ -278,6 +435,9 @@ static void SafariHandleDrawTrainerPic(enum BattlerId battler)
 {
     enum TrainerPicID trainerPicId = GetPlayerTrainerPic(gSaveBlock2Ptr->playerGender, GAME_VERSION);
 
+    if (gIsFervorSafariTutorial)
+        trainerPicId = FERVOR_SAFARI_TUTORIAL_BACK_PIC;
+
     BtlController_HandleDrawTrainerPic(battler, trainerPicId, FALSE,
                                        80, 80 + 4 * (8 - GetTrainerBackPicCoords(trainerPicId)->size),
                                        30);
@@ -289,7 +449,10 @@ static void HandleChooseActionAfterDma3(enum BattlerId battler)
     {
         gBattle_BG0_X = 0;
         gBattle_BG0_Y = DISPLAY_HEIGHT;
-        gBattlerControllerFuncs[battler] = HandleInputChooseAction;
+        if (gIsFervorSafariTutorial)
+            gBattlerControllerFuncs[battler] = FervorTutorial_HandleAction;
+        else
+            gBattlerControllerFuncs[battler] = HandleInputChooseAction;
     }
 }
 
@@ -310,6 +473,16 @@ static void SafariHandleChooseAction(enum BattlerId battler)
 
 static void SafariHandleChooseItem(enum BattlerId battler)
 {
+    if (gIsFervorSafariTutorial)
+    {
+        // Ellis throws one of his own: skip the case and send what PokeblockAction_UseInBattle
+        // would (color << 8 | 2 = the Pokémon likes it), so none of the player's blocks are used.
+        StringCopy(gBattleTextBuff1, gPokeblockNames[PBLOCK_CLR_RED]);
+        BtlController_EmitOneReturnValue(battler, B_COMM_TO_ENGINE, (PBLOCK_CLR_RED << 8) | 2);
+        BtlController_Complete(battler);
+        return;
+    }
+
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
     gBattlerControllerFuncs[battler] = SafariOpenPokeblockCase;
     gBattlerInMenuId = battler;

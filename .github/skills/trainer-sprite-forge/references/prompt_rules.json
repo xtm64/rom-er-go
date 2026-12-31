@@ -1,0 +1,112 @@
+{
+  "about": "Living rules for Midjourney prompts. Edit with: sprite_tool.py rule / log. Terms are applied longest-first, case-insensitive. status: suspected = untested guess, confirmed-fail = Midjourney blocked or derailed it, confirmed-ok = tested and fine.",
+  "template": [
+    "A full-body RPG trainer character sprite of {subject}, designed for a Game Boy Advance-era monster-catching RPG, inspired by the visual aesthetic of early 2000s handheld pixel-art games.",
+    "{description}",
+    "Classic 2D JRPG character proportions, compact readable silhouette, carefully clustered pixels, limited color palette, strong dark pixel outlines, simple cel shading, restrained highlights, clean color separation, expressive character design.",
+    "The character is standing upright in a {pose}, facing forward, entire body visible from head to shoes, arms and legs clearly separated from the torso.",
+    "Designed to be recognizable at small sprite sizes. Simple clothing shapes, minimal unnecessary detail, deliberate pixel placement, crisp pixel-art edges.",
+    "Single character, centered composition, isolated on a plain flat light gray background, no scenery, no text, no interface, no additional characters."
+  ],
+  "defaults": {
+    "stylize": 50,
+    "raw": true,
+    "ar": "2:3",
+    "no": [
+      "text",
+      "watermark",
+      "signature",
+      "scenery",
+      "multiple characters",
+      "cast shadow",
+      "gradient background",
+      "blur",
+      "3d render"
+    ]
+  },
+  "terms": [
+    {
+      "term": "Pokémon Trainer",
+      "action": "replace",
+      "with": "monster-taming trainer",
+      "status": "suspected",
+      "note": "brand name; user reports Pokemon wording can fail"
+    },
+    {
+      "term": "Pokemon Trainer",
+      "action": "replace",
+      "with": "monster-taming trainer",
+      "status": "suspected",
+      "note": "brand name"
+    },
+    {
+      "term": "Ken Sugimori",
+      "action": "remove",
+      "with": "",
+      "status": "suspected",
+      "note": "living artist name; avoid artist-imitation prompts"
+    },
+    {
+      "term": "Game Freak",
+      "action": "remove",
+      "with": "",
+      "status": "suspected",
+      "note": "studio name"
+    },
+    {
+      "term": "Poké Ball",
+      "action": "replace",
+      "with": "red and white capture ball",
+      "status": "suspected",
+      "note": "brand item"
+    },
+    {
+      "term": "Poke Ball",
+      "action": "replace",
+      "with": "red and white capture ball",
+      "status": "suspected",
+      "note": "brand item"
+    },
+    {
+      "term": "Pokeball",
+      "action": "replace",
+      "with": "red and white capture ball",
+      "status": "suspected",
+      "note": "brand item"
+    },
+    {
+      "term": "Nintendo",
+      "action": "remove",
+      "with": "",
+      "status": "suspected",
+      "note": "company name"
+    },
+    {
+      "term": "Pokémon",
+      "action": "replace",
+      "with": "monster-taming",
+      "status": "suspected",
+      "note": "brand name; user reports it can fail"
+    },
+    {
+      "term": "Pokemon",
+      "action": "replace",
+      "with": "monster-taming",
+      "status": "suspected",
+      "note": "brand name; user reports it can fail"
+    },
+    {
+      "term": "Emerald",
+      "action": "ok",
+      "with": "",
+      "status": "suspected",
+      "note": "only a problem when written as the game title; never put the game title in prompts"
+    }
+  ],
+  "notes": [
+    {
+      "date": "2026-12-08",
+      "note": "Seed rules written before any testing. Promote terms to confirmed-ok / confirmed-fail as results come in (sprite_tool.py log / rule)."
+    }
+  ]
+}

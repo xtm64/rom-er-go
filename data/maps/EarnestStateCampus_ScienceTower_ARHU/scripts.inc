@@ -1,5 +1,18 @@
 EarnestStateCampus_ScienceTower_ARHU_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, EarnestStateCampus_ScienceTower_ARHU_OnTransition_CampusLife
 	.byte 0
+
+@ Campus Life students who hang out here (see data/scripts/campus_life.inc)
+EarnestStateCampus_ScienceTower_ARHU_OnTransition_CampusLife:
+	setvar VAR_0x8004, CAMPUS_LOC_CAREER
+	setvar VAR_0x8005, CAMPUS_STUDENT_RESEARCHER
+	special CampusLife_SetupMapStudents
+	end
+
+EarnestStateCampus_ScienceTower_ARHU_EventScript_CampusStudent0::
+	setvar VAR_0x8004, CAMPUS_STUDENT_RESEARCHER
+	goto CampusLife_EventScript_Student
+	end
 
 EarnestStateCampus_ScienceTower_ARHU_EventScript_DrMarsh::
 	lock
@@ -78,7 +91,7 @@ EarnestStateCampus_ScienceTower_ARHU_EventScript_Monitors::
 
 EarnestStateCampus_ScienceTower_ARHU_Text_DrMarshOfferQuiz:
 	.string "I'm DR. MARSH, director of the\n"
-	.string "McLIN Water Resources Program.\p"
+	.string "Water Resources Program.\p"
 	.string "We study how POKéMON shape our\n"
 	.string "rivers, lakes and seas.\p"
 	.string "My grad students keep failing my\n"

@@ -1,20 +1,32 @@
 FervorFieldCity_ARHU_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, FervorFieldCity_ARHU_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, FervorFieldCity_ARHU_OnFrame
 	.byte 0
 
+FervorFieldCity_ARHU_OnFrame::
+	map_script_2 VAR_FERVOR_FIELD_SAFARI_TUTORIAL_STATE, 2, FervorFieldCity_ARHU_EventScript_TanglewoodSpeech_AfterDemo
+	.2byte 0
+
 FervorFieldCity_ARHU_OnTransition::
+	call_if_eq VAR_FERVOR_FIELD_SAFARI_TUTORIAL_STATE, 2, FervorFieldCity_ARHU_EventScript_PlaceAfterDemoCast
 	call_if_eq VAR_FERVOR_FIELD_STARTER_SPEECH_STATE, 1, FervorFieldCity_ARHU_EventScript_PlaceExitSpeechCast
 	goto_if_ne VAR_FERVOR_FIELD_RIVAL_INTRO_STATE, 0, FervorFieldCity_ARHU_OnTransition_End
 	setflag FLAG_HIDE_FERVOR_FIELD_CITY_RIVAL_FRIEND
 FervorFieldCity_ARHU_OnTransition_End::
 	end
 
-@ The player is about to walk out of the Safari gate: Tanglewood waits at (25,7) and Mira, who finished
-@ first, is already beside him at (25,8).
+@ The player is about to walk out of the Safari gate: Tanglewood waits at (29,7) and Mira, who finished
+@ first, is already beside him at (29,8).
 FervorFieldCity_ARHU_EventScript_PlaceExitSpeechCast::
 	clearflag FLAG_HIDE_FERVOR_FIELD_CITY_GATE_MIRA
-	setobjectxyperm LOCALID_FERVOR_FIELD_CITY_TANGLEWOOD, 25, 7
-	setobjectxyperm LOCALID_FERVOR_FIELD_CITY_GATE_MIRA, 25, 8
+	setobjectxyperm LOCALID_FERVOR_FIELD_CITY_TANGLEWOOD, 29, 7
+	setobjectxyperm LOCALID_FERVOR_FIELD_CITY_GATE_MIRA, 29, 8
+	return
+
+@ Back from Tanglewood's catch demo: he came out of the gate first and waits beside the door at (29,7).
+FervorFieldCity_ARHU_EventScript_PlaceAfterDemoCast::
+	setobjectxyperm LOCALID_FERVOR_FIELD_CITY_TANGLEWOOD, 29, 7
+	setobjectmovementtype LOCALID_FERVOR_FIELD_CITY_TANGLEWOOD, MOVEMENT_TYPE_FACE_LEFT
 	return
 
 @ Meet the Rival cutscene (ported from HMA script "meet_the_rival").
@@ -88,8 +100,11 @@ FervorFieldCity_ARHU_EventScript_MeetTheRival_Main::
 	applymovement LOCALID_FERVOR_FIELD_CITY_RIVAL, FervorFieldCity_ARHU_Movement_RivalFaceDownExclaim
 	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
 	waitmovement 0
+	msgbox FervorFieldCity_ARHU_Text_Rival_IfSheIsLate, MSGBOX_DEFAULT
+	closemessage
 	msgbox FervorFieldCity_ARHU_Text_Rival_PokeblockCase, MSGBOX_DEFAULT
 	giveitem ITEM_POKEBLOCK_CASE
+	setflag FLAG_RECEIVED_POKEBLOCK_CASE
 	special GiveFervorFieldStarterPokeblocks
 	playfanfare MUS_OBTAIN_ITEM
 	message FervorFieldCity_ARHU_Text_ReceivedPokeblocks
@@ -254,18 +269,27 @@ FervorFieldCity_ARHU_Text_Rival_YouHadMeWaiting::
 	.string "Thought you might've got cold feet!\p"
 	.string "Oh, him? Some guy I know.\n"
 	.string "I'm not taking him seriously…\p"
-	.string "I guess everyone is just fired up!$"
+	.string "I guess everyone is just fired up!\p"
+	.string "And quit staring at me like that!\n"
+	.string "It's me, Westin!\p"
+	.string "I know we haven't seen each other\n"
+	.string "in a while, but geez!\p"
+	.string "Our moms are best friends, we\n"
+	.string "practically grew up together!$"
 
 FervorFieldCity_ARHU_Text_Friend_EvenAfterHePushedYou::
-	.string "???: Even after he pushed\n"
-	.string "you like that?$"
+	.string "???: Wait, he shoved you and\n"
+	.string "you're still calling that\l"
+	.string "excitement?$"
 
 FervorFieldCity_ARHU_Text_Friend_PureExpectation::
-	.string "???: To me that didn't look like\n"
-	.string "excitement at all,\l"
-	.string "It's pure expectation.\l"
-	.string "I've seen people like that.\l"
-	.string "They come to prove something…$"
+	.string "???: Sorry, I was just watching\n"
+	.string "from over there.\p"
+	.string "That didn't look like excitement\n"
+	.string "to me. It looked like expectation.\p"
+	.string "I've seen that face before.\n"
+	.string "Like they showed up to prove\l"
+	.string "something…$"
 
 FervorFieldCity_ARHU_Text_Rival_StillSoundsFiredUp::
 	.string "Westin: Hmm… You got a point…\n"
@@ -273,15 +297,15 @@ FervorFieldCity_ARHU_Text_Rival_StillSoundsFiredUp::
 	.string "that still sounds like fired up to me!$"
 
 FervorFieldCity_ARHU_Text_Friend_SoClueless::
-	.string "???: Ugh geez,\n"
-	.string "can you be so clueless?$"
+	.string "???: Ugh, how are you so clueless?$"
 
 FervorFieldCity_ARHU_Text_Friend_WhatAboutYou::
-	.string "???: What about you?\n"
-	.string "Hmm…\l"
-	.string "…!\l"
-	.string "Oh shoot!\l"
-	.string "Curiosity got the best of me!\l"
+	.string "???: And you? You've got a look\n"
+	.string "too, you know.\l"
+	.string "Hmm…\p"
+	.string "…!\p"
+	.string "Oh shoot! I got so caught up\n"
+	.string "people-watching!\l"
 	.string "I'm gonna be late!$"
 
 FervorFieldCity_ARHU_Text_Rival_AllKinds::
@@ -290,32 +314,34 @@ FervorFieldCity_ARHU_Text_Rival_AllKinds::
 	.string "…!$"
 
 FervorFieldCity_ARHU_Text_Rival_PokeblockCase::
-	.string "Westin: Oh yeah, I remembered to get\n"
-	.string "you a case as well!\p"
-	.string "I grinded up all my berries for you!\p"
-	.string "I only made 10 blocks, so I'm\n"
-	.string "giving you half of mine.$"
+	.string "Westin: I don't have a lot of time\n"
+	.string "to explain, so here!\p"
+	.string "I made a POKéBLOCK CASE for you\n"
+	.string "and some blocks to go with it.$"
 
 FervorFieldCity_ARHU_Text_ReceivedPokeblocks::
 	.string "{PLAYER} received 5 POKéBLOCKs!$"
 
 FervorFieldCity_ARHU_Text_Rival_UseThose::
-	.string "Westin: Use those to make it easier\n"
-	.string "to catch Pokémon when we get in!\p"
-	.string "Any left over can make your Pokémon\n"
-	.string "more beautiful, cool, cute, smart\l"
-	.string "or tough outside the Safari, too!$"
+	.string "Westin: They'll make Pokémon easier\n"
+	.string "to catch in the Safari!$"
+
+FervorFieldCity_ARHU_Text_Rival_IfSheIsLate::
+	.string "Westin: Wait! If she's late,\n"
+	.string "we're late!$"
 
 FervorFieldCity_ARHU_Text_Rival_HeadingToSafariGate::
-	.string "Wait! If she's late, we're late!\n"
-	.string "I'm heading to the Safari Gate!\l"
+	.string "Westin: I'm heading to the Safari\n"
+	.string "Gate!\l"
 	.string "Just follow the path north!\l"
 	.string "Don't fall behind!$"
 
 @ Tanglewood's speech at the Safari gate (ported from HMA script "tanglewood_speech").
-@ Fires once when the player steps on (23,12) or (25,12). Both entries converge with the
-@ player at (26,9) facing up, beside Holt (25,9). Tanglewood ends at (25,7) facing left.
-@ Holt, the Hiker, Mira and Westin each enter the gate door at (24,5) and are removed.
+@ Fires once when the player steps on (27,12) or (29,12). Both entries converge with the
+@ player at (30,9) facing up, beside Holt (29,9). Tanglewood ends at (29,7) facing left.
+@ Holt storms in, then Tanglewood takes the group into the Safari for Ellis's catch demo
+@ (LOCALID_FERVOR_FIELD_CITY_GATE_ELLIS). Back at the gate, Ellis, Mira and Westin enter the door
+@ at (28,5) and are removed.
 FervorFieldCity_ARHU_EventScript_TanglewoodSpeech_Left::
 	lockall
 	applymovement LOCALID_PLAYER, FervorFieldCity_ARHU_Movement_PlayerToGate_Left
@@ -358,17 +384,72 @@ FervorFieldCity_ARHU_EventScript_TanglewoodSpeech_Main::
 	call FervorFieldCity_ARHU_EventScript_SafariGate_CloseDoor
 	removeobject LOCALID_FERVOR_FIELD_CITY_GATE_HOLT
 	setflag FLAG_HIDE_FERVOR_FIELD_CITY_GATE_HOLT
-	msgbox FervorFieldCity_ARHU_Text_Hiker_IGotHereFirst, MSGBOX_DEFAULT
+	msgbox FervorFieldCity_ARHU_Text_Ellis_IGotHereFirst, MSGBOX_DEFAULT
 	closemessage
-	delay 30
-	applymovement LOCALID_FERVOR_FIELD_CITY_GATE_HIKER, FervorFieldCity_ARHU_Movement_HikerToDoor
+	applymovement LOCALID_FERVOR_FIELD_CITY_GATE_ELLIS, Common_Movement_WalkUp
+	waitmovement 0
+	@ Tanglewood stops the challenger (Ellis, in Wally's sprite) from chasing Holt, makes him the example, and takes everyone into the Safari for the catch demo
+	applymovement LOCALID_FERVOR_FIELD_CITY_GATE_ELLIS, Common_Movement_ExclamationMark
+	applymovement LOCALID_FERVOR_FIELD_CITY_TANGLEWOOD, Common_Movement_FaceDown
+	waitmovement 0
+	msgbox FervorFieldCity_ARHU_Text_Tanglewood_HoldOn, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_FERVOR_FIELD_CITY_GATE_ELLIS, FervorFieldCity_ARHU_Movement_EllisBackOff
+	waitmovement 0
+	msgbox FervorFieldCity_ARHU_Text_Tanglewood_ShowRatherThanTell, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_FERVOR_FIELD_CITY_GATE_ELLIS, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox FervorFieldCity_ARHU_Text_Ellis_MeAlright, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_FERVOR_FIELD_CITY_TANGLEWOOD, FervorFieldCity_ARHU_Movement_TanglewoodAsideToDoor
 	waitmovement 0
 	call FervorFieldCity_ARHU_EventScript_SafariGate_OpenDoor
-	applymovement LOCALID_FERVOR_FIELD_CITY_GATE_HIKER, FervorFieldCity_ARHU_Movement_EnterDoor
+	applymovement LOCALID_FERVOR_FIELD_CITY_TANGLEWOOD, FervorFieldCity_ARHU_Movement_EnterDoor
 	waitmovement 0
 	call FervorFieldCity_ARHU_EventScript_SafariGate_CloseDoor
-	removeobject LOCALID_FERVOR_FIELD_CITY_GATE_HIKER
-	setflag FLAG_HIDE_FERVOR_FIELD_CITY_GATE_HIKER
+	applymovement LOCALID_CAMERA, FervorFieldCity_ARHU_Movement_CameraBackToPlayer
+	waitmovement 0
+	special RemoveCameraObject
+	applymovement LOCALID_PLAYER, FervorFieldCity_ARHU_Movement_PlayerToDoor
+	waitmovement 0
+	call FervorFieldCity_ARHU_EventScript_SafariGate_OpenDoor
+	applymovement LOCALID_PLAYER, FervorFieldCity_ARHU_Movement_EnterDoor
+	waitmovement 0
+	call FervorFieldCity_ARHU_EventScript_SafariGate_CloseDoor
+	setvar VAR_FERVOR_FIELD_SAFARI_TUTORIAL_STATE, 1
+	warp MAP_FERVOR_FIELD_CITY_SAFARI_ZONE_CENTER_ARHU, 26, 29
+	waitstate
+	releaseall
+	end
+
+@ Back from Tanglewood's catch demo in the Safari Center (VAR_FERVOR_FIELD_SAFARI_TUTORIAL_STATE 2).
+@ The player comes out of the gate door to (28,6); OnTransition has Tanglewood waiting at (29,7).
+@ The player rejoins the line at (30,9), then Ellis, Mira and Westin head in calmly.
+FervorFieldCity_ARHU_EventScript_TanglewoodSpeech_AfterDemo::
+	lockall
+	applymovement LOCALID_PLAYER, FervorFieldCity_ARHU_Movement_PlayerDoorToLine
+	waitmovement 0
+	special SpawnCameraObject
+	applymovement LOCALID_CAMERA, FervorFieldCity_ARHU_Movement_CameraToGate
+	waitmovement 0
+	applymovement LOCALID_FERVOR_FIELD_CITY_TANGLEWOOD, Common_Movement_FaceDown
+	waitmovement 0
+	msgbox FervorFieldCity_ARHU_Text_Tanglewood_YourTurn, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_FERVOR_FIELD_CITY_TANGLEWOOD, Common_Movement_FaceLeft
+	waitmovement 0
+	msgbox FervorFieldCity_ARHU_Text_Ellis_SlowAndSteady, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	applymovement LOCALID_FERVOR_FIELD_CITY_GATE_ELLIS, FervorFieldCity_ARHU_Movement_EllisToDoor
+	waitmovement 0
+	call FervorFieldCity_ARHU_EventScript_SafariGate_OpenDoor
+	applymovement LOCALID_FERVOR_FIELD_CITY_GATE_ELLIS, FervorFieldCity_ARHU_Movement_EnterDoor
+	waitmovement 0
+	call FervorFieldCity_ARHU_EventScript_SafariGate_CloseDoor
+	removeobject LOCALID_FERVOR_FIELD_CITY_GATE_ELLIS
+	setflag FLAG_HIDE_FERVOR_FIELD_CITY_GATE_ELLIS
 	msgbox FervorFieldCity_ARHU_Text_Mira_SoItStartsLikeThat, MSGBOX_DEFAULT
 	closemessage
 	delay 30
@@ -404,13 +485,14 @@ FervorFieldCity_ARHU_EventScript_TanglewoodSpeech_Main::
 	waitmovement 0
 	special RemoveCameraObject
 	setvar VAR_FERVOR_FIELD_TANGLEWOOD_STATE, 1
+	setvar VAR_FERVOR_FIELD_SAFARI_TUTORIAL_STATE, 3
 	setflag FLAG_SYS_POKEMON_GET
 	releaseall
 	end
 
-@ Tanglewood's exit speech. Fires once at (24,7) after the Safari challenge is finished (the player has
+@ Tanglewood's exit speech. Fires once at (28,7) after the Safari challenge is finished (the player has
 @ their starter in VAR_FERVOR_FIELD_PLAYER_STARTER). While that is pending, OnTransition places Tanglewood
-@ at (25,7) and Mira at (25,8): Mira left the Safari first and already has her (secret) partner.
+@ at (29,7) and Mira at (29,8): Mira left the Safari first and already has her (secret) partner.
 @ Tanglewood talks to the player and hands over the POKéDEX, then Westin walks out of the Safari gate
 @ door last and receives his own.
 @ Westin's starter counters the player's type. Then the player battles Westin, is healed, and battles Mira.
@@ -445,14 +527,14 @@ FervorFieldCity_ARHU_EventScript_StarterSpeech::
 	giveitem ITEM_POKE_BALL, 5
 	msgbox FervorFieldCity_ARHU_Text_ExitSpeech_Tanglewood_HowToUseBalls, MSGBOX_DEFAULT
 	closemessage
-	setobjectxyperm LOCALID_FERVOR_FIELD_CITY_GATE_WESTIN, 24, 5
+	setobjectxyperm LOCALID_FERVOR_FIELD_CITY_GATE_WESTIN, 28, 5
 	clearflag FLAG_HIDE_FERVOR_FIELD_CITY_GATE_WESTIN
 	call FervorFieldCity_ARHU_EventScript_SafariGate_OpenDoor
 	addobject LOCALID_FERVOR_FIELD_CITY_GATE_WESTIN
 	applymovement LOCALID_FERVOR_FIELD_CITY_GATE_WESTIN, FervorFieldCity_ARHU_Movement_WestinComesOut
 	waitmovement LOCALID_FERVOR_FIELD_CITY_GATE_WESTIN
 	call FervorFieldCity_ARHU_EventScript_SafariGate_CloseDoor
-	setobjectxyperm LOCALID_FERVOR_FIELD_CITY_GATE_WESTIN, 23, 7
+	setobjectxyperm LOCALID_FERVOR_FIELD_CITY_GATE_WESTIN, 27, 7
 	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
 	waitmovement 0
 	msgbox FervorFieldCity_ARHU_Text_ExitSpeech_Westin_MadeIt, MSGBOX_DEFAULT
@@ -476,7 +558,7 @@ FervorFieldCity_ARHU_EventScript_StarterSpeech::
 	waitmovement LOCALID_FERVOR_FIELD_CITY_GATE_MIRA
 	applymovement LOCALID_FERVOR_FIELD_CITY_GATE_MIRA, FervorFieldCity_ARHU_Movement_MiraStepUp
 	waitmovement LOCALID_FERVOR_FIELD_CITY_GATE_MIRA
-	setobjectxyperm LOCALID_FERVOR_FIELD_CITY_GATE_MIRA, 24, 8
+	setobjectxyperm LOCALID_FERVOR_FIELD_CITY_GATE_MIRA, 28, 8
 	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
 	waitmovement 0
 	msgbox FervorFieldCity_ARHU_Text_ExitSpeech_Mira_WantIn, MSGBOX_DEFAULT
@@ -544,7 +626,7 @@ FervorFieldCity_ARHU_EventScript_StarterSpeech::
 	releaseall
 	end
 
-@ The speech trigger is only on (24,7). Triggers on the row above (y=6) pull the player onto it
+@ The speech trigger is only on (28,7). Triggers on the row above (y=6) pull the player onto it
 @ so they can't sidestep around Tanglewood and Mira.
 FervorFieldCity_ARHU_EventScript_StarterSpeechPull_X21::
 	lockall
@@ -670,7 +752,7 @@ FervorFieldCity_ARHU_EventScript_StarterSpeech_MiraLost::
 	closemessage
 	return
 
-@ Out of the Safari gate door at (24,5), then around the player to stand beside them at (23,7)
+@ Out of the Safari gate door at (28,5), then around the player to stand beside them at (27,7)
 FervorFieldCity_ARHU_Movement_WestinComesOut:
 	walk_fast_down
 	walk_fast_left
@@ -678,19 +760,19 @@ FervorFieldCity_ARHU_Movement_WestinComesOut:
 	face_right
 	step_end
 
-@ (25,8) -> (24,8), directly below the player
+@ (29,8) -> (28,8), directly below the player
 FervorFieldCity_ARHU_Movement_MiraStepUp:
 	walk_left
 	face_up
 	step_end
 
-@ (25,7) -> (24,6), in front of the Safari gate door
+@ (29,7) -> (28,6), in front of the Safari gate door
 FervorFieldCity_ARHU_Movement_TanglewoodToDoor:
 	walk_up
 	walk_left
 	step_end
 
-@ (24,7) -> (23,13): down the plaza and out through the south gate, past the camper
+@ (28,7) -> (27,13): down the plaza and out through the south gate, past the camper
 FervorFieldCity_ARHU_Movement_PlayerPastGate:
 	walk_down
 	walk_down
@@ -701,7 +783,7 @@ FervorFieldCity_ARHU_Movement_PlayerPastGate:
 	walk_down
 	step_end
 
-@ (23,7) -> (23,12), just off screen
+@ (27,7) -> (27,12), just off screen
 FervorFieldCity_ARHU_Movement_WestinRunsOff:
 	walk_fast_down
 	walk_fast_down
@@ -710,7 +792,7 @@ FervorFieldCity_ARHU_Movement_WestinRunsOff:
 	walk_fast_down
 	step_end
 
-@ (24,8) -> (25,12), just off screen
+@ (28,8) -> (29,12), just off screen
 FervorFieldCity_ARHU_Movement_MiraRunsOff:
 	walk_fast_down
 	walk_fast_down
@@ -719,7 +801,7 @@ FervorFieldCity_ARHU_Movement_MiraRunsOff:
 	walk_fast_down
 	step_end
 
-@ The camper guards (23,12)/(25,12). VAR_FERVOR_FIELD_TANGLEWOOD_STATE:
+@ The camper guards (27,12)/(29,12). VAR_FERVOR_FIELD_TANGLEWOOD_STATE:
 @   1 = speech seen, challenge not done: nobody gets past him, player is pushed back north.
 @   2 = challenge done: player is pushed one tile south, so heading out is allowed and
 @       heading back in is always refused.
@@ -748,16 +830,16 @@ FervorFieldCity_ARHU_EventScript_SafariGate_AlreadyPassed::
 @ The gate (METATILE_FuchsiaCity_SafariZoneDoor) animates with the FRLG Safari door art through the
 @ Emerald door system (src/field_door.c, "Fervor Field City" entries).
 FervorFieldCity_ARHU_EventScript_SafariGate_OpenDoor::
-	opendoor 24, 5
+	opendoor 28, 5
 	waitdooranim
 	return
 
 FervorFieldCity_ARHU_EventScript_SafariGate_CloseDoor::
-	closedoor 24, 5
+	closedoor 28, 5
 	waitdooranim
 	return
 
-@ (25,12) -> (26,9)
+@ (29,12) -> (30,9)
 FervorFieldCity_ARHU_Movement_PlayerToGate_Right:
 	walk_up
 	walk_up
@@ -765,7 +847,7 @@ FervorFieldCity_ARHU_Movement_PlayerToGate_Right:
 	walk_up
 	step_end
 
-@ (23,12) -> (26,9)
+@ (27,12) -> (30,9)
 FervorFieldCity_ARHU_Movement_PlayerToGate_Left:
 	walk_up
 	walk_up
@@ -785,19 +867,19 @@ FervorFieldCity_ARHU_Movement_CameraBackToPlayer:
 	walk_right
 	step_end
 
-@ (24,8) -> (24,7)
+@ (28,8) -> (28,7)
 FervorFieldCity_ARHU_Movement_TanglewoodStepUp:
 	walk_up
 	face_down
 	step_end
 
-@ (24,7) -> (25,7), clearing the path to the door
+@ (28,7) -> (29,7), clearing the path to the door
 FervorFieldCity_ARHU_Movement_TanglewoodStepAside:
 	walk_right
 	face_left
 	step_end
 
-@ (25,9) -> (24,6)
+@ (29,9) -> (28,6)
 FervorFieldCity_ARHU_Movement_HoltToDoor:
 	walk_up
 	walk_left
@@ -805,14 +887,14 @@ FervorFieldCity_ARHU_Movement_HoltToDoor:
 	walk_up
 	step_end
 
-@ (24,9) -> (24,6)
-FervorFieldCity_ARHU_Movement_HikerToDoor:
+@ (28,9) -> (28,6)
+FervorFieldCity_ARHU_Movement_EllisToDoor:
 	walk_up
 	walk_up
 	walk_up
 	step_end
 
-@ (23,9) -> (24,6)
+@ (27,9) -> (28,6)
 FervorFieldCity_ARHU_Movement_MiraToDoor:
 	walk_up
 	walk_right
@@ -820,7 +902,7 @@ FervorFieldCity_ARHU_Movement_MiraToDoor:
 	walk_up
 	step_end
 
-@ (22,9) -> (24,6)
+@ (26,9) -> (28,6)
 FervorFieldCity_ARHU_Movement_WestinToDoor:
 	walk_up
 	walk_right
@@ -829,7 +911,39 @@ FervorFieldCity_ARHU_Movement_WestinToDoor:
 	walk_up
 	step_end
 
-@ (24,6) -> through the door at (24,5)
+@ (28,8) -> (28,9), still facing the gate: Ellis backs off when Tanglewood stops him
+FervorFieldCity_ARHU_Movement_EllisBackOff:
+	lock_facing_direction
+	walk_down
+	unlock_facing_direction
+	step_end
+
+@ (29,7) -> (28,6)
+FervorFieldCity_ARHU_Movement_TanglewoodAsideToDoor:
+	walk_left
+	walk_up
+	step_end
+
+@ (30,9) -> (28,6), following Tanglewood into the Safari
+FervorFieldCity_ARHU_Movement_PlayerToDoor:
+	walk_up
+	walk_up
+	walk_left
+	walk_left
+	walk_up
+	step_end
+
+@ Out of the gate door at (28,6) -> back in line at (30,9), around Tanglewood at (29,7)
+FervorFieldCity_ARHU_Movement_PlayerDoorToLine:
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_down
+	face_up
+	step_end
+
+@ (28,6) -> through the door at (28,5)
 FervorFieldCity_ARHU_Movement_EnterDoor:
 	walk_up
 	set_invisible
@@ -901,9 +1015,44 @@ FervorFieldCity_ARHU_Text_Holt_OutOfTheWay::
 	.string "???: Out of the way.\n"
 	.string "Holt waits for no one.$"
 
-FervorFieldCity_ARHU_Text_Hiker_IGotHereFirst::
+FervorFieldCity_ARHU_Text_Ellis_IGotHereFirst::
 	.string "???: Hey wait!\n"
 	.string "I got here first!$"
+
+FervorFieldCity_ARHU_Text_Tanglewood_HoldOn::
+	.string "Tanglewood: Hold on, now!\n"
+	.string "Let him go.$"
+
+FervorFieldCity_ARHU_Text_Tanglewood_ShowRatherThanTell::
+	.string "Tanglewood: As a Ranger, we form\n"
+	.string "bonds with Pokémon even without\l"
+	.string "catching them.\p"
+	.string "Today, you will collect your\n"
+	.string "starter in a Ranger-inspired\l"
+	.string "fashion.\p"
+	.string "But it's best to show rather\n"
+	.string "than tell.\p"
+	.string "You there, eager one!\n"
+	.string "You'll be my example.\p"
+	.string "The rest of you, come with me\n"
+	.string "and watch closely!$"
+
+FervorFieldCity_ARHU_Text_Ellis_MeAlright::
+	.string "???: Me? Alright!\p"
+	.string "Ellis: The name's Ellis!\n"
+	.string "I won't let you down!$"
+
+FervorFieldCity_ARHU_Text_Tanglewood_YourTurn::
+	.string "Tanglewood: Ahem!\n"
+	.string "Well, you get the idea.\p"
+	.string "A bond can't be rushed. Let the\n"
+	.string "Pokémon meet you halfway.\p"
+	.string "Now then, it's your turn!\n"
+	.string "Head on in whenever you're ready.$"
+
+FervorFieldCity_ARHU_Text_Ellis_SlowAndSteady::
+	.string "Ellis: Slow and steady, huh?\n"
+	.string "Alright, for real this time!$"
 
 FervorFieldCity_ARHU_Text_Mira_SoItStartsLikeThat::
 	.string "???: So… it starts like that?\n"
@@ -949,9 +1098,10 @@ FervorFieldCity_ARHU_EventScript_GateCamper_Passed::
 FervorFieldCity_ARHU_Text_GateCamper_Welcome::
 	.string "Hey there! Are you here for the\n"
 	.string "Safari challenge?\p"
-	.string "The Safari Grounds are just north\n"
-	.string "of here, past this gate.\p"
-	.string "Professor Tanglewood will explain\n"
+	.string "The Safari Grounds are past this\n"
+	.string "gate.\p"
+	.string "Hurry and talk to Professor\n"
+	.string "Tanglewood and he will explain\l"
 	.string "everything.\p"
 	.string "Nobody gets through the Safari\n"
 	.string "challenge without completing it,\l"
@@ -1058,14 +1208,11 @@ FervorFieldCity_ARHU_Text_TipKid_FastText::
 	.string "Sometimes I get confused on where\n"
 	.string "I am though…$"
 
-FervorFieldCity_ARHU_Text_TipKid_Saving::
-	.string "You never know what could happen\n"
-	.string "next in these games!\p"
-	.string "That's why I SAVE a lot.\n"
-	.string "Open the START menu and pick SAVE!\p"
-	.string "I save before big moments, like\n"
-	.string "a tough battle or a new area.\p"
-	.string "Better safe than sorry!$"
+FervorFieldCity_ARHU_Text_TipKid_Saving:
+	.string "Did you know? Forty-three partners\n"
+	.string "were handed out in one week!\p"
+	.string "The SAFARI is huge. Save often,\n"
+	.string "and don't rush it.$"
 
 FervorFieldCity_ARHU_Text_Tanglewood_GoOnIn::
 	.string "Tanglewood: What are you waiting\n"
@@ -1121,9 +1268,11 @@ FervorFieldCity_ARHU_Text_ExitSpeech_Mira_GotMineToo::
 	.string "You'll see it soon enough!$"
 
 FervorFieldCity_ARHU_Text_ExitSpeech_Westin_MadeIt::
-	.string "Westin: Phew! Finally made it out!\p"
-	.string "Looks like you two beat me again.\n"
-	.string "Mira, you're fast!$"
+	.string "Westin: Phew! I'm out! First one\n"
+	.string "back, right? Right?!\p"
+	.string "…Wait. You're BOTH already here?\p"
+	.string "No way! I ran the whole way back!\n"
+	.string "How did you two beat me?!$"
 
 FervorFieldCity_ARHU_Text_ExitSpeech_Tanglewood_WhatDidYouGet::
 	.string "Tanglewood: Ah, Westin! Right on\n"
@@ -1132,11 +1281,14 @@ FervorFieldCity_ARHU_Text_ExitSpeech_Tanglewood_WhatDidYouGet::
 	.string "What did the Safari give you?$"
 
 FervorFieldCity_ARHU_Text_ExitSpeech_Westin_GotMine::
-	.string "Westin: A {STR_VAR_2}!\p"
-	.string "And you got a {STR_VAR_1}, {PLAYER}?\n"
-	.string "Nice pick!\p"
-	.string "I think mine has a slight edge on\n"
-	.string "yours, though. Just saying!$"
+	.string "Westin: A {STR_VAR_2}!\n"
+	.string "It took one look at me and stuck!\p"
+	.string "Wait, you got a {STR_VAR_1},\n"
+	.string "{PLAYER}?\p"
+	.string "Ha! Talk about luck! Mine's got\n"
+	.string "the type edge on yours!\p"
+	.string "Okay, so I wasn't first out…\n"
+	.string "But I think I still won!$"
 
 FervorFieldCity_ARHU_Text_ExitSpeech_Tanglewood_WestinPokedex::
 	.string "Tanglewood: Hah! That's the spirit.\p"
@@ -1300,3 +1452,158 @@ FervorFieldCity_ARHU_EventScript_DirectionsSign::
 FervorFieldCity_ARHU_Text_Directions::
 	.string "WEST: ROUTE 1\n"
 	.string "EAST: ROUTE 2$"
+
+@ Old man wandering the crossroads below the MART and POKéMON CENTER, at (28,23). He keeps up with
+@ the town gossip and points the player toward the next big story event. Checks run from the latest
+@ milestone back to the first, so he always names the first one the player hasn't reached yet.
+@ Watch list, in story order:
+@   VAR_FERVOR_FIELD_TANGLEWOOD_STATE 0      -> north to the Safari gate (Tanglewood's speech)
+@   VAR_FERVOR_FIELD_TANGLEWOOD_STATE 1      -> challenge running: find a partner in the Safari
+@   VAR_FERVOR_FIELD_STARTER_SPEECH_STATE 1  -> Tanglewood waits outside the gate (exit speech)
+@   VAR_FERVOR_FIELD_STARTER_SPEECH_STATE 2  -> EARNEST TOWNSHIP: Gym or Contest (FLAG_BADGE01_GET)
+@   VAR_EARNEST_GYM_RIVAL_STATE 1            -> Westin is waiting outside the Earnest Gym
+@   VAR_IKPEE_STATE 0                        -> IKPEE VALLEY's Ranger Lodge, east along ROUTE 3
+@   FLAG_BADGE02_GET unset                   -> the IKPEE VALLEY Gym
+@   VAR_GENEVIEVE_STATE 0                    -> trouble on GENEVIEVE MTN's forest trail
+@   FLAG_BADGE03_GET unset                   -> RIDGEHOLT's Gym, at the top of the mountain
+@   FLAG_BADGE03_GET set                     -> nothing left on his list (add later milestones above it)
+FervorFieldCity_ARHU_EventScript_GuideOldMan::
+	lock
+	faceplayer
+	goto_if_set FLAG_BADGE03_GET, FervorFieldCity_ARHU_EventScript_GuideOldMan_AllCaughtUp
+	goto_if_set FLAG_BADGE02_GET, FervorFieldCity_ARHU_EventScript_GuideOldMan_AfterIkpee
+	goto_if_set FLAG_BADGE01_GET, FervorFieldCity_ARHU_EventScript_GuideOldMan_AfterEarnest
+	goto_if_eq VAR_FERVOR_FIELD_STARTER_SPEECH_STATE, 2, FervorFieldCity_ARHU_EventScript_GuideOldMan_Earnest
+	goto_if_eq VAR_FERVOR_FIELD_STARTER_SPEECH_STATE, 1, FervorFieldCity_ARHU_EventScript_GuideOldMan_ExitSpeech
+	goto_if_ne VAR_FERVOR_FIELD_TANGLEWOOD_STATE, 0, FervorFieldCity_ARHU_EventScript_GuideOldMan_ChallengeRunning
+	msgbox FervorFieldCity_ARHU_Text_GuideOldMan_SafariGate, MSGBOX_DEFAULT
+	release
+	end
+
+FervorFieldCity_ARHU_EventScript_GuideOldMan_ChallengeRunning::
+	msgbox FervorFieldCity_ARHU_Text_GuideOldMan_ChallengeRunning, MSGBOX_DEFAULT
+	release
+	end
+
+FervorFieldCity_ARHU_EventScript_GuideOldMan_ExitSpeech::
+	msgbox FervorFieldCity_ARHU_Text_GuideOldMan_ExitSpeech, MSGBOX_DEFAULT
+	release
+	end
+
+FervorFieldCity_ARHU_EventScript_GuideOldMan_Earnest::
+	msgbox FervorFieldCity_ARHU_Text_GuideOldMan_Earnest, MSGBOX_DEFAULT
+	release
+	end
+
+FervorFieldCity_ARHU_EventScript_GuideOldMan_AfterEarnest::
+	goto_if_eq VAR_EARNEST_GYM_RIVAL_STATE, 1, FervorFieldCity_ARHU_EventScript_GuideOldMan_WestinWaiting
+	goto_if_eq VAR_IKPEE_STATE, 0, FervorFieldCity_ARHU_EventScript_GuideOldMan_IkpeeLodge
+	msgbox FervorFieldCity_ARHU_Text_GuideOldMan_IkpeeGym, MSGBOX_DEFAULT
+	release
+	end
+
+FervorFieldCity_ARHU_EventScript_GuideOldMan_WestinWaiting::
+	msgbox FervorFieldCity_ARHU_Text_GuideOldMan_WestinWaiting, MSGBOX_DEFAULT
+	release
+	end
+
+FervorFieldCity_ARHU_EventScript_GuideOldMan_IkpeeLodge::
+	msgbox FervorFieldCity_ARHU_Text_GuideOldMan_IkpeeLodge, MSGBOX_DEFAULT
+	release
+	end
+
+FervorFieldCity_ARHU_EventScript_GuideOldMan_AfterIkpee::
+	goto_if_eq VAR_GENEVIEVE_STATE, 0, FervorFieldCity_ARHU_EventScript_GuideOldMan_Genevieve
+	msgbox FervorFieldCity_ARHU_Text_GuideOldMan_Ridgeholt, MSGBOX_DEFAULT
+	release
+	end
+
+FervorFieldCity_ARHU_EventScript_GuideOldMan_Genevieve::
+	msgbox FervorFieldCity_ARHU_Text_GuideOldMan_Genevieve, MSGBOX_DEFAULT
+	release
+	end
+
+FervorFieldCity_ARHU_EventScript_GuideOldMan_AllCaughtUp::
+	msgbox FervorFieldCity_ARHU_Text_GuideOldMan_AllCaughtUp, MSGBOX_DEFAULT
+	release
+	end
+
+FervorFieldCity_ARHU_Text_GuideOldMan_SafariGate::
+	.string "Ho there, youngster! You've got that\n"
+	.string "look about you. Here for the Safari\l"
+	.string "challenge, are you?\p"
+	.string "Professor Tanglewood is gathering\n"
+	.string "young Trainers at the Safari gate.\p"
+	.string "Just follow this road straight\n"
+	.string "north. You can't miss it!$"
+
+FervorFieldCity_ARHU_Text_GuideOldMan_ChallengeRunning::
+	.string "Hm? What are you doing back down\n"
+	.string "here?\p"
+	.string "Your partner is waiting for you\n"
+	.string "somewhere in the Safari Grounds!\l"
+	.string "Back north with you!$"
+
+FervorFieldCity_ARHU_Text_GuideOldMan_ExitSpeech::
+	.string "Ah, you found yourself a partner!\p"
+	.string "Don't keep the Professor waiting.\n"
+	.string "He's just outside the Safari gate,\l"
+	.string "up north.$"
+
+FervorFieldCity_ARHU_Text_GuideOldMan_Earnest::
+	.string "Now there's a Trainer with a\n"
+	.string "partner at their side!\p"
+	.string "If you two are itching to test\n"
+	.string "yourselves, EARNEST TOWNSHIP is\l"
+	.string "the place.\p"
+	.string "Head west along ROUTE 1, then take\n"
+	.string "the CYCLING ROAD down to town.\p"
+	.string "Prove yourself in the Gym, or win\n"
+	.string "the crowd over on the Contest\l"
+	.string "stage. Either road earns respect.$"
+
+FervorFieldCity_ARHU_Text_GuideOldMan_WestinWaiting::
+	.string "A badge already! Well done!\p"
+	.string "Say, word came up from EARNEST\n"
+	.string "TOWNSHIP. A boy's been pacing\l"
+	.string "outside the Gym there, asking\l"
+	.string "after you.\p"
+	.string "Friend of yours? Might be worth\n"
+	.string "seeing what he wants.$"
+
+FervorFieldCity_ARHU_Text_GuideOldMan_IkpeeLodge::
+	.string "A badge already! Well done!\p"
+	.string "Folks out in IKPEE VALLEY could use\n"
+	.string "a Trainer like you. It's east of\l"
+	.string "EARNEST TOWNSHIP, along ROUTE 3.\p"
+	.string "The Rangers keep a lodge there.\n"
+	.string "Someone's bound to want a word.$"
+
+FervorFieldCity_ARHU_Text_GuideOldMan_IkpeeGym::
+	.string "Been to the Rangers' lodge in IKPEE\n"
+	.string "VALLEY, have you?\p"
+	.string "Then the valley's Gym is next for\n"
+	.string "you, I'd wager. Their leader looks\l"
+	.string "after people and Pokémon alike.$"
+
+FervorFieldCity_ARHU_Text_GuideOldMan_Genevieve::
+	.string "Two badges! My, how you've grown.\p"
+	.string "I hear there's trouble up on\n"
+	.string "GENEVIEVE MTN, north of IKPEE\l"
+	.string "VALLEY.\p"
+	.string "Something's blocking the forest\n"
+	.string "trail. The Rangers could use help.$"
+
+FervorFieldCity_ARHU_Text_GuideOldMan_Ridgeholt::
+	.string "Two badges! My, how you've grown.\p"
+	.string "Keep climbing GENEVIEVE MTN and\n"
+	.string "you'll reach RIDGEHOLT, the logging\l"
+	.string "camp up top.\p"
+	.string "Their Gym leader works the Timber\n"
+	.string "Yard. Tough as old oak, they say.$"
+
+FervorFieldCity_ARHU_Text_GuideOldMan_AllCaughtUp::
+	.string "Three badges! You've gone farther\n"
+	.string "than these old legs ever took me.\p"
+	.string "The road's yours to find now.\n"
+	.string "I'll be right here, cheering you on!$"

@@ -55,7 +55,7 @@
 #define FLAG_HIDE_FERVOR_FIELD_CITY_RUDE_TRAINER 0x21 // Pushy trainer beside the rival, hidden after the Meet the Rival cutscene
 #define FLAG_HIDE_FERVOR_FIELD_CITY_RIVAL_FRIEND 0x22 // "???" girl; hidden until she walks in during the cutscene, hidden again after
 #define FLAG_HIDE_FERVOR_FIELD_CITY_GATE_HOLT    0x23 // Holt at the Safari gate, hidden after he storms in during the Tanglewood speech
-#define FLAG_HIDE_FERVOR_FIELD_CITY_GATE_HIKER   0x24 // "I got here first" trainer at the Safari gate, hidden after the Tanglewood speech
+#define FLAG_HIDE_FERVOR_FIELD_CITY_GATE_ELLIS   0x24 // Ellis at the Safari gate ("I got here first", then the catch demo), hidden once he heads into the Safari
 #define FLAG_HIDE_FERVOR_FIELD_CITY_GATE_MIRA    0x25 // Mira at the Safari gate, hidden after the Tanglewood speech
 #define FLAG_HIDE_FERVOR_FIELD_CITY_GATE_WESTIN  0x26 // Westin at the Safari gate, hidden after the Tanglewood speech
 #define FLAG_ITEM_FERVOR_SAFARI_CENTER_NUGGET    0x27 // Fervor Safari Center item ball (ITEM_NUGGET), set once picked up
@@ -82,7 +82,7 @@
 #define FLAG_ITEM_WILLOW_LAKE_ISLAND 0x3C // Willow Lake island item ball (ITEM_SUPER_POTION), set once picked up
 #define FLAG_ITEM_EARNEST_STATE_GARDEN_MIRACLE_SEED 0x3D // Earnest State garden item ball (ITEM_MIRACLE_SEED), set once picked up
 #define FLAG_RECEIVED_EARNEST_STATE_AMULET_COIN 0x3E // Earnest State Admin Hall bursar "scholarship" gift
-#define FLAG_RECEIVED_EARNEST_STATE_WISE_GLASSES 0x3F // Earnest State Lecture Hall professor pop quiz reward
+#define FLAG_RECEIVED_EARNEST_STATE_WISE_GLASSES 0x3F // Retired: the old Lecture Hall pop quiz (replaced by the class system in data/scripts/earnest_classes.inc); left set on old saves
 #define FLAG_RECEIVED_EARNEST_STATE_TWISTED_SPOON 0x40 // Earnest State Library, Elliot post-battle gift
 #define FLAG_RECEIVED_EARNEST_STATE_THROAT_SPRAY 0x41 // Earnest State Media Center, Remy post-battle gift
 #define FLAG_RECEIVED_EARNEST_STATE_MYSTIC_WATER 0x42 // Earnest State Science Tower field quiz reward
@@ -93,12 +93,12 @@
 #define FLAG_RECEIVED_EARNEST_CONTEST_SILK_SCARF 0x47 // Earnest Contest Hall prize for clearing its NORMAL RANK (handed over at the counter if the bag was full)
 #define FLAG_HIDE_ROUTE1_HOLT_AMBUSH 0x48 // Holt, his two goons, Mira and Westin on Route 1; shown only from the end of the Safari challenge until the ambush scene is over
 #define FLAG_HIDE_ROUTE1_HOLT_AMBUSH_RESCUERS 0x49 // Tanglewood and Mom on Route 1; hidden except while they break up the Holt ambush
-#define FLAG_UNUSED_0x04A    0x4A // Unused Flag
-#define FLAG_UNUSED_0x04B    0x4B // Unused Flag
-#define FLAG_UNUSED_0x04C    0x4C // Unused Flag
-#define FLAG_UNUSED_0x04D    0x4D // Unused Flag
-#define FLAG_UNUSED_0x04E    0x4E // Unused Flag
-#define FLAG_UNUSED_0x04F    0x4F // Unused Flag
+#define FLAG_EARNEST_CLEARED_VIA_GYM 0x4A // Earnest: Thresh was beaten in the gym (tracked separately from the contest route; both give the same BADGE and HM)
+#define FLAG_EARNEST_CLEARED_VIA_CONTEST 0x4B // Earnest: the Contest Hall NORMAL RANK was won on stage
+#define FLAG_RECEIVED_EARNEST_GYM_TM 0x4C // Earnest Gym route prize: TM31 BRICK BREAK, a battle TM
+#define FLAG_RECEIVED_EARNEST_CONTEST_TM 0x4D // Earnest Contest route prize: TM40 AERIAL ACE, a contest-friendly TM
+#define FLAG_RECEIVED_EARNEST_CONTEST_DOLL 0x4E // Earnest Contest route prize: JIGGLYPUFF DOLL secret base decoration
+#define FLAG_ITEM_WILLOW_RANCH_HONEY    0x4F // Willow Ranch item ball (ITEM_HONEY), set once picked up
 
 // Scripts
 #define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL  0x50
@@ -106,8 +106,8 @@
 #define FLAG_RESCUED_BIRCH                       0x52
 #define FLAG_LEGENDARIES_IN_SOOTOPOLIS           0x53
 
-#define FLAG_UNUSED_0x054                    0x54  // Unused Flag
-#define FLAG_UNUSED_0x055                    0x55  // Unused Flag
+#define FLAG_RECEIVED_WILLOW_RANCH_BERRIES                    0x54 // Old rancher welcome gift: 10 berries
+#define FLAG_RECEIVED_WESTINS_MOM_MONEY                    0x55 // Westin's mom money gift on first visit
 
 #define FLAG_HIDE_CONTEST_POKE_BALL          0x56  // Always set after new game, object it hides is added directly
 #define FLAG_MET_RIVAL_MOM                   0x57
@@ -128,7 +128,7 @@
 #define FLAG_MOSSDEEP_GYM_SWITCH_3           0x66 //
 #define FLAG_MOSSDEEP_GYM_SWITCH_4           0x67 //
 
-#define FLAG_UNUSED_0x068                    0x68  // Unused Flag
+#define FLAG_WILLOW_DAYCARE_BETTY_MET                    0x68 // Set once the player meets Betty; the Willow Ranch daycare stays closed until then
 
 #define FLAG_OCEANIC_MUSEUM_MET_REPORTER     0x69
 #define FLAG_RECEIVED_HM_STRENGTH            0x6A
@@ -263,7 +263,7 @@
 #define FLAG_RECEIVED_TM_ROAR                0xE7
 #define FLAG_RECEIVED_TM_GIGA_DRAIN          0xE8
 
-#define FLAG_UNUSED_0x0E9                    0xE9 // Unused Flag
+#define FLAG_ITEM_WILLOW_RANCH_SWEET_HEART                    0xE9 // Willow Ranch item ball (ITEM_SWEET_HEART), set once picked up
 
 #define FLAG_RECEIVED_TM_REST                0xEA
 #define FLAG_RECEIVED_TM_ATTRACT             0xEB
@@ -468,8 +468,8 @@
 #define FLAG_REGISTERED_DRAKE                (TRAINER_REGISTERED_FLAGS_START + REMATCH_DRAKE)
 #define FLAG_REGISTERED_WALLACE              (TRAINER_REGISTERED_FLAGS_START + REMATCH_WALLACE)
 
-#define FLAG_UNUSED_0x1AA                    0x1AA // Unused Flag
-#define FLAG_UNUSED_0x1AB                    0x1AB // Unused Flag
+#define FLAG_ITEM_WILLOW_RANCH_BERRY_JUICE                    0x1AA // Willow Ranch item ball (ITEM_BERRY_JUICE), set once picked up
+#define FLAG_HIDE_FERVOR_SAFARI_TUTORIAL_CAST 0x1AB // Tanglewood, Ellis, Mira and Westin in the Safari Center; shown only during Tanglewood's catch demo
 
 #define FLAG_DEFEATED_DEOXYS                 0x1AC
 #define FLAG_BATTLED_DEOXYS                  0x1AD
@@ -524,9 +524,9 @@
 #define FLAG_DEFEATED_HO_OH                  0x1DC
 #define FLAG_DEFEATED_LUGIA                  0x1DD
 
-#define FLAG_UNUSED_0x1DE                    0x1DE // Unused Flag
-#define FLAG_UNUSED_0x1DF                    0x1DF // Unused Flag
-#define FLAG_UNUSED_0x1E0                    0x1E0 // Unused Flag
+#define FLAG_RECEIVED_EARNEST_MIDTERM_REWARD 0x1DE // Earnest State Lecture Hall midterm reward
+#define FLAG_RECEIVED_EARNEST_FINAL_REWARD   0x1DF // Earnest State Lecture Hall final exam reward
+#define FLAG_EARNEST_GAUNTLET_CLEARED        0x1E0 // Earnest State Walker Gymnasium varsity gauntlet cleared
 #define FLAG_UNUSED_0x1E1                    0x1E1 // Unused Flag
 #define FLAG_UNUSED_0x1E2                    0x1E2 // Unused Flag
 #define FLAG_UNUSED_0x1E3                    0x1E3 // Unused Flag
@@ -664,60 +664,60 @@
 #define FLAG_HIDDEN_ITEM_ROUTE_123_RARE_CANDY                (FLAG_HIDDEN_ITEMS_START + 0x6E)
 #define FLAG_HIDDEN_ITEM_ROUTE_105_BIG_PEARL                 (FLAG_HIDDEN_ITEMS_START + 0x6F)
 
-#define FLAG_HIDDEN_ITEM_FERVOR_SAFARI_CENTER_LEAF_STONE (FLAG_HIDDEN_ITEMS_START + 0x71) // Fervor Safari Center hidden item (27,15)
-#define FLAG_HIDDEN_ITEM_FERVOR_SAFARI_WEST_REVIVE      (FLAG_HIDDEN_ITEMS_START + 0x72) // Fervor Safari West hidden item (13,11)
+#define FLAG_ITEM_FERVOR_SAFARI_CENTER_POTION   (FLAG_HIDDEN_ITEMS_START + 0x71) // Fervor Safari Center item ball on the pond island (27,15); was a hidden item, slot kept so saves carry over
+#define FLAG_ITEM_FERVOR_SAFARI_WEST_REVIVE     (FLAG_HIDDEN_ITEMS_START + 0x72) // Fervor Safari West item ball (13,11); was a hidden item, slot kept so saves carry over
 #define FLAG_HIDDEN_ITEM_EARNEST_STATE_MUSEUM_RARE_BONE   (FLAG_HIDDEN_ITEMS_START + 0x73) // Earnest State Museum hidden item (20,12)
 #define FLAG_HIDDEN_ITEM_EARNEST_STATE_DORM_RARE_CANDY    (FLAG_HIDDEN_ITEMS_START + 0x74) // Earnest State Dorm 2F hidden item (13,7)
 #define FLAG_HIDDEN_ITEM_EARNEST_STATE_GARDEN_REVIVAL_HERB (FLAG_HIDDEN_ITEMS_START + 0x75) // Earnest State garden hidden item (29,8)
-#define FLAG_UNUSED_0x26A  0x26A // Unused Flag
-#define FLAG_UNUSED_0x26B  0x26B // Unused Flag
-#define FLAG_UNUSED_0x26C  0x26C // Unused Flag
-#define FLAG_UNUSED_0x26D  0x26D // Unused Flag
-#define FLAG_UNUSED_0x26E  0x26E // Unused Flag
-#define FLAG_UNUSED_0x26F  0x26F // Unused Flag
-#define FLAG_UNUSED_0x270  0x270 // Unused Flag
-#define FLAG_UNUSED_0x271  0x271 // Unused Flag
-#define FLAG_UNUSED_0x272  0x272 // Unused Flag
-#define FLAG_UNUSED_0x273  0x273 // Unused Flag
-#define FLAG_UNUSED_0x274  0x274 // Unused Flag
-#define FLAG_UNUSED_0x275  0x275 // Unused Flag
-#define FLAG_UNUSED_0x276  0x276 // Unused Flag
-#define FLAG_UNUSED_0x277  0x277 // Unused Flag
-#define FLAG_UNUSED_0x278  0x278 // Unused Flag
-#define FLAG_UNUSED_0x279  0x279 // Unused Flag
-#define FLAG_UNUSED_0x27A  0x27A // Unused Flag
-#define FLAG_UNUSED_0x27B  0x27B // Unused Flag
-#define FLAG_UNUSED_0x27C  0x27C // Unused Flag
-#define FLAG_UNUSED_0x27D  0x27D // Unused Flag
-#define FLAG_UNUSED_0x27E  0x27E // Unused Flag
-#define FLAG_UNUSED_0x27F  0x27F // Unused Flag
-#define FLAG_UNUSED_0x280  0x280 // Unused Flag
-#define FLAG_UNUSED_0x281  0x281 // Unused Flag
-#define FLAG_UNUSED_0x282  0x282 // Unused Flag
-#define FLAG_UNUSED_0x283  0x283 // Unused Flag
-#define FLAG_UNUSED_0x284  0x284 // Unused Flag
-#define FLAG_UNUSED_0x285  0x285 // Unused Flag
-#define FLAG_UNUSED_0x286  0x286 // Unused Flag
-#define FLAG_UNUSED_0x287  0x287 // Unused Flag
-#define FLAG_UNUSED_0x288  0x288 // Unused Flag
-#define FLAG_UNUSED_0x289  0x289 // Unused Flag
-#define FLAG_UNUSED_0x28A  0x28A // Unused Flag
-#define FLAG_UNUSED_0x28B  0x28B // Unused Flag
-#define FLAG_UNUSED_0x28C  0x28C // Unused Flag
-#define FLAG_UNUSED_0x28D  0x28D // Unused Flag
-#define FLAG_UNUSED_0x28E  0x28E // Unused Flag
-#define FLAG_UNUSED_0x28F  0x28F // Unused Flag
-#define FLAG_UNUSED_0x290  0x290 // Unused Flag
-#define FLAG_UNUSED_0x291  0x291 // Unused Flag
-#define FLAG_UNUSED_0x292  0x292 // Unused Flag
-#define FLAG_UNUSED_0x293  0x293 // Unused Flag
-#define FLAG_UNUSED_0x294  0x294 // Unused Flag
-#define FLAG_UNUSED_0x295  0x295 // Unused Flag
-#define FLAG_UNUSED_0x296  0x296 // Unused Flag
-#define FLAG_UNUSED_0x297  0x297 // Unused Flag
-#define FLAG_UNUSED_0x298  0x298 // Unused Flag
-#define FLAG_UNUSED_0x299  0x299 // Unused Flag
-#define FLAG_UNUSED_0x29A  0x29A // Unused Flag
+#define FLAG_HIDE_IKPEE_LODGE_VICTORIA                   0x26A // Victoria left the Ranger Lodge after her address
+#define FLAG_IKPEE_TRIAGE_BURN                           0x26B // Ikpee Gym triage: burned patient treated
+#define FLAG_IKPEE_TRIAGE_POISON                         0x26C // Ikpee Gym triage: poisoned patient treated
+#define FLAG_IKPEE_TRIAGE_PARALYSIS                      0x26D // Ikpee Gym triage: paralyzed patient treated
+#define FLAG_IKPEE_TRIAGE_BOUND                          0x26E // Ikpee Gym triage: bound patient treated
+#define FLAG_IKPEE_TRIAGE_DONE                           0x26F // Ikpee Gym triage cleared; hides the aide blocking Victoria
+#define FLAG_RECEIVED_IKPEE_GYM_TM                       0x270 // Got TM19 from Victoria
+#define FLAG_RECEIVED_IKPEE_LODGE_GUIDE                  0x271 // Got the mountain briefing from Captain Chidi
+#define FLAG_GENEVIEVE_FOREST_BLOCKADE_CLEARED           0x272 // Beat the Orion blockade with Victoria; hides the grunts
+#define FLAG_HIDE_GENEVIEVE_HOLLOW_MIRA                  0x273 // Mira found in the Hollow (also her follower flag)
+#define FLAG_GENEVIEVE_HOLLOW_GHOST                      0x274 // The girl in the Hollow vanished
+#define FLAG_GENEVIEVE_FOUND_MIRA                        0x275 // Chance encounter: found Mira on the mountain
+#define FLAG_GENEVIEVE_FOUND_WESTIN                      0x276 // Chance encounter: found Westin and the Absol
+#define FLAG_HIDE_GENEVIEVE_DEEP_PASS_WESTIN             0x277 // Westin and Absol left the Deep Pass
+#define FLAG_GENEVIEVE_DEEP_PASS_GHOST                   0x278 // The mourner in the Deep Pass vanished
+#define FLAG_ITEM_ROUTE3_ARHU_SUPER_POTION               0x279 // Item ball
+#define FLAG_ITEM_ROUTE3_ARHU_BURN_HEAL                  0x27A // Item ball
+#define FLAG_ITEM_ROUTE3_ARHU_GREAT_BALL                 0x27B // Item ball
+#define FLAG_ITEM_GENEVIEVE_FOREST_GREAT_BALL            0x27C // Item ball
+#define FLAG_ITEM_GENEVIEVE_FOREST_BURN_HEAL             0x27D // Item ball
+#define FLAG_ITEM_GENEVIEVE_FOREST_SUPER_POTION          0x27E // Item ball
+#define FLAG_ITEM_GENEVIEVE_FOREST_REPEL                 0x27F // Item ball
+#define FLAG_HIDDEN_ITEM_GENEVIEVE_FOREST_TINY_MUSHROOM  0x280 // Hidden item
+#define FLAG_HIDDEN_ITEM_GENEVIEVE_FOREST_ANTIDOTE       0x281 // Hidden item
+#define FLAG_ITEM_GENEVIEVE_SPLIT_ESCAPE_ROPE            0x282 // Item ball
+#define FLAG_ITEM_GENEVIEVE_CAVE_REVIVE                  0x283 // Item ball
+#define FLAG_ITEM_GENEVIEVE_HOLLOW_FULL_HEAL             0x284 // Item ball
+#define FLAG_ITEM_GENEVIEVE_HOLLOW_NUGGET                0x285 // Item ball
+#define FLAG_HIDDEN_ITEM_GENEVIEVE_HOLLOW_ETHER          0x286 // Hidden item
+#define FLAG_HIDDEN_ITEM_GENEVIEVE_HOLLOW_STARDUST       0x287 // Hidden item
+#define FLAG_ITEM_GENEVIEVE_DEEP_PASS_SPELL_TAG          0x288 // Item ball
+#define FLAG_ITEM_GENEVIEVE_DEEP_PASS_HYPER_POTION       0x289 // Item ball
+#define FLAG_HIDDEN_ITEM_GENEVIEVE_DEEP_PASS_MOON_STONE  0x28A // Hidden item
+#define FLAG_HIDDEN_ITEM_GENEVIEVE_DEEP_PASS_CLEANSE_TAG 0x28B // Hidden item
+#define FLAG_HIDE_RIDGEHOLT_CABIN_ABRAMS                 0x28C // Abrams left his cabin for the Timber Yard after Victoria arrived
+#define FLAG_HIDE_RIDGEHOLT_GYM_BLOCKER                  0x28D // The sawyer guarding the Timber Yard ladder stepped aside
+#define FLAG_HIDE_RIDGEHOLT_MIRA_WESTIN                  0x28E // Mira, Westin and Absol outside the Timber Yard (shown only for the post-gym scene)
+#define FLAG_RECEIVED_RIDGEHOLT_GYM_TM                   0x28F // Got TM Facade from Abrams
+#define FLAG_ITEM_RIDGEHOLT_GYM_REVIVE                   0x290 // Item ball (Timber Yard, east loop)
+#define FLAG_ITEM_RIDGEHOLT_GYM_RARE_CANDY               0x291 // Item ball (Timber Yard, west pocket)
+#define FLAG_HIDE_RIDGEHOLT_CABIN_VICTORIA               0x292 // Victoria headed back down the mountain after the Ridgeholt badge
+#define FLAG_ITEM_FERVOR_SAFARI_CENTER_GREAT_BALL        0x293 // Fervor Safari Center item ball (ITEM_GREAT_BALL) at 10,16
+#define FLAG_ITEM_FERVOR_SAFARI_CENTER_SITRUS_BERRY      0x294 // Fervor Safari Center item ball (ITEM_SITRUS_BERRY) at 42,10
+#define FLAG_ITEM_FERVOR_SAFARI_EAST_MIRACLE_SEED        0x295 // Fervor Safari East item ball (ITEM_MIRACLE_SEED) at 28,24
+#define FLAG_ITEM_FERVOR_SAFARI_EAST_SUPER_POTION        0x296 // Fervor Safari East item ball (ITEM_SUPER_POTION) at 43,28
+#define FLAG_ITEM_FERVOR_SAFARI_NORTH_MYSTIC_WATER       0x297 // Fervor Safari North item ball (ITEM_MYSTIC_WATER) at 42,22
+#define FLAG_ITEM_FERVOR_SAFARI_NORTH_ETHER              0x298 // Fervor Safari North item ball (ITEM_ETHER) at 10,5
+#define FLAG_ITEM_FERVOR_SAFARI_WEST_CHARCOAL            0x299 // Fervor Safari West item ball (ITEM_CHARCOAL) at 29,30
+#define FLAG_ITEM_FERVOR_SAFARI_WEST_FULL_HEAL           0x29A // Fervor Safari West item ball (ITEM_FULL_HEAL) at 12,8
 #define FLAG_UNUSED_0x29B  0x29B // Unused Flag
 #define FLAG_UNUSED_0x29C  0x29C // Unused Flag
 #define FLAG_UNUSED_0x29D  0x29D // Unused Flag
@@ -1386,9 +1386,9 @@
 #define FLAG_IS_CHAMPION                            (SYSTEM_FLAGS + 0x1F) // Seems to be related to linking.
 #define FLAG_NURSE_UNION_ROOM_REMINDER              (SYSTEM_FLAGS + 0x20)
 
-#define FLAG_UNUSED_0x881                           (SYSTEM_FLAGS + 0x21) // Unused Flag
-#define FLAG_UNUSED_0x882                           (SYSTEM_FLAGS + 0x22) // Unused Flag
-#define FLAG_UNUSED_0x883                           (SYSTEM_FLAGS + 0x23) // Unused Flag
+#define FLAG_RECEIVED_EARNEST_EVERSTONE             (SYSTEM_FLAGS + 0x21) // Earnest Collector's House gift
+#define FLAG_RECEIVED_EARNEST_SITRUS_BERRY          (SYSTEM_FLAGS + 0x22) // Earnest Berry Farmer's House gift
+#define FLAG_RECEIVED_EARNEST_BLUE_SCARF            (SYSTEM_FLAGS + 0x23) // Earnest Contest Fan's House gift
 #define FLAG_UNUSED_0x884                           (SYSTEM_FLAGS + 0x24) // Unused Flag
 #define FLAG_UNUSED_0x885                           (SYSTEM_FLAGS + 0x25) // Unused Flag
 #define FLAG_UNUSED_0x886                           (SYSTEM_FLAGS + 0x26) // Unused Flag
@@ -1511,43 +1511,18 @@
 #define FLAG_UNUSED_0x8E7                           (SYSTEM_FLAGS + 0x87) // Unused Flag
 #define FLAG_UNUSED_0x8E8                           (SYSTEM_FLAGS + 0x88) // Unused Flag
 #define FLAG_UNUSED_0x8E9                           (SYSTEM_FLAGS + 0x89) // Unused Flag
-#define FLAG_UNUSED_0x8EA                           (SYSTEM_FLAGS + 0x8A) // Unused Flag
-#define FLAG_UNUSED_0x8EB                           (SYSTEM_FLAGS + 0x8B) // Unused Flag
-#define FLAG_UNUSED_0x8EC                           (SYSTEM_FLAGS + 0x8C) // Unused Flag
-#define FLAG_UNUSED_0x8ED                           (SYSTEM_FLAGS + 0x8D) // Unused Flag
-#define FLAG_UNUSED_0x8EE                           (SYSTEM_FLAGS + 0x8E) // Unused Flag
-#define FLAG_UNUSED_0x8EF                           (SYSTEM_FLAGS + 0x8F) // Unused Flag
-#define FLAG_UNUSED_0x8F0                           (SYSTEM_FLAGS + 0x90) // Unused Flag
-#define FLAG_UNUSED_0x8F1                           (SYSTEM_FLAGS + 0x91) // Unused Flag
-#define FLAG_UNUSED_0x8F2                           (SYSTEM_FLAGS + 0x92) // Unused Flag
-#define FLAG_UNUSED_0x8F3                           (SYSTEM_FLAGS + 0x93) // Unused Flag
-#define FLAG_UNUSED_0x8F4                           (SYSTEM_FLAGS + 0x94) // Unused Flag
-#define FLAG_UNUSED_0x8F5                           (SYSTEM_FLAGS + 0x95) // Unused Flag
-#define FLAG_UNUSED_0x8F6                           (SYSTEM_FLAGS + 0x96) // Unused Flag
-#define FLAG_UNUSED_0x8F7                           (SYSTEM_FLAGS + 0x97) // Unused Flag
-#define FLAG_UNUSED_0x8F8                           (SYSTEM_FLAGS + 0x98) // Unused Flag
-#define FLAG_UNUSED_0x8F9                           (SYSTEM_FLAGS + 0x99) // Unused Flag
-#define FLAG_UNUSED_0x8FA                           (SYSTEM_FLAGS + 0x9A) // Unused Flag
-#define FLAG_UNUSED_0x8FB                           (SYSTEM_FLAGS + 0x9B) // Unused Flag
-#define FLAG_UNUSED_0x8FC                           (SYSTEM_FLAGS + 0x9C) // Unused Flag
-#define FLAG_UNUSED_0x8FD                           (SYSTEM_FLAGS + 0x9D) // Unused Flag
-#define FLAG_UNUSED_0x8FE                           (SYSTEM_FLAGS + 0x9E) // Unused Flag
-#define FLAG_UNUSED_0x8FF                           (SYSTEM_FLAGS + 0x9F) // Unused Flag
-#define FLAG_UNUSED_0x900                           (SYSTEM_FLAGS + 0xA0) // Unused Flag
-#define FLAG_UNUSED_0x901                           (SYSTEM_FLAGS + 0xA1) // Unused Flag
-#define FLAG_UNUSED_0x902                           (SYSTEM_FLAGS + 0xA2) // Unused Flag
-#define FLAG_UNUSED_0x903                           (SYSTEM_FLAGS + 0xA3) // Unused Flag
-#define FLAG_UNUSED_0x904                           (SYSTEM_FLAGS + 0xA4) // Unused Flag
-#define FLAG_UNUSED_0x905                           (SYSTEM_FLAGS + 0xA5) // Unused Flag
 // Twenty-three trailing unused flags (0x909-0x91F) were removed to make room for twenty-three more trainer flags (MAX_TRAINERS_COUNT 864 -> 887).
 // Three more (0x906-0x908) were removed for the Route 1 Holt ambush trainers (MAX_TRAINERS_COUNT 887 -> 890).
+// One more (0x905) was removed for the Walker Gymnasium gauntlet trainer SIMONE (MAX_TRAINERS_COUNT 890 -> 891).
+// 23 more (0x8EE-0x904) were removed for Route 3, Ikpee Valley and the Genevieve Mountains (MAX_TRAINERS_COUNT 891 -> 914).
+// 4 more (0x8EA-0x8ED) were removed for the Ridgeholt Timber Yard (MAX_TRAINERS_COUNT 914 -> 918).
 // The last flag here must stay at 0x91F so DAILY_FLAGS_START remains 0x920.
 
 
 // Daily Flags
 // These flags are cleared once per day
 // The start and end are byte-aligned because the flags are cleared in byte increments
-#define DAILY_FLAGS_START                           (FLAG_UNUSED_0x905 + (8 - FLAG_UNUSED_0x905 % 8))
+#define DAILY_FLAGS_START                           (FLAG_UNUSED_0x8E9 + (8 - FLAG_UNUSED_0x8E9 % 8))
 #define FLAG_UNUSED_0x920                           (DAILY_FLAGS_START + 0x0)  // Unused Flag
 #define FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY     (DAILY_FLAGS_START + 0x1)
 #define FLAG_DAILY_SECRET_BASE                      (DAILY_FLAGS_START + 0x2)
@@ -1570,26 +1545,26 @@
 #define FLAG_UNUSED_0x933                           (DAILY_FLAGS_START + 0x13) // Unused Flag
 #define FLAG_DAILY_APPRENTICE_LEAVES                (DAILY_FLAGS_START + 0x14)
 
-#define FLAG_UNUSED_0x935                           (DAILY_FLAGS_START + 0x15) // Unused Flag
-#define FLAG_UNUSED_0x936                           (DAILY_FLAGS_START + 0x16) // Unused Flag
-#define FLAG_UNUSED_0x937                           (DAILY_FLAGS_START + 0x17) // Unused Flag
-#define FLAG_UNUSED_0x938                           (DAILY_FLAGS_START + 0x18) // Unused Flag
-#define FLAG_UNUSED_0x939                           (DAILY_FLAGS_START + 0x19) // Unused Flag
-#define FLAG_UNUSED_0x93A                           (DAILY_FLAGS_START + 0x1A) // Unused Flag
-#define FLAG_UNUSED_0x93B                           (DAILY_FLAGS_START + 0x1B) // Unused Flag
-#define FLAG_UNUSED_0x93C                           (DAILY_FLAGS_START + 0x1C) // Unused Flag
-#define FLAG_UNUSED_0x93D                           (DAILY_FLAGS_START + 0x1D) // Unused Flag
-#define FLAG_UNUSED_0x93E                           (DAILY_FLAGS_START + 0x1E) // Unused Flag
-#define FLAG_UNUSED_0x93F                           (DAILY_FLAGS_START + 0x1F) // Unused Flag
-#define FLAG_UNUSED_0x940                           (DAILY_FLAGS_START + 0x20) // Unused Flag
-#define FLAG_UNUSED_0x941                           (DAILY_FLAGS_START + 0x21) // Unused Flag
-#define FLAG_UNUSED_0x942                           (DAILY_FLAGS_START + 0x22) // Unused Flag
-#define FLAG_UNUSED_0x943                           (DAILY_FLAGS_START + 0x23) // Unused Flag
-#define FLAG_UNUSED_0x944                           (DAILY_FLAGS_START + 0x24) // Unused Flag
-#define FLAG_UNUSED_0x945                           (DAILY_FLAGS_START + 0x25) // Unused Flag
-#define FLAG_UNUSED_0x946                           (DAILY_FLAGS_START + 0x26) // Unused Flag
-#define FLAG_UNUSED_0x947                           (DAILY_FLAGS_START + 0x27) // Unused Flag
-#define FLAG_UNUSED_0x948                           (DAILY_FLAGS_START + 0x28) // Unused Flag
+#define FLAG_DAILY_CAMPUS_S0_TALK_A                 (DAILY_FLAGS_START + 0x15) // Campus student 0 talk count bit 0 today
+#define FLAG_DAILY_CAMPUS_S0_TALK_B                 (DAILY_FLAGS_START + 0x16) // Campus student 0 talk count bit 1 today
+#define FLAG_DAILY_CAMPUS_S0_GIFT                   (DAILY_FLAGS_START + 0x17) // Campus student 0 received a gift today
+#define FLAG_DAILY_CAMPUS_S0_DATE                   (DAILY_FLAGS_START + 0x18) // Campus student 0 went on a date today
+#define FLAG_DAILY_CAMPUS_S1_TALK_A                 (DAILY_FLAGS_START + 0x19) // Campus student 1 talk count bit 0 today
+#define FLAG_DAILY_CAMPUS_S1_TALK_B                 (DAILY_FLAGS_START + 0x1A) // Campus student 1 talk count bit 1 today
+#define FLAG_DAILY_CAMPUS_S1_GIFT                   (DAILY_FLAGS_START + 0x1B) // Campus student 1 received a gift today
+#define FLAG_DAILY_CAMPUS_S1_DATE                   (DAILY_FLAGS_START + 0x1C) // Campus student 1 went on a date today
+#define FLAG_DAILY_CAMPUS_S2_TALK_A                 (DAILY_FLAGS_START + 0x1D) // Campus student 2 talk count bit 0 today
+#define FLAG_DAILY_CAMPUS_S2_TALK_B                 (DAILY_FLAGS_START + 0x1E) // Campus student 2 talk count bit 1 today
+#define FLAG_DAILY_CAMPUS_S2_GIFT                   (DAILY_FLAGS_START + 0x1F) // Campus student 2 received a gift today
+#define FLAG_DAILY_CAMPUS_S2_DATE                   (DAILY_FLAGS_START + 0x20) // Campus student 2 went on a date today
+#define FLAG_DAILY_CAMPUS_S3_TALK_A                 (DAILY_FLAGS_START + 0x21) // Campus student 3 talk count bit 0 today
+#define FLAG_DAILY_CAMPUS_S3_TALK_B                 (DAILY_FLAGS_START + 0x22) // Campus student 3 talk count bit 1 today
+#define FLAG_DAILY_CAMPUS_S3_GIFT                   (DAILY_FLAGS_START + 0x23) // Campus student 3 received a gift today
+#define FLAG_DAILY_CAMPUS_S3_DATE                   (DAILY_FLAGS_START + 0x24) // Campus student 3 went on a date today
+#define FLAG_DAILY_CAMPUS_S0_EVENT                  (DAILY_FLAGS_START + 0x25) // Campus student 0 had a special event today
+#define FLAG_DAILY_CAMPUS_S1_EVENT                  (DAILY_FLAGS_START + 0x26) // Campus student 1 had a special event today
+#define FLAG_DAILY_CAMPUS_S2_EVENT                  (DAILY_FLAGS_START + 0x27) // Campus student 2 had a special event today
+#define FLAG_DAILY_CAMPUS_S3_EVENT                  (DAILY_FLAGS_START + 0x28) // Campus student 3 had a special event today
 #define FLAG_UNUSED_0x949                           (DAILY_FLAGS_START + 0x29) // Unused Flag
 #define FLAG_UNUSED_0x94A                           (DAILY_FLAGS_START + 0x2A) // Unused Flag
 #define FLAG_UNUSED_0x94B                           (DAILY_FLAGS_START + 0x2B) // Unused Flag

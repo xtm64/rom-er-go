@@ -1,0 +1,79 @@
+{
+  "id": "MAP_RIDGEHOLT_ABRAMS_CABIN_ARHU",
+  "name": "Ridgeholt_AbramsCabin_ARHU",
+  "layout": "LAYOUT_FORTREE_CITY_HOUSE1",
+  "music": "MUS_FORTREE",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_RIDGEHOLT",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_RIDGEHOLT_CABIN_ABRAMS",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 5,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Ridgeholt_AbramsCabin_ARHU_EventScript_Abrams",
+      "flag": "FLAG_HIDE_RIDGEHOLT_CABIN_ABRAMS"
+    },
+    {
+      "local_id": "LOCALID_RIDGEHOLT_CABIN_VICTORIA",
+      "graphics_id": "OBJ_EVENT_GFX_WINONA",
+      "x": 7,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Ridgeholt_AbramsCabin_ARHU_EventScript_Victoria",
+      "flag": "FLAG_HIDE_RIDGEHOLT_CABIN_VICTORIA"
+    },
+    {
+      "local_id": "LOCALID_RIDGEHOLT_CABIN_HERDIER",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(HERDIER)",
+      "x": 6,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Ridgeholt_AbramsCabin_ARHU_EventScript_Herdier",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 3,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_RIDGEHOLT_ARHU",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_RIDGEHOLT_ARHU",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

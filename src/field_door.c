@@ -143,6 +143,7 @@ static const u16 sDoorNullPalette49[16] = {};
 
 // Used by FRLG maps and by the Fervor Field (ARHU) maps in the Emerald build.
 static const u8 sDoorAnimTiles_GeneralFrlg[] = INCGFX_U8("graphics/door_anims/general_frlg.png", ".4bpp");
+static const u8 sDoorAnimTiles_RanchFrlg[] = INCGFX_U8("graphics/door_anims/ranch_frlg.png", ".4bpp");
 static const u8 sDoorAnimTiles_SafariZoneFrlg[] = INCGFX_U8("graphics/door_anims/safari_zone_frlg.png", ".4bpp");
 static const u8 sDoorAnimTiles_Fuchsia[] = INCGFX_U8("graphics/door_anims/fuchsia.png", ".4bpp");
 static const u8 sDoorAnimTiles_SlidingSingle[] = INCGFX_U8("graphics/door_anims/sliding_single.png", ".4bpp");
@@ -302,6 +303,7 @@ static const u8 sDoorAnimPalettes_TrainerHillRoofElevator[] = {9, 9, 7, 7, 7, 7,
 
 // Used by FRLG maps and by the Fervor Field (ARHU) maps in the Emerald build.
 static const u8 sDoorAnimPalettes_GeneralFrlg[] = {2, 2, 2, 2, 2, 2, 2, 2};
+static const u8 sDoorAnimPalettes_RanchFrlg[] = {11, 11, 11, 11, 11, 11, 11, 11};
 static const u8 sDoorAnimPalettes_SafariZoneFrlg[] = {9, 9, 9, 9, 9, 9, 9, 9};
 static const u8 sDoorAnimPalettes_Fuchsia[] = {8, 8, 8, 8, 8, 8, 8, 8};
 static const u8 sDoorAnimPalettes_SlidingSingle[] = {3, 3, 3, 3, 3, 3, 3, 3};
@@ -402,7 +404,8 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
     {ARHU_METATILE(METATILE_FuchsiaCity_SafariZoneDoor),    &gTileset_FuchsiaCity,  DOOR_SOUND_SLIDING, 1, sDoorAnimTiles_SafariZoneFrlg, sDoorAnimPalettes_SafariZoneFrlg, TRUE},
     {ARHU_METATILE(METATILE_FuchsiaCity_Door),             &gTileset_FuchsiaCity,  DOOR_SOUND_NORMAL,  1, sDoorAnimTiles_Fuchsia, sDoorAnimPalettes_Fuchsia, TRUE},
     {ARHU_METATILE(METATILE_GeneralFrlg_SlidingSingleDoor), &gTileset_General_Frlg, DOOR_SOUND_SLIDING, 1, sDoorAnimTiles_SlidingSingle, sDoorAnimPalettes_SlidingSingle, TRUE},
-    {ARHU_METATILE(METATILE_PalletTown_Door),               &gTileset_PalletTown,   DOOR_SOUND_NORMAL,  1, sDoorAnimTiles_Pallet, sDoorAnimPalettes_Pallet, TRUE},
+    {0x262,                                                 &gTileset_Rustboro,     DOOR_SOUND_NORMAL,  1, sDoorAnimTiles_RanchFrlg, sDoorAnimPalettes_RanchFrlg, TRUE},
+{ARHU_METATILE(METATILE_PalletTown_Door),               &gTileset_PalletTown,   DOOR_SOUND_NORMAL,  1, sDoorAnimTiles_Pallet, sDoorAnimPalettes_Pallet, TRUE},
     {ARHU_METATILE(METATILE_PalletTown_OaksLabDoor),        &gTileset_PalletTown,   DOOR_SOUND_NORMAL,  1, sDoorAnimTiles_OaksLab, sDoorAnimPalettes_OaksLab, TRUE},
 #else
     {METATILE_GeneralFrlg_Door,                             &gTileset_General_Frlg, DOOR_SOUND_NORMAL,  1, sDoorAnimTiles_GeneralFrlg, sDoorAnimPalettes_GeneralFrlg},

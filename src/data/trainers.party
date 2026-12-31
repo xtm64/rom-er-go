@@ -3066,26 +3066,30 @@ Gyarados
 Level: 34
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_DUDLEY ===
-Name: DUDLEY
-Class: Swimmer M
-Pic: Swimmer M
+=== TRAINER_EARNEST_STATE_REMY_2 ===
+Name: REMY
+Class: Guitarist
+Pic: Guitarist
 Gender: Male
-Music: Swimmer
+Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Tentacool
-Level: 33
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Loudred
+Level: 27
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Wingull
-Level: 33
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Plusle
+Level: 26
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Tentacruel
-Level: 33
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Chatot
+Level: 27
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Kricketune
+Level: 28
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_CHAD ===
 Name: CHAD
@@ -8414,22 +8418,34 @@ Seadra
 Level: 33
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_KAYLEE ===
-Name: KAYLEE
-Class: Swimmer F
-Pic: Swimmer F
-Gender: Female
-Music: Swimmer
+=== TRAINER_EARNEST_STATE_REMY_3 ===
+Name: REMY
+Class: Guitarist
+Pic: Guitarist
+Gender: Male
+Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Lanturn
-Level: 34
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Exploud
+Level: 40
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
-Pelipper
-Level: 34
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Plusle
+Level: 38
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+Chatot
+Level: 38
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+Kricketune
+Level: 39
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+Toxtricity-Low-Key @ Throat Spray
+Level: 41
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_LAUREL ===
 Name: LAUREL
@@ -10503,22 +10519,38 @@ Golbat
 Level: 35
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
-=== TRAINER_GRUNT_UNUSED ===
-Name: GRUNT
-Class: Team Magma
-Pic: Aqua Grunt F
-Gender: Female
-Music: Aqua
+=== TRAINER_EARNEST_STATE_REMY_4 ===
+Name: REMY
+Class: Guitarist
+Pic: Guitarist
+Gender: Male
+Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Wailmer
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Exploud
+Level: 52
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
-Zubat
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Plusle
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Chatot
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Kricketune
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Noivern
+Level: 51
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Toxtricity-Low-Key @ Throat Spray
+Level: 54
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 === TRAINER_GRUNT_MT_PYRE_4 ===
 Name: GRUNT
@@ -17519,6 +17551,24 @@ Linoone
 Level: 17
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
+/* Walker Gymnasium varsity gauntlet, third battle (after TASHA and DARIUS, before Captain MALIK). */
+=== TRAINER_EARNEST_STATE_SIMONE ===
+Name: SIMONE
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Swablu
+Level: 16
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+
+Ralts
+Level: 16
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+
 /* Route 1 ambush (Route1_ARHU). Holt flunked the Safari challenge; Tanglewood gave him a Zigzagoon
    so he wouldn't leave empty-handed, and now he wants a second Pokemon by taking Westin's.
    Tag battle, partner picked by the player: with Westin it's Holt + Rook, with Mira it's Rook + Dash
@@ -17564,3 +17614,816 @@ SPECIES_MEOWTH_ALOLA
 Level: 5
 Ability: Rattled
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_ROUTE3_ARHU_CODY ===
+Name: CODY
+Class: Camper
+Pic: Camper
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+Nidorino
+Level: 16
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Double Kick
+- Horn Attack
+- Poison Sting
+- Focus Energy
+
+Pineco
+Level: 15
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Protect
+- Self-Destruct
+- Bug Bite
+- Take Down
+
+=== TRAINER_ROUTE3_ARHU_TESS ===
+Name: TESS
+Class: Picnicker
+Pic: Picnicker
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Check Bad Move
+
+Vulpix
+Level: 15
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Ember
+- Quick Attack
+- Confuse Ray
+- Tail Whip
+
+Tangela
+Level: 15
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Vine Whip
+- Absorb
+- Bind
+- Stun Spore
+
+=== TRAINER_ROUTE3_ARHU_MARCUS ===
+Name: MARCUS
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Machop
+Level: 15
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Karate Chop
+- Low Kick
+- Leer
+- Focus Energy
+
+Heracross
+Level: 16
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Horn Attack
+- Aerial Ace
+- Endure
+- Leer
+
+Pidgeotto
+Level: 16
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Wing Attack
+- Quick Attack
+- Sand Attack
+- Gust
+
+=== TRAINER_ROUTE3_ARHU_JOLENE ===
+Name: JOLENE
+Class: Beauty
+Pic: Beauty
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move
+
+Skitty
+Level: 15
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Attract
+- Double Slap
+- Sing
+- Tail Whip
+
+Seviper
+Level: 16
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Poison Tail
+- Bite
+- Glare
+- Wrap
+
+=== TRAINER_ROUTE3_ARHU_DWIGHT ===
+Name: DWIGHT
+Class: Bug Maniac
+Pic: Bug Maniac
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move
+
+Pineco
+Level: 14
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Protect
+- Bug Bite
+- Rapid Spin
+- Take Down
+
+Scyther
+Level: 16
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Quick Attack
+- Fury Cutter
+- Leer
+- Pursuit
+
+Heracross
+Level: 15
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Horn Attack
+- Tackle
+- Endure
+- Leer
+
+=== TRAINER_IKPEE_GYM_VICTORIA ===
+Name: VICTORIA
+Class: Leader
+Pic: Pokemon Ranger F
+Gender: Female
+Music: Intense
+Items: Super Potion / Super Potion
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / Ace Pokemon
+
+Tangela
+Level: 18
+Ability: Regenerator
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Bind
+- Leech Seed
+- Mega Drain
+- Protect
+
+Gloom
+Level: 18
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Poison Powder
+- Acid
+- Mega Drain
+- Moonlight
+
+Lilligant
+Level: 19
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Stun Spore
+- Magical Leaf
+- Teeter Dance
+- Giga Drain
+
+Scovillain @ Sitrus Berry
+Level: 20
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Will-O-Wisp
+- Fire Fang
+- Bullet Seed
+- Leech Seed
+
+=== TRAINER_IKPEE_GYM_ROWAN ===
+Name: ROWAN
+Class: Pkmn Ranger
+Pic: Pokemon Ranger M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move
+
+Growlithe
+Level: 16
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Ember
+- Bite
+- Will-O-Wisp
+- Leer
+
+Ponyta
+Level: 17
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Flame Charge
+- Stomp
+- Will-O-Wisp
+- Tail Whip
+
+=== TRAINER_IKPEE_GYM_SAGE ===
+Name: SAGE
+Class: Pkmn Ranger
+Pic: Pokemon Ranger F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Check Bad Move
+
+Oddish
+Level: 16
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Poison Powder
+- Absorb
+- Acid
+- Growth
+
+Foongus
+Level: 17
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Poison Powder
+- Mega Drain
+- Toxic
+- Growth
+
+=== TRAINER_IKPEE_GYM_ELLIS ===
+Name: ELLIS
+Class: Aroma Lady
+Pic: Aroma Lady
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move
+
+Petilil
+Level: 16
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Stun Spore
+- Absorb
+- Leech Seed
+- Growth
+
+Shroomish
+Level: 17
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Stun Spore
+- Mega Drain
+- Leech Seed
+- Headbutt
+
+=== TRAINER_IKPEE_GYM_JUNIPER ===
+Name: JUNIPER
+Class: Pkmn Ranger
+Pic: Pokemon Ranger F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Check Bad Move
+
+Tangela
+Level: 17
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Bind
+- Vine Whip
+- Absorb
+- Stun Spore
+
+Bellsprout
+Level: 17
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Wrap
+- Vine Whip
+- Poison Powder
+- Growth
+
+=== TRAINER_GENEVIEVE_FOREST_BRADY ===
+Name: BRADY
+Class: Camper
+Pic: Camper
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+Nickit
+Level: 19
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Snarl
+- Quick Attack
+- Thief
+- Hone Claws
+
+Dunsparce
+Level: 20
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Glare
+- Ancient Power
+- Drill Run
+- Roost
+
+=== TRAINER_GENEVIEVE_FOREST_NADIA ===
+Name: NADIA
+Class: Picnicker
+Pic: Picnicker
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Check Bad Move
+
+Minccino
+Level: 19
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Double Slap
+- Sing
+- Swift
+- Encore
+
+Foongus
+Level: 19
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Mega Drain
+- Poison Powder
+- Feint Attack
+- Growth
+
+Kricketune
+Level: 20
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Fury Cutter
+- Sing
+- Bug Bite
+- Absorb
+
+=== TRAINER_GENEVIEVE_FOREST_KOJI ===
+Name: KOJI
+Class: Bug Maniac
+Pic: Bug Maniac
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move
+
+Joltik
+Level: 20
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Electroweb
+- Bug Bite
+- Thunder Wave
+- Fury Cutter
+
+Kricketot
+Level: 18
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Struggle Bug
+- Bide
+- Growl
+- Bug Bite
+
+Joltik
+Level: 20
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Electroweb
+- Bug Bite
+- Thunder Wave
+- Fury Cutter
+
+=== TRAINER_GENEVIEVE_FOREST_LENA ===
+Name: LENA
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Corvisquire
+Level: 21
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Pluck
+- Fury Attack
+- Scary Face
+- Hone Claws
+
+Phantump
+Level: 20
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Astonish
+- Leech Seed
+- Confuse Ray
+- Branch Poke
+
+Vulpix
+Level: 21
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Flame Charge
+- Confuse Ray
+- Quick Attack
+- Will-O-Wisp
+
+=== TRAINER_ORION_GRUNT_FOREST_1 ===
+Name: GRUNT
+Class: Team Orion
+Pic: Magma Grunt M
+Gender: Male
+Music: Magma
+Double Battle: No
+AI: Check Bad Move
+
+Poochyena
+Level: 20
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Bite
+- Howl
+- Sand Attack
+- Roar
+
+Koffing
+Level: 21
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Smog
+- Smokescreen
+- Clear Smog
+- Sludge
+
+=== TRAINER_ORION_GRUNT_FOREST_2 ===
+Name: GRUNT
+Class: Team Orion
+Pic: Magma Grunt F
+Gender: Female
+Music: Magma
+Double Battle: No
+AI: Check Bad Move
+
+Murkrow
+Level: 20
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Peck
+- Astonish
+- Pursuit
+- Haze
+
+Magnemite
+Level: 21
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Thunder Shock
+- Supersonic
+- Sonic Boom
+- Thunder Wave
+
+=== TRAINER_GENEVIEVE_SPLIT_HAROLD ===
+Name: HAROLD
+Class: Hiker
+Pic: Hiker
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move
+
+Geodude
+Level: 21
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Rock Throw
+- Magnitude
+- Defense Curl
+- Rollout
+
+Drilbur
+Level: 21
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Metal Claw
+- Dig
+- Rapid Spin
+- Hone Claws
+
+Rhyhorn
+Level: 22
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Horn Attack
+- Stomp
+- Bulldoze
+- Scary Face
+
+=== TRAINER_GENEVIEVE_SPLIT_PRIYA ===
+Name: PRIYA
+Class: Picnicker
+Pic: Picnicker
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Check Bad Move
+
+Woobat
+Level: 21
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Heart Stamp
+- Air Cutter
+- Attract
+- Confusion
+
+Diglett
+Level: 21
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Mud-Slap
+- Bulldoze
+- Astonish
+- Sucker Punch
+
+=== TRAINER_ORION_GRUNT_SPLIT ===
+Name: GRUNT
+Class: Team Orion
+Pic: Magma Grunt M
+Gender: Male
+Music: Magma
+Double Battle: No
+AI: Check Bad Move
+
+Houndour
+Level: 22
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Ember
+- Bite
+- Roar
+- Smog
+
+Zubat
+Level: 21
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Bite
+- Wing Attack
+- Confuse Ray
+- Supersonic
+
+Magnemite
+Level: 22
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Spark
+- Thunder Wave
+- Sonic Boom
+- Supersonic
+
+=== TRAINER_GENEVIEVE_CAVE_OTIS ===
+Name: OTIS
+Class: Hiker
+Pic: Hiker
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move
+
+Geodude
+Level: 22
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Rock Throw
+- Magnitude
+- Self-Destruct
+- Defense Curl
+
+Rhyhorn
+Level: 23
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Horn Attack
+- Bulldoze
+- Rock Blast
+- Scary Face
+
+Noibat
+Level: 22
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Air Cutter
+- Bite
+- Supersonic
+- Wing Attack
+
+=== TRAINER_GENEVIEVE_CAVE_MAEVE ===
+Name: MAEVE
+Class: Hex Maniac
+Pic: Hex Maniac
+Gender: Female
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move
+
+Duskull
+Level: 23
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Night Shade
+- Disable
+- Will-O-Wisp
+- Astonish
+
+Gastly
+Level: 23
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Lick
+- Hypnosis
+- Curse
+- Night Shade
+
+=== TRAINER_GENEVIEVE_DEEP_SILAS ===
+Name: SILAS
+Class: Ruin Maniac
+Pic: Ruin Maniac
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Drifloon
+Level: 24
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Ominous Wind
+- Gust
+- Stockpile
+- Minimize
+
+Onix
+Level: 24
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Rock Slide
+- Bind
+- Screech
+- Dragon Breath
+
+Hypno
+Level: 25
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Confusion
+- Hypnosis
+- Headbutt
+- Poison Gas
+
+=== TRAINER_GENEVIEVE_PEAK_ABRAMS ===
+Name: ABRAMS
+Class: Leader
+Pic: Hiker
+Gender: Male
+Music: Intense
+Items: Super Potion / Super Potion / Full Heal
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / Ace Pokemon
+
+Herdier
+Level: 23
+Ability: Intimidate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Take Down
+- Bite
+- Work Up
+- Retaliate
+
+Chansey @ Eviolite
+Level: 24
+Ability: Natural Cure
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Minimize
+- Soft-Boiled
+- Seismic Toss
+- Light Screen
+
+Braviary
+Level: 24
+Ability: Sheer Force
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Wing Attack
+- Crush Claw
+- Rock Slide
+- Hone Claws
+
+Zangoose @ Toxic Orb
+Level: 25
+Ability: Toxic Boost
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Facade
+- Quick Attack
+- Revenge
+- Hone Claws
+
+Linoone @ Sitrus Berry
+Level: 25
+Ability: Gluttony
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Belly Drum
+- Extreme Speed
+- Shadow Claw
+- Seed Bomb
+
+Ursaring @ Flame Orb
+Adamant Nature
+Level: 27
+Ability: Guts
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Facade
+- Slash
+- Scary Face
+- Rest
+
+=== TRAINER_RIDGEHOLT_GYM_HANK ===
+Name: HANK
+Class: Black Belt
+Pic: Black Belt
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Teddiursa
+Level: 22
+Ability: Pickup
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Fury Swipes
+- Feint Attack
+- Sweet Scent
+- Fake Tears
+
+Timburr
+Level: 23
+Ability: Guts
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Low Kick
+- Rock Throw
+- Wake-Up Slap
+- Bulk Up
+
+=== TRAINER_RIDGEHOLT_GYM_MAE ===
+Name: MAE
+Class: Picnicker
+Pic: Picnicker
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Furret
+Level: 22
+Ability: Keen Eye
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Quick Attack
+- Fury Swipes
+- Helping Hand
+- Follow Me
+
+Swablu @ Lum Berry
+Level: 23
+Ability: Natural Cure
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Peck
+- Sing
+- Round
+- Mist
+
+=== TRAINER_RIDGEHOLT_GYM_JEB ===
+Name: JEB
+Class: Hiker
+Pic: Hiker
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Bibarel
+Level: 23
+Ability: Simple
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Headbutt
+- Defense Curl
+- Rollout
+- Water Gun
+
+Lillipup
+Level: 22
+Ability: Vital Spirit
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Bite
+- Take Down
+- Work Up
+- Odor Sleuth
+
+=== TRAINER_RIDGEHOLT_GYM_WALT ===
+Name: WALT
+Class: Expert
+Pic: Expert M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Pidgeotto
+Level: 24
+Ability: Big Pecks
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Wing Attack
+- Quick Attack
+- Feather Dance
+- Roost
+
+Teddiursa @ Toxic Orb
+Level: 24
+Ability: Quick Feet
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Facade
+- Feint Attack
+- Fury Swipes
+- Protect

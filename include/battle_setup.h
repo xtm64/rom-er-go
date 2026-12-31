@@ -55,6 +55,14 @@ void BattleSetup_StartDoubleWildBattle(void);
 void BattleSetup_StartBattlePikeWildBattle(void);
 void BattleSetup_StartRoamerBattle(void);
 void StartWallyTutorialBattle(void);
+void StartFervorSafariTutorialBattle(void);
+bool32 FervorSafariTutorial_MonFlees(void);
+extern bool8 gIsFervorSafariTutorial;
+// The challenger who does the catching in Tanglewood's Fervor Safari demo, coached by Tanglewood.
+// He only exists in the opening gate cutscene (Wally's overworld and back sprites).
+#define FERVOR_SAFARI_TUTORIAL_BACK_PIC TRAINER_PIC_WALLY
+#define FERVOR_SAFARI_TUTORIAL_CATCHER_NAME "Ellis"
+#define FERVOR_SAFARI_TUTORIAL_BALLS 30
 void BattleSetup_StartScriptedWildBattle(void);
 void BattleSetup_StartScriptedDoubleWildBattle(void);
 void BattleSetup_StartLatiBattle(void);

@@ -1,0 +1,231 @@
+{
+  "id": "MAP_IKPEE_VALLEY_RANGER_LODGE_ARHU",
+  "name": "IkpeeValley_RangerLodge_ARHU",
+  "layout": "LAYOUT_IKPEE_VALLEY_RANGER_LODGE_ARHU",
+  "music": "MUS_VERDANTURF",
+  "region_map_section": "MAPSEC_IKPEE_VALLEY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_IKPEE_LODGE_VICTORIA",
+      "graphics_id": "OBJ_EVENT_GFX_WINONA",
+      "x": 5,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "IkpeeValley_RangerLodge_ARHU_EventScript_Victoria",
+      "flag": "FLAG_HIDE_IKPEE_LODGE_VICTORIA"
+    },
+    {
+      "local_id": "LOCALID_IKPEE_LODGE_TANGLEWOOD",
+      "graphics_id": "OBJ_EVENT_GFX_PROF_BIRCH",
+      "x": 13,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "IkpeeValley_RangerLodge_ARHU_EventScript_Tanglewood",
+      "flag": "FLAG_BADGE02_GET"
+    },
+    {
+      "local_id": "LOCALID_IKPEE_LODGE_PRESTON",
+      "graphics_id": "OBJ_EVENT_GFX_RICH_BOY",
+      "x": 12,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "IkpeeValley_RangerLodge_ARHU_EventScript_Preston",
+      "flag": "FLAG_BADGE02_GET"
+    },
+    {
+      "local_id": "LOCALID_IKPEE_LODGE_HIKER",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 3,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "IkpeeValley_RangerLodge_ARHU_EventScript_CrowdHiker",
+      "flag": "FLAG_BADGE02_GET"
+    },
+    {
+      "local_id": "LOCALID_IKPEE_LODGE_LASS",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 6,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "IkpeeValley_RangerLodge_ARHU_EventScript_CrowdLass",
+      "flag": "FLAG_BADGE02_GET"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MAN_2",
+      "x": 7,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "IkpeeValley_RangerLodge_ARHU_EventScript_CrowdMan",
+      "flag": "FLAG_BADGE02_GET"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_NINJA_BOY",
+      "x": 2,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "IkpeeValley_RangerLodge_ARHU_EventScript_CrowdKid",
+      "flag": "FLAG_BADGE02_GET"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_3",
+      "x": 15,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "IkpeeValley_RangerLodge_ARHU_EventScript_CrowdWoman",
+      "flag": "FLAG_BADGE02_GET"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MAN_4",
+      "x": 16,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "IkpeeValley_RangerLodge_ARHU_EventScript_CrowdCamper",
+      "flag": "FLAG_BADGE02_GET"
+    },
+    {
+      "local_id": "LOCALID_IKPEE_LODGE_CHIDI",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+      "x": 15,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "IkpeeValley_RangerLodge_ARHU_EventScript_Chidi",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 10,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "IkpeeValley_RangerLodge_ARHU_EventScript_RangerBea",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(VULPIX)",
+      "x": 5,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "IkpeeValley_RangerLodge_ARHU_EventScript_RescuedVulpix",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 9,
+      "y": 12,
+      "elevation": 0,
+      "dest_map": "MAP_IKPEE_VALLEY_ARHU",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 10,
+      "y": 12,
+      "elevation": 0,
+      "dest_map": "MAP_IKPEE_VALLEY_ARHU",
+      "dest_warp_id": "3"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 0,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "IkpeeValley_RangerLodge_ARHU_EventScript_Logbook"
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "IkpeeValley_RangerLodge_ARHU_EventScript_Logbook"
+    },
+    {
+      "type": "sign",
+      "x": 0,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "IkpeeValley_RangerLodge_ARHU_EventScript_TrailMap"
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "IkpeeValley_RangerLodge_ARHU_EventScript_TrailMap"
+    }
+  ]
+}

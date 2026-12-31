@@ -1101,16 +1101,6 @@ const struct Tileset gTileset_SSAnne =
     .callback = NULL,
 };
 
-const struct Tileset gTileset_ViridianForest =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_ViridianForest,
-    .palettes = gTilesetPalettes_ViridianForest,
-    .metatiles = gMetatiles_ViridianForest,
-    .metatileAttributes = gMetatileAttributes_ViridianForest,
-    .callback = NULL,
-};
 
 const struct Tileset gTileset_UnusedGatehouse1 =
 {
@@ -1544,6 +1534,18 @@ const struct Tileset gTileset_FuchsiaCity =
     .callback = NULL,
 };
 
+// Emerald-format copy of gTileset_PewterCity for Ridgeholt (FRLG primary tiles 512-639 at index 192+)
+const struct Tileset gTileset_PewterCity_ARHU =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PewterCity_ARHU,
+    .palettes = gTilesetPalettes_PewterCity_ARHU,
+    .metatiles = gMetatiles_PewterCity_ARHU,
+    .metatileAttributes = gMetatileAttributes_PewterCity_ARHU,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_ViridianCity =
 {
     .isCompressed = TRUE,
@@ -1552,5 +1554,16 @@ const struct Tileset gTileset_ViridianCity =
     .palettes = gTilesetPalettes_ViridianCity,
     .metatiles = gMetatiles_ViridianCity,
     .metatileAttributes = gMetatileAttributes_ViridianCity,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_ViridianForest =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ViridianForest,
+    .palettes = gTilesetPalettes_ViridianForest,
+    .metatiles = gMetatiles_ViridianForest,
+    .metatileAttributes = gMetatileAttributes_ViridianForest,
     .callback = NULL,
 };

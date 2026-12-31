@@ -46,3 +46,23 @@ FervorFieldCity_SafariZone_West_ARHU_Text_Directions::
 	.string "NORTH: AREA 2\n"
 	.string "SOUTH: CENTER AREA$"
 
+
+FervorFieldCity_SafariZone_West_ARHU_EventScript_Girl::
+	msgbox FervorFieldCity_SafariZone_West_ARHU_Text_Girl, MSGBOX_NPC
+	end
+
+FervorFieldCity_SafariZone_West_ARHU_Text_Girl::
+	.string "I've thrown half my Poké Balls\n"
+	.string "already, and they keep popping\l"
+	.string "right back out!\p"
+	.string "I'm saving the rest for the one\n"
+	.string "I really want.$"
+
+FervorFieldCity_SafariZone_West_ARHU_EventScript_Camper::
+	msgbox FervorFieldCity_SafariZone_West_ARHU_Text_Camper, MSGBOX_NPC
+	end
+
+FervorFieldCity_SafariZone_West_ARHU_Text_Camper::
+	.string "They say the shyest ones hide way\n"
+	.string "out here, far from the gate.\p"
+	.string "I'm not leaving until I see one!$"

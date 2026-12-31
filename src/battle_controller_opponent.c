@@ -435,7 +435,17 @@ static void OpponentHandleChooseMove(enum BattlerId battler)
     if (gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_FIRST_BATTLE | BATTLE_TYPE_SAFARI | BATTLE_TYPE_ROAMER)
      || IsWildMonSmart())
     {
-        if (gBattleTypeFlags & BATTLE_TYPE_PALACE)
+        if (gIsFervorSafariTutorial)
+        {
+            // Tanglewood's demonstration: FUECOCO watches, then flees after the second ball.
+            gAiBattleData->actionFlee = FALSE;
+            gAiBattleData->choiceWatch = FALSE;
+            if (FervorSafariTutorial_MonFlees())
+                BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_RUN, 0);
+            else
+                BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_SAFARI_WATCH_CAREFULLY, 0);
+        }
+        else if (gBattleTypeFlags & BATTLE_TYPE_PALACE)
         {
             BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_EXEC_SCRIPT, ChooseMoveAndTargetInBattlePalace(battler));
         }

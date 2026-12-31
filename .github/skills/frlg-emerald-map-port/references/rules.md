@@ -52,6 +52,12 @@ Every rule here was checked against the code in this repo (`tools/mapjson/mapjso
 - Edge-warped pairs (2026-11-04): Route1 <-> Route1_CyclingRoad (Route1 bottom (24-27,15) / road top
   (16-19,0)), Route1_CyclingRoad <-> EarnestStateCampus, Route1 <-> Route2_North, Route2_North <->
   Willowsville, Willowsville <-> WillowWoods, WillowWoods <-> WillowRanch, WillowRanch <-> WillowLake.
+  Since 2026-12-30 five of those pairs go through gate rooms instead (door/arrow-warp tiles on painted
+  gate exteriors): Route1_SouthGate (Route1 <-> Cycling Road), Route1_NorthGate (Route1 <-> Route2_North),
+  Willowsville_SouthGate (Route2_North <-> Willowsville), WillowWoods_EastGate (Willowsville <-> WillowWoods),
+  WillowWoods_WestGate (WillowWoods <-> WillowRanch). Gate warp 0 = north/west door, 1 = south/east door.
+  Never paint block 0x3FF with elevation 0 and collision 0: the engine reads that as MAPGRID_UNDEFINED
+  (solid, border behavior). Secondary metatile 511 is safe only with another elevation (0x33FF).
   Still real connections: Fervor <-> Route1/Route2, Route1_CyclingRoad <-> Earnest_Township,
   Earnest_Township <-> Route3/Route4.
 - To convert another connection: for each tile on the shared edge that is open (collision 0) on both

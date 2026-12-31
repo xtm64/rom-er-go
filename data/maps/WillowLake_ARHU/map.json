@@ -50,29 +50,29 @@
       "dest_warp_id": "4"
     },
     {
-      "x": 19,
-      "y": 29,
+      "x": 18,
+      "y": 27,
       "elevation": 0,
       "dest_map": "MAP_WILLOW_RANCH_ARHU",
       "dest_warp_id": "5"
     },
     {
-      "x": 20,
-      "y": 29,
+      "x": 19,
+      "y": 27,
       "elevation": 0,
       "dest_map": "MAP_WILLOW_RANCH_ARHU",
       "dest_warp_id": "6"
     },
     {
-      "x": 21,
-      "y": 29,
+      "x": 20,
+      "y": 27,
       "elevation": 0,
       "dest_map": "MAP_WILLOW_RANCH_ARHU",
       "dest_warp_id": "7"
     },
     {
-      "x": 22,
-      "y": 29,
+      "x": 21,
+      "y": 27,
       "elevation": 0,
       "dest_map": "MAP_WILLOW_RANCH_ARHU",
       "dest_warp_id": "8"
@@ -82,8 +82,8 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 18,
-      "y": 29,
+      "x": 20,
+      "y": 26,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "WillowLake_ARHU_EventScript_DirectionsSign"

@@ -78,8 +78,8 @@ EarnestStateCampus_Library_ARHU_EventScript_Microfiche::
 	end
 
 EarnestStateCampus_Library_ARHU_Text_Librarian:
-	.string "Welcome to the HALLIE Q. BROWN\n"
-	.string "MEMORIAL LIBRARY.\p"
+	.string "Welcome to the EARNEST STATE\n"
+	.string "LIBRARY.\p"
 	.string "Our shelves are sorted by region,\n"
 	.string "and the CARD CATALOG terminals can\l"
 	.string "find anything else.\p"

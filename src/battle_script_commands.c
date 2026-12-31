@@ -39,6 +39,7 @@
 #include "task.h"
 #include "naming_screen.h"
 #include "battle_setup.h"
+#include "safari_zone.h"
 #include "overworld.h"
 #include "wild_encounter.h"
 #include "rtc.h"
@@ -10010,6 +10011,20 @@ static void Cmd_handleballthrow(void)
         BtlController_EmitBallThrowAnim(gBattlerAttacker, B_COMM_TO_CONTROLLER, BALL_3_SHAKES_SUCCESS);
         MarkBattlerForControllerExec(gBattlerAttacker);
         gBattlescriptCurrInstr = BattleScript_WallyBallThrow;
+    }
+    else if (gIsFervorSafariTutorial)
+    {
+        // Tanglewood's demonstration (Ellis throwing) never catches: the first ball shakes once, the second nearly
+        // holds. gNumSafariBalls has already been decremented for this throw.
+        u8 shakes = (gNumSafariBalls == FERVOR_SAFARI_TUTORIAL_BALLS - 1) ? BALL_1_SHAKE : BALL_3_SHAKES_FAIL;
+
+        gBallToDisplay = gLastThrownBall = gLastUsedItem;
+        gBattleSpritesDataPtr->animationData->isCriticalCapture = FALSE;
+        gBattleSpritesDataPtr->animationData->criticalCaptureSuccess = FALSE;
+        gBattleCommunication[MULTISTRING_CHOOSER] = shakes;
+        BtlController_EmitBallThrowAnim(gBattlerAttacker, B_COMM_TO_CONTROLLER, shakes);
+        MarkBattlerForControllerExec(gBattlerAttacker);
+        gBattlescriptCurrInstr = BattleScript_ShakeBallThrow;
     }
     else
     {

@@ -638,7 +638,8 @@ sub audit_events {
         $own_lids{ $o->{local_id} } = 1 if $o->{local_id};
         check_bounds($tag, $o, $w, $h);
         my $g = $o->{graphics_id} // '';
-        if (!($M{gfx}{$g} || $g =~ /^OBJ_EVENT_GFX_VAR_/ || $g =~ /^\d+$/)) {
+        # OBJ_EVENT_GFX_SPECIES(X) is an overworld Pokemon sprite (OW_POKEMON_OBJECT_EVENTS), valid in Emerald.
+        if (!($M{gfx}{$g} || $g =~ /^OBJ_EVENT_GFX_VAR_/ || $g =~ /^OBJ_EVENT_GFX_SPECIES\(\w+\)$/ || $g =~ /^\d+$/)) {
             my @alt = suggest_gfx($g);
             err("$tag uses $g, which is not in the Emerald object graphics table (FRLG-only sprite)"
                 . (@alt ? '; Emerald candidates (check the sprite in Porymap): ' . join(' or ', @alt) : ''));
@@ -1283,7 +1284,7 @@ sub cmd_port {
             # An FRLG-only sprite compiles but has a NULL graphics pointer in Emerald (crash
             # when the object loads), so swap in the closest Emerald sprite unless told not to.
             my $g = $o->{graphics_id} // '';
-            next if $keep_sprites || $M{gfx}{$g} || $g =~ /^OBJ_EVENT_GFX_VAR_|^\d+$/;
+            next if $keep_sprites || $M{gfx}{$g} || $g =~ /^OBJ_EVENT_GFX_VAR_|^OBJ_EVENT_GFX_SPECIES\(\w+\)$|^\d+$/;
             my ($alt) = suggest_gfx($g) or next;
             info("sprite $g -> $alt" . ($o->{local_id} ? " ($o->{local_id})" : '') . '; restyle in Porymap if needed');
             $o->{graphics_id} = $alt;

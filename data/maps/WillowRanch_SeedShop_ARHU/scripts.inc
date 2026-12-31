@@ -17,6 +17,8 @@ WillowRanch_SeedShop_ARHU_EventScript_ShopOwner::
 WillowRanch_SeedShop_ARHU_EventScript_Menu::
 	dynmultipush WillowRanch_SeedShop_ARHU_Text_MenuBuyBerries, 0
 	dynmultipush WillowRanch_SeedShop_ARHU_Text_MenuTradeApples, 1
+	dynmultipush WillowRanch_SeedShop_ARHU_Text_MenuRanchGoods, 4
+	dynmultipush WillowRanch_SeedShop_ARHU_Text_MenuLeek, 5
 	goto_if_set FLAG_BADGE03_GET, WillowRanch_SeedShop_ARHU_EventScript_MenuWithDecor
 	dynmultipush WillowRanch_SeedShop_ARHU_Text_MenuCancel, 3
 	goto WillowRanch_SeedShop_ARHU_EventScript_ShowMenu
@@ -29,11 +31,13 @@ WillowRanch_SeedShop_ARHU_EventScript_MenuWithDecor::
 	end
 
 WillowRanch_SeedShop_ARHU_EventScript_ShowMenu::
-	dynmultistack 0, 0, TRUE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	dynmultistack 0, 0, TRUE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	switch VAR_RESULT
 	case 0, WillowRanch_SeedShop_ARHU_EventScript_BuyBerries
 	case 1, WillowRanch_SeedShop_ARHU_EventScript_TradeApples
 	case 2, WillowRanch_SeedShop_ARHU_EventScript_SellDecorations
+	case 4, WillowRanch_SeedShop_ARHU_EventScript_RanchGoods
+	case 5, WillowRanch_SeedShop_ARHU_EventScript_BuyLeek
 	goto WillowRanch_SeedShop_ARHU_EventScript_Goodbye
 	end
 
@@ -190,6 +194,36 @@ WillowRanch_SeedShop_ARHU_Pokemart_Plants:
 	.2byte DECOR_GORGEOUS_PLANT
 	pokemartlistend
 
+WillowRanch_SeedShop_ARHU_EventScript_RanchGoods::
+	message gText_PlayerWhatCanIDoForYou
+	waitmessage
+	pokemart WillowRanch_SeedShop_ARHU_Pokemart_RanchGoods
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+WillowRanch_SeedShop_ARHU_Pokemart_RanchGoods:
+	.2byte ITEM_HONEY
+	.2byte ITEM_FRESH_WATER
+	.2byte ITEM_BERRY_JUICE
+	.2byte ITEM_SWEET_HEART
+	.2byte ITEM_GROWTH_MULCH
+	pokemartlistend
+
+WillowRanch_SeedShop_ARHU_EventScript_BuyLeek::
+	msgbox WillowRanch_SeedShop_ARHU_Text_LeekOffer, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, WillowRanch_SeedShop_ARHU_EventScript_Goodbye
+	checkmoney 1000
+	goto_if_eq VAR_RESULT, FALSE, WillowRanch_SeedShop_ARHU_EventScript_NotEnoughMoney
+	checkitemspace ITEM_LEEK, 1
+	goto_if_eq VAR_RESULT, FALSE, WillowRanch_SeedShop_ARHU_EventScript_BagFull
+	removemoney 1000
+	giveitem ITEM_LEEK, 1
+	msgbox WillowRanch_SeedShop_ARHU_Text_LeekThanks, MSGBOX_DEFAULT
+	release
+	end
+
 WillowRanch_SeedShop_ARHU_EventScript_WailmerPailGirl::
 	lock
 	faceplayer
@@ -216,12 +250,11 @@ WillowRanch_SeedShop_ARHU_EventScript_RandomBerryGirl::
 	giverandomberry BERRY_ID_CHERI, BERRY_ID_PERSIM
 	goto_if_eq VAR_RESULT, 0, Common_EventScript_ShowBagIsFull
 	setflag FLAG_DAILY_FLOWER_SHOP_RECEIVED_BERRY
-	msgbox WillowRanch_SeedShop_ARHU_Text_MachineMixesBerries, MSGBOX_DEFAULT
 	release
 	end
 
 WillowRanch_SeedShop_ARHU_EventScript_AlreadyReceivedBerry::
-	msgbox WillowRanch_SeedShop_ARHU_Text_MachineMixesBerries, MSGBOX_DEFAULT
+	msgbox WillowRanch_SeedShop_ARHU_Text_ComeBackTomorrow, MSGBOX_DEFAULT
 	release
 	end
 
@@ -235,6 +268,19 @@ WillowRanch_SeedShop_ARHU_Text_MenuBuyBerries::
 
 WillowRanch_SeedShop_ARHU_Text_MenuTradeApples::
 	.string "TRADE FOR APPLES$"
+
+WillowRanch_SeedShop_ARHU_Text_MenuRanchGoods::
+	.string "RANCH GOODS$"
+
+WillowRanch_SeedShop_ARHU_Text_MenuLeek::
+	.string "LEEK  ¥1000$"
+
+WillowRanch_SeedShop_ARHU_Text_LeekOffer::
+	.string "A prized LEEK stalk, fresh from\n"
+	.string "the ranch. ¥1000. Interested?$"
+
+WillowRanch_SeedShop_ARHU_Text_LeekThanks::
+	.string "Treat it well. Birds love these!$"
 
 WillowRanch_SeedShop_ARHU_Text_MenuDecorations::
 	.string "PLANTS$"
@@ -332,6 +378,6 @@ WillowRanch_SeedShop_ARHU_Text_ImGrowingFlowers::
 	.string "Here, have a berry from today's\n"
 	.string "harvest!$"
 
-WillowRanch_SeedShop_ARHU_Text_MachineMixesBerries::
-	.string "There's a machine in the corner\n"
-	.string "that mixes berries into POKéBLOCKS.$"
+WillowRanch_SeedShop_ARHU_Text_ComeBackTomorrow::
+	.string "That was today's harvest.\n"
+	.string "Come back tomorrow for another!$"

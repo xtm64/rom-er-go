@@ -3,12 +3,14 @@ Earnest_Gym_ARHU_MapScripts::
 
 Earnest_Gym_ARHU_EventScript_Thresh::
 	trainerbattle_single TRAINER_EARNEST_GYM_THRESH, Earnest_Gym_ARHU_Text_ThreshIntro, Earnest_Gym_ARHU_Text_ThreshDefeat, Earnest_Gym_ARHU_EventScript_ThreshDefeated, NO_MUSIC
-	goto_if_unset FLAG_RECEIVED_HM_ROCK_SMASH, Earnest_Gym_ARHU_EventScript_GiveRockSmash
+	goto_if_unset FLAG_RECEIVED_HM_ROCK_SMASH, Earnest_Gym_ARHU_EventScript_GivePrizes
+	goto_if_unset FLAG_RECEIVED_EARNEST_GYM_TM, Earnest_Gym_ARHU_EventScript_GivePrizes
 	msgbox Earnest_Gym_ARHU_Text_ThreshPostBattle, MSGBOX_DEFAULT
 	release
 	end
 
 Earnest_Gym_ARHU_EventScript_ThreshDefeated::
+	setflag FLAG_EARNEST_CLEARED_VIA_GYM
 	goto_if_set FLAG_BADGE01_GET, Earnest_Gym_ARHU_EventScript_ThreshDefeatedHasBadge
 	message Earnest_Gym_ARHU_Text_ReceivedBadge
 	waitmessage
@@ -16,14 +18,20 @@ Earnest_Gym_ARHU_EventScript_ThreshDefeated::
 	msgbox Earnest_Gym_ARHU_Text_BadgeInfoTakeThis, MSGBOX_DEFAULT
 	setflag FLAG_BADGE01_GET
 	setvar VAR_EARNEST_GYM_RIVAL_STATE, 1
-	goto Earnest_Gym_ARHU_EventScript_GiveRockSmash
+	goto Earnest_Gym_ARHU_EventScript_GivePrizes
 	end
 
 @ The DOJO BADGE was already won on stage under the Fervor Accord (Earnest_ContestHall_ARHU).
 Earnest_Gym_ARHU_EventScript_ThreshDefeatedHasBadge::
 	msgbox Earnest_Gym_ARHU_Text_ThreshBothRoads, MSGBOX_DEFAULT
 	setvar VAR_EARNEST_GYM_RIVAL_STATE, 1
-	goto_if_unset FLAG_RECEIVED_HM_ROCK_SMASH, Earnest_Gym_ARHU_EventScript_GiveRockSmash
+	goto Earnest_Gym_ARHU_EventScript_GivePrizes
+	end
+
+@ Both routes give the same HM; the gym route also gives its own battle TM.
+Earnest_Gym_ARHU_EventScript_GivePrizes::
+	call_if_unset FLAG_RECEIVED_HM_ROCK_SMASH, Earnest_Gym_ARHU_EventScript_GiveRockSmash
+	call_if_unset FLAG_RECEIVED_EARNEST_GYM_TM, Earnest_Gym_ARHU_EventScript_GiveGymTM
 	release
 	end
 
@@ -32,9 +40,15 @@ Earnest_Gym_ARHU_EventScript_GiveRockSmash::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_HM_ROCK_SMASH
 	msgbox Earnest_Gym_ARHU_Text_ExplainRockSmash, MSGBOX_DEFAULT
-	release
-	end
+	return
 
+Earnest_Gym_ARHU_EventScript_GiveGymTM::
+	msgbox Earnest_Gym_ARHU_Text_GiveGymTM, MSGBOX_DEFAULT
+	giveitem ITEM_TM31
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_EARNEST_GYM_TM
+	msgbox Earnest_Gym_ARHU_Text_ExplainGymTM, MSGBOX_DEFAULT
+	return
 Earnest_Gym_ARHU_EventScript_Harlan::
 	trainerbattle_single TRAINER_EARNEST_GYM_HARLAN, Earnest_Gym_ARHU_Text_HarlanIntro, Earnest_Gym_ARHU_Text_HarlanDefeat
 	msgbox Earnest_Gym_ARHU_Text_HarlanPostBattle, MSGBOX_AUTOCLOSE
@@ -113,6 +127,15 @@ Earnest_Gym_ARHU_Text_ExplainRockSmash:
 	.string "Use it patiently. The rocky country\n"
 	.string "ahead will not forgive carelessness.$"
 
+Earnest_Gym_ARHU_Text_GiveGymTM:
+	.string "Thresh: Take this as well. A fighter\n"
+	.string "should leave with a technique.$"
+
+Earnest_Gym_ARHU_Text_ExplainGymTM:
+	.string "That is TM31, BRICK BREAK.\p"
+	.string "It shatters barriers like REFLECT\n"
+	.string "and LIGHT SCREEN. Strike with\l"
+	.string "purpose, not with noise.$"
 Earnest_Gym_ARHU_Text_ThreshPostBattle:
 	.string "Discipline over recklessness.\n"
 	.string "Clarity over arrogance.\p"
