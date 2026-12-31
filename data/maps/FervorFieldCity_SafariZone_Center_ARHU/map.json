@@ -92,6 +92,62 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "FervorFieldCity_SafariZone_Center_ARHU_EventScript_Youngster",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_FERVOR_SAFARI_CENTER_TANGLEWOOD",
+      "graphics_id": "OBJ_EVENT_GFX_PROF_BIRCH",
+      "x": 26,
+      "y": 28,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0",
+      "flag": "FLAG_HIDE_FERVOR_SAFARI_TUTORIAL_CAST"
+    },
+    {
+      "local_id": "LOCALID_FERVOR_SAFARI_CENTER_MIRA",
+      "graphics_id": "OBJ_EVENT_GFX_LEAF",
+      "x": 24,
+      "y": 29,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0",
+      "flag": "FLAG_HIDE_FERVOR_SAFARI_TUTORIAL_CAST"
+    },
+    {
+      "local_id": "LOCALID_FERVOR_SAFARI_CENTER_WESTIN",
+      "graphics_id": "OBJ_EVENT_GFX_RED",
+      "x": 27,
+      "y": 29,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0",
+      "flag": "FLAG_HIDE_FERVOR_SAFARI_TUTORIAL_CAST"
+    },
+    {
+      "local_id": "LOCALID_FERVOR_SAFARI_CENTER_ELLIS",
+      "graphics_id": "OBJ_EVENT_GFX_WALLY",
+      "x": 25,
+      "y": 28,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0",
+      "flag": "FLAG_HIDE_FERVOR_SAFARI_TUTORIAL_CAST"
     }
   ],
   "warp_events": [

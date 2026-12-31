@@ -4,7 +4,7 @@ WillowRanch_ARHU_MapScripts::
 	.byte 0
 
 @ First visit: the rancher waits near the east entrance (from WILLOW WOODS), greets the player and
-@ walks them to the SEED SHOP. Afterwards he stands at (15,13), beside the shop door (map.json position).
+@ walks them to the SEED SHOP. Afterwards he stands at (15,23), beside the shop door (map.json position).
 @ The POKéMON in the pen behind the DAY CARE (FLAG_TEMP_11) only show up once BETTY is home.
 @ Temp flags reset on every map load, so this costs no saved flag.
 WillowRanch_ARHU_OnTransition:
@@ -12,7 +12,7 @@ WillowRanch_ARHU_OnTransition:
 	goto_if_set FLAG_RECEIVED_WILLOW_RANCH_BERRIES, WillowRanch_ARHU_OnTransition_End
 	getplayerxy VAR_TEMP_2, VAR_TEMP_3
 	goto_if_ne VAR_TEMP_2, 38, WillowRanch_ARHU_OnTransition_End
-	setobjectxyperm LOCALID_WILLOW_RANCH_OLD_MAN, 32, 14
+	setobjectxyperm LOCALID_WILLOW_RANCH_OLD_MAN, 32, 24
 	setobjectmovementtype LOCALID_WILLOW_RANCH_OLD_MAN, MOVEMENT_TYPE_FACE_RIGHT
 	setvar VAR_TEMP_1, 1
 WillowRanch_ARHU_OnTransition_End:
@@ -35,14 +35,14 @@ WillowRanch_ARHU_EventScript_RancherIntro::
 	msgbox WillowRanch_ARHU_Text_RancherHoldOn, MSGBOX_DEFAULT
 	closemessage
 	getplayerxy VAR_TEMP_2, VAR_TEMP_3
-	call_if_eq VAR_TEMP_3, 13, WillowRanch_ARHU_EventScript_RancherApproach13
-	call_if_eq VAR_TEMP_3, 14, WillowRanch_ARHU_EventScript_RancherApproach14
-	call_if_eq VAR_TEMP_3, 15, WillowRanch_ARHU_EventScript_RancherApproach15
+	call_if_eq VAR_TEMP_3, 23, WillowRanch_ARHU_EventScript_RancherApproach23
+	call_if_eq VAR_TEMP_3, 24, WillowRanch_ARHU_EventScript_RancherApproach24
+	call_if_eq VAR_TEMP_3, 25, WillowRanch_ARHU_EventScript_RancherApproach25
 	msgbox WillowRanch_ARHU_Text_RancherSeenYouBefore, MSGBOX_DEFAULT
 	closemessage
-	call_if_eq VAR_TEMP_3, 13, WillowRanch_ARHU_EventScript_WalkToShop13
-	call_if_eq VAR_TEMP_3, 14, WillowRanch_ARHU_EventScript_WalkToShop14
-	call_if_eq VAR_TEMP_3, 15, WillowRanch_ARHU_EventScript_WalkToShop15
+	call_if_eq VAR_TEMP_3, 23, WillowRanch_ARHU_EventScript_WalkToShop23
+	call_if_eq VAR_TEMP_3, 24, WillowRanch_ARHU_EventScript_WalkToShop24
+	call_if_eq VAR_TEMP_3, 25, WillowRanch_ARHU_EventScript_WalkToShop25
 	applymovement LOCALID_WILLOW_RANCH_OLD_MAN, Common_Movement_WalkInPlaceFasterRight
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
@@ -51,37 +51,37 @@ WillowRanch_ARHU_EventScript_RancherIntro::
 	releaseall
 	end
 
-WillowRanch_ARHU_EventScript_RancherApproach13::
-	applymovement LOCALID_WILLOW_RANCH_OLD_MAN, WillowRanch_ARHU_Movement_Approach13
+WillowRanch_ARHU_EventScript_RancherApproach23::
+	applymovement LOCALID_WILLOW_RANCH_OLD_MAN, WillowRanch_ARHU_Movement_Approach23
 	waitmovement 0
 	return
 
-WillowRanch_ARHU_EventScript_RancherApproach14::
-	applymovement LOCALID_WILLOW_RANCH_OLD_MAN, WillowRanch_ARHU_Movement_Approach14
+WillowRanch_ARHU_EventScript_RancherApproach24::
+	applymovement LOCALID_WILLOW_RANCH_OLD_MAN, WillowRanch_ARHU_Movement_Approach24
 	waitmovement 0
 	return
 
-WillowRanch_ARHU_EventScript_RancherApproach15::
-	applymovement LOCALID_WILLOW_RANCH_OLD_MAN, WillowRanch_ARHU_Movement_Approach15
+WillowRanch_ARHU_EventScript_RancherApproach25::
+	applymovement LOCALID_WILLOW_RANCH_OLD_MAN, WillowRanch_ARHU_Movement_Approach25
 	waitmovement 0
 	return
 
 @ The player trails one step behind the rancher (delay_16 = one walking step).
-WillowRanch_ARHU_EventScript_WalkToShop13::
-	applymovement LOCALID_WILLOW_RANCH_OLD_MAN, WillowRanch_ARHU_Movement_RancherToShop13
-	applymovement LOCALID_PLAYER, WillowRanch_ARHU_Movement_PlayerToShop13
+WillowRanch_ARHU_EventScript_WalkToShop23::
+	applymovement LOCALID_WILLOW_RANCH_OLD_MAN, WillowRanch_ARHU_Movement_RancherToShop23
+	applymovement LOCALID_PLAYER, WillowRanch_ARHU_Movement_PlayerToShop23
 	waitmovement 0
 	return
 
-WillowRanch_ARHU_EventScript_WalkToShop14::
-	applymovement LOCALID_WILLOW_RANCH_OLD_MAN, WillowRanch_ARHU_Movement_RancherToShop14
-	applymovement LOCALID_PLAYER, WillowRanch_ARHU_Movement_PlayerToShop14
+WillowRanch_ARHU_EventScript_WalkToShop24::
+	applymovement LOCALID_WILLOW_RANCH_OLD_MAN, WillowRanch_ARHU_Movement_RancherToShop24
+	applymovement LOCALID_PLAYER, WillowRanch_ARHU_Movement_PlayerToShop24
 	waitmovement 0
 	return
 
-WillowRanch_ARHU_EventScript_WalkToShop15::
-	applymovement LOCALID_WILLOW_RANCH_OLD_MAN, WillowRanch_ARHU_Movement_RancherToShop15
-	applymovement LOCALID_PLAYER, WillowRanch_ARHU_Movement_PlayerToShop15
+WillowRanch_ARHU_EventScript_WalkToShop25::
+	applymovement LOCALID_WILLOW_RANCH_OLD_MAN, WillowRanch_ARHU_Movement_RancherToShop25
+	applymovement LOCALID_PLAYER, WillowRanch_ARHU_Movement_PlayerToShop25
 	waitmovement 0
 	return
 
@@ -109,49 +109,50 @@ WillowRanch_ARHU_EventScript_RancherRepeat::
 	release
 	end
 
-@ From (32,14) to beside the player at the east entrance (38,y), where the WILLOW WOODS gate lets out.
-WillowRanch_ARHU_Movement_Approach13:
+@ From (32,24) to beside the player at the east entrance (38,y), y = 23-25, where the WILLOW WOODS gate lets out.
+WillowRanch_ARHU_Movement_Approach23:
 	walk_up
 	.rept 5
 	walk_right
 	.endr
 	step_end
 
-WillowRanch_ARHU_Movement_Approach14:
+WillowRanch_ARHU_Movement_Approach24:
 	.rept 5
 	walk_right
 	.endr
 	step_end
 
-WillowRanch_ARHU_Movement_Approach15:
+WillowRanch_ARHU_Movement_Approach25:
 	walk_down
 	.rept 5
 	walk_right
 	.endr
 	step_end
 
-@ Rancher ends at (15,13), one tile left of the shop door's front step; the player ends on (16,13).
-WillowRanch_ARHU_Movement_RancherToShop13:
+@ Rancher ends at (15,23), one tile left of the shop door's front step; the player ends on (16,23),
+@ right under the SEED SHOP door at (16,22).
+WillowRanch_ARHU_Movement_RancherToShop23:
 	.rept 22
 	walk_left
 	.endr
 	step_end
 
-WillowRanch_ARHU_Movement_PlayerToShop13:
+WillowRanch_ARHU_Movement_PlayerToShop23:
 	delay_16
 	.rept 22
 	walk_left
 	.endr
 	step_end
 
-WillowRanch_ARHU_Movement_RancherToShop14:
+WillowRanch_ARHU_Movement_RancherToShop24:
 	walk_up
 	.rept 22
 	walk_left
 	.endr
 	step_end
 
-WillowRanch_ARHU_Movement_PlayerToShop14:
+WillowRanch_ARHU_Movement_PlayerToShop24:
 	delay_16
 	walk_left
 	walk_up
@@ -160,7 +161,7 @@ WillowRanch_ARHU_Movement_PlayerToShop14:
 	.endr
 	step_end
 
-WillowRanch_ARHU_Movement_RancherToShop15:
+WillowRanch_ARHU_Movement_RancherToShop25:
 	walk_up
 	walk_up
 	.rept 22
@@ -168,7 +169,7 @@ WillowRanch_ARHU_Movement_RancherToShop15:
 	.endr
 	step_end
 
-WillowRanch_ARHU_Movement_PlayerToShop15:
+WillowRanch_ARHU_Movement_PlayerToShop25:
 	delay_16
 	walk_left
 	walk_up

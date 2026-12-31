@@ -55,7 +55,7 @@
 #define FLAG_HIDE_FERVOR_FIELD_CITY_RUDE_TRAINER 0x21 // Pushy trainer beside the rival, hidden after the Meet the Rival cutscene
 #define FLAG_HIDE_FERVOR_FIELD_CITY_RIVAL_FRIEND 0x22 // "???" girl; hidden until she walks in during the cutscene, hidden again after
 #define FLAG_HIDE_FERVOR_FIELD_CITY_GATE_HOLT    0x23 // Holt at the Safari gate, hidden after he storms in during the Tanglewood speech
-#define FLAG_HIDE_FERVOR_FIELD_CITY_GATE_HIKER   0x24 // "I got here first" trainer at the Safari gate, hidden after the Tanglewood speech
+#define FLAG_HIDE_FERVOR_FIELD_CITY_GATE_ELLIS   0x24 // Ellis at the Safari gate ("I got here first", then the catch demo), hidden once he heads into the Safari
 #define FLAG_HIDE_FERVOR_FIELD_CITY_GATE_MIRA    0x25 // Mira at the Safari gate, hidden after the Tanglewood speech
 #define FLAG_HIDE_FERVOR_FIELD_CITY_GATE_WESTIN  0x26 // Westin at the Safari gate, hidden after the Tanglewood speech
 #define FLAG_ITEM_FERVOR_SAFARI_CENTER_NUGGET    0x27 // Fervor Safari Center item ball (ITEM_NUGGET), set once picked up
@@ -469,7 +469,7 @@
 #define FLAG_REGISTERED_WALLACE              (TRAINER_REGISTERED_FLAGS_START + REMATCH_WALLACE)
 
 #define FLAG_ITEM_WILLOW_RANCH_BERRY_JUICE                    0x1AA // Willow Ranch item ball (ITEM_BERRY_JUICE), set once picked up
-#define FLAG_UNUSED_0x1AB                    0x1AB // Unused Flag
+#define FLAG_HIDE_FERVOR_SAFARI_TUTORIAL_CAST 0x1AB // Tanglewood, Ellis, Mira and Westin in the Safari Center; shown only during Tanglewood's catch demo
 
 #define FLAG_DEFEATED_DEOXYS                 0x1AC
 #define FLAG_BATTLED_DEOXYS                  0x1AD

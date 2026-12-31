@@ -2422,6 +2422,13 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
 
     switch (stringID)
     {
+    case STRINGID_PLAYERUSEDITEM:
+        // In the Fervor Safari tutorial it's Ellis throwing, not "You"
+        if (gIsFervorSafariTutorial)
+            stringPtr = COMPOUND_STRING("{B_PLAYER_NAME} used {B_LAST_ITEM}!");
+        else
+            stringPtr = gBattleStringsTable[stringID];
+        break;
     case STRINGID_INTROMSG: // first battle msg
         if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
         {
@@ -2973,7 +2980,9 @@ static const u8 *BattleStringGetPlayerName(u8 *text, enum BattlerId battler)
     switch (GetBattlerPosition(battler))
     {
     case B_POSITION_PLAYER_LEFT:
-        if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
+        if (gIsFervorSafariTutorial)
+            toCpy = COMPOUND_STRING(FERVOR_SAFARI_TUTORIAL_CATCHER_NAME);
+        else if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
             toCpy = gLinkPlayers[0].name;
         else
             toCpy = gSaveBlock2Ptr->playerName;

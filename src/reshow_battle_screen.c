@@ -9,6 +9,7 @@
 #include "gpu_regs.h"
 #include "bg.h"
 #include "battle_controllers.h"
+#include "battle_setup.h"
 #include "link.h"
 #include "sprite.h"
 #include "trainer.h"
@@ -286,6 +287,8 @@ static bool8 LoadBattlerSpriteGfx(enum BattlerId battler)
         else if (gBattleTypeFlags & BATTLE_TYPE_SAFARI && position == B_POSITION_PLAYER_LEFT)
         {
             enum TrainerPicID trainerPicId = GetPlayerTrainerPic(gSaveBlock2Ptr->playerGender, GAME_VERSION);
+            if (gIsFervorSafariTutorial)
+                trainerPicId = FERVOR_SAFARI_TUTORIAL_BACK_PIC;
             LoadSpritePaletteWithTag(GetTrainerBackPicPalette(trainerPicId), GetTrainerPicTag(trainerPicId, FALSE));
         }
         else if (gBattleTypeFlags & BATTLE_TYPE_CATCH_TUTORIAL && position == B_POSITION_PLAYER_LEFT)
@@ -337,6 +340,8 @@ void CreateBattlerSprite(enum BattlerId battler)
         else if (gBattleTypeFlags & BATTLE_TYPE_SAFARI && position == B_POSITION_PLAYER_LEFT)
         {
             enum TrainerPicID trainerPicId = GetPlayerTrainerPic(gSaveBlock2Ptr->playerGender, GAME_VERSION);
+            if (gIsFervorSafariTutorial)
+                trainerPicId = FERVOR_SAFARI_TUTORIAL_BACK_PIC;
             SetMultiuseSpriteTemplateToTrainerBack(trainerPicId, position);
             gBattlerSpriteIds[battler] = CreateSprite(&gMultiuseSpriteTemplate, 0x50,
                                                 (8 - GetTrainerBackPicCoords(trainerPicId)->size) * 4 + 80,

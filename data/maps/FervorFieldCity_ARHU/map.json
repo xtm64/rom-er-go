@@ -158,8 +158,8 @@
       "flag": "FLAG_HIDE_FERVOR_FIELD_CITY_GATE_MIRA"
     },
     {
-      "local_id": "LOCALID_FERVOR_FIELD_CITY_GATE_HIKER",
-      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "local_id": "LOCALID_FERVOR_FIELD_CITY_GATE_ELLIS",
+      "graphics_id": "OBJ_EVENT_GFX_WALLY",
       "x": 28,
       "y": 9,
       "elevation": 0,
@@ -169,7 +169,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "NULL",
-      "flag": "FLAG_HIDE_FERVOR_FIELD_CITY_GATE_HIKER"
+      "flag": "FLAG_HIDE_FERVOR_FIELD_CITY_GATE_ELLIS"
     },
     {
       "local_id": "LOCALID_FERVOR_FIELD_CITY_GATE_HOLT",
@@ -240,6 +240,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "FervorFieldCity_ARHU_EventScript_MoveDeleterBlocker",
       "flag": "FLAG_FERVOR_FIELD_SAFARI_CHALLENGE_COMPLETE"
+    },
+    {
+      "local_id": "LOCALID_FERVOR_FIELD_CITY_GUIDE_OLD_MAN",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
+      "x": 28,
+      "y": 23,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FervorFieldCity_ARHU_EventScript_GuideOldMan",
+      "flag": "0"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_GAMEBOY_KID",

@@ -678,3 +678,4 @@ gSpecials::
 	def_special EarnestClasses_IsPassed
 	def_special EarnestClasses_MarkPassed
 	def_special EarnestClasses_IsExamReady
+	def_special StartFervorSafariTutorialBattle, waitstate=1
